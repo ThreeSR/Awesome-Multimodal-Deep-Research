@@ -3,7 +3,12 @@
 
 Resolves a paper from --id / --url / --title, pulls metadata from arXiv
 (Atom API first, HTML abstract page as fallback when the API is throttled),
-and inserts a formatted entry into README.md under a chosen section.
+and inserts an entry into README.md under a `### ` topic section. The section
+stays sorted newest-first by arXiv id, and its count in the table of contents
+is bumped.
+
+    python3 fetch_arxiv.py --id 2409.12959 --section "Multimodal Search Benchmarks" \
+        --tldr "One-line summary." [--venue "ICLR 2025"] [--code URL] [--project URL] [--dry-run]
 
 Design notes:
   * stdlib only, no LLM, no auto-push. We write the file; you review and commit.
@@ -180,7 +185,7 @@ def fetch_meta_api(arxiv_id):
         "abstract": clean_text(summary),
         "authors": authors,
         "affiliations": sorted(set(affils)),
-        "date": published[:7] if published else "",  # YYYY-MM
+        "date": published[:10] if published else "",  # YYYY-MM-DD
         "journal_ref": clean_text(journal_ref) if journal_ref else "",
         "source": "api",
     }
@@ -210,7 +215,7 @@ def fetch_meta_html(arxiv_id):
 
     date = ""
     if date_m:
-        # e.g. "5 Aug 2025" -> 2025-08
+        # e.g. "5 Aug 2025" -> 2025-08-05
         date = parse_loose_date(date_m.group(1))
 
     authors = []
@@ -267,7 +272,7 @@ def parse_loose_date(s):
     if not m:
         return ""
     mon = _MONTHS.get(m.group(2)[:3], 0)
-    return f"{m.group(3)}-{mon:02d}" if mon else m.group(3)
+    return f"{m.group(3)}-{mon:02d}-{int(m.group(1)):02d}" if mon else m.group(3)
 
 
 def make_tldr(abstract):
@@ -291,133 +296,87 @@ def github_stars_badge(url):
     if repo.endswith(".git"):
         repo = repo[:-4]
     badge = f"https://img.shields.io/github/stars/{owner}/{repo}?style=social"
-    return f"[![Stars]({badge})]({url})"
+    return f"[![Stars]({badge})](https://github.com/{owner}/{repo})"
 
 
-def render_entry(meta, *, tldr, affiliation, venue, base, code, project):
-    abs_url = ABS_URL.format(id=meta["id"])
-    pdf_url = PDF_URL.format(id=meta["id"])
-
-    venue = venue or meta.get("journal_ref") or ""
-    aff = affiliation or (meta["affiliations"][0] if meta["affiliations"] else "")
-
+def render_entry(meta, *, tldr, venue, code, project):
+    """Render one entry in the list's format (same as Awesome-Inference-Time-Scaling)."""
     tldr_text = (tldr or "").strip()
     tldr_is_auto = not tldr_text
     if tldr_is_auto:
-        tldr_text = make_tldr(meta["abstract"])
+        tldr_text = make_tldr(meta["abstract"]) + " <!-- TLDR: refine -->"
+    venue = venue or meta.get("journal_ref") or "arXiv.org"
 
-    lines = [f'#### [{meta["title"]}]({abs_url})']
-
-    meta_tokens = []
-    if aff:
-        meta_tokens.append(f"`{aff}`")
-    if venue:
-        meta_tokens.append(f"`{venue}`")
-    if meta.get("date"):
-        meta_tokens.append(meta["date"])
-    if base:
-        meta_tokens.append(f"Base: `{base}`")
-    meta_tokens.append(f"[PDF]({pdf_url})")
+    lines = [f'🔹 [{meta["title"]}]({ABS_URL.format(id=meta["id"])})',
+             f'- 🔗 **arXiv PDF Link:** [Paper Link]({PDF_URL.format(id=meta["id"])})']
     if code:
-        token = f"[Code]({code})"
+        name = code.rstrip("/").rsplit("/", 1)[-1]
         badge = github_stars_badge(code)
-        if badge:
-            token += f" {badge}"
-        meta_tokens.append(token)
+        lines.append(f"- 💻 **Official Code:** [{name}]({code})" + (f" {badge}" if badge else ""))
     if project:
-        meta_tokens.append(f"[Project]({project})")
-    lines.append(" · ".join(meta_tokens))
-    lines.append("")
-    lines.append(f"> **TL;DR.** {tldr_text}")
-    if tldr_is_auto:
-        lines.append("<!-- TLDR: refine -->")
-    lines.append("")
-    lines.append("<details><summary>Abstract</summary>")
-    lines.append("")
-    lines.append(meta["abstract"])
-    lines.append("")
-    lines.append("</details>")
+        lines.append(f"- 🌐 **Project Page:** [Link]({project})")
+    lines += [
+        f'- 👤 **Authors:** {", ".join(meta["authors"])}',
+        f'- 🗓️ **Date:** {meta.get("date") or "?"}',
+        f"- 📑 **Publisher:** {venue}",
+        f"- 💡 **TL;DR:** {tldr_text}",
+        "- 📝 **Abstract:**",
+        "    <details>",
+        "    <summary>Expand</summary>",
+        f'    {meta["abstract"]}',
+        "    </details>",
+    ]
     return "\n".join(lines)
 
 
 # --------------------------------------------------------------------------- #
 # README insertion
 
-def find_section_bounds(text, section):
-    """Return (insert_line_index, heading_level) for the named section.
-
-    insert_line_index is the line at which to insert a new entry (end of the
-    section, just before the next heading of the same or higher level).
-    """
-    lines = text.splitlines()
-    head_re = re.compile(r"^(#{1,6})\s+(.*?)\s*$")
-    start = None
-    level = None
-    for i, line in enumerate(lines):
-        m = head_re.match(line)
-        if m and normalize_title(m.group(2)) == normalize_title(section):
-            start = i
-            level = len(m.group(1))
-            break
-    if start is None:
-        raise FetchError(
-            f"section {section!r} not found in README. "
-            "Add the heading first, or check spelling."
-        )
-
-    end = len(lines)
-    for j in range(start + 1, len(lines)):
-        m = head_re.match(lines[j])
-        if m and len(m.group(1)) <= level:
-            end = j
-            break
-    # back up over trailing blank lines so we insert right after content
-    while end - 1 > start and lines[end - 1].strip() == "":
-        end -= 1
-    return end, level
+ENTRY_ID_RE = re.compile(r"arxiv\.org/abs/(\d{4})\.(\d{4,5})")
 
 
-def insert_entry(readme_path, section, entry_md):
+def _slug(section):
+    return re.sub(r"[^a-z0-9 -]", "", section.lower()).replace(" ", "-")
+
+
+def insert_entry(readme_path, section, entry_md, arxiv_id):
+    """Insert entry into `### section`, keeping the section newest-first by arXiv id,
+    and bump the section's count in the table of contents."""
     with open(readme_path, encoding="utf-8") as f:
         text = f.read()
-    insert_at, _ = find_section_bounds(text, section)
-    lines = text.splitlines()
-    block = ["", entry_md]  # blank separator + entry
-    new_lines = lines[:insert_at] + block + lines[insert_at:]
-    new_text = "\n".join(new_lines)
-    if not new_text.endswith("\n"):
-        new_text += "\n"
-    with open(readme_path, "w", encoding="utf-8") as f:
-        f.write(new_text)
+    heading = f"### {section}\n"
+    if heading not in text:
+        names = re.findall(r"^### (.+)$", text, re.M)
+        raise FetchError(f"section {section!r} not found. Sections: {names}")
+    start = text.index(heading) + len(heading)
+    nxt = re.search(r"^#{1,3} ", text[start:], re.M)
+    end = start + nxt.start() if nxt else len(text)
+    sec = text[start:end]
 
-
-def replace_stub(readme_path, stub_query, entry_md):
-    """Replace an existing `#### ` stub block (matched by heading text) in place."""
-    with open(readme_path, encoding="utf-8") as f:
-        text = f.read()
-    lines = text.splitlines()
-    head_re = re.compile(r"^(#{1,6})\s+(.*?)\s*$")
-    want = normalize_title(stub_query)
-    matches = [i for i, ln in enumerate(lines)
-               if (m := head_re.match(ln)) and len(m.group(1)) == 4
-               and want in normalize_title(m.group(2))]
-    if not matches:
-        raise FetchError(f"no #### stub heading matching {stub_query!r} found")
-    if len(matches) > 1:
-        raise FetchError(
-            f"{len(matches)} stub headings match {stub_query!r}; be more specific")
-    start = matches[0]
-    end = len(lines)
-    for j in range(start + 1, len(lines)):
-        if head_re.match(lines[j]):
-            end = j
+    # split the section into entry blocks (each starts with "🔹 ")
+    parts = re.split(r"(?m)^(?=🔹 )", sec)
+    lead, blocks = parts[0], parts[1:]
+    new_key = tuple(int(x) for x in arxiv_id.split("."))
+    pos = len(blocks)
+    for i, b in enumerate(blocks):
+        m = ENTRY_ID_RE.search(b.split("\n", 1)[0])
+        key = (int(m.group(1)), int(m.group(2))) if m else (0, 0)
+        if new_key > key:
+            pos = i
             break
-    new_lines = lines[:start] + entry_md.split("\n") + [""] + lines[end:]
-    new_text = "\n".join(new_lines)
-    if not new_text.endswith("\n"):
-        new_text += "\n"
+    blocks.insert(pos, entry_md.rstrip("\n") + "\n\n")
+    if not lead.strip():
+        lead = "\n"
+    new_sec = lead + "".join(blocks)
+    text = text[:start] + new_sec + text[end:]
+
+    slug = _slug(section)
+    text, n = re.subn(rf"(\[{re.escape(section)}\]\(#{re.escape(slug)}\) )\((\d+)\)",
+                      lambda m: f"{m.group(1)}({int(m.group(2)) + 1})", text, count=1)
+    if n != 1:
+        sys.stderr.write("[warn] table-of-contents count not updated; fix it by hand\n")
     with open(readme_path, "w", encoding="utf-8") as f:
-        f.write(new_text)
+        f.write(text)
 
 
 def id_already_present(readme_path, arxiv_id):
@@ -439,17 +398,11 @@ def main():
     src.add_argument("--url", help="arXiv abs/pdf URL")
     src.add_argument("--title", help="paper title (Atom API search, no HTML fallback)")
 
-    p.add_argument("--section", default="Benchmarks",
-                   help="README heading to insert under (default: Benchmarks)")
-    p.add_argument("--replace", action="store_true",
-                   help="replace an existing stub (matched by --stub) in place "
-                        "instead of appending to a section")
-    p.add_argument("--stub", help="heading text of the #### stub to replace (with --replace)")
+    p.add_argument("--section", required=True,
+                   help="exact `### ` section name, e.g. 'Multimodal Search Agents'")
     p.add_argument("--readme", default="README.md")
     p.add_argument("--tldr", help="one-line TL;DR (recommended; else first-sentence fallback)")
-    p.add_argument("--affiliation", help="affiliation (arXiv rarely provides this)")
-    p.add_argument("--venue", help="venue, e.g. 'ICLR 2026'")
-    p.add_argument("--base", help="base model, e.g. 'Qwen2.5-VL'")
+    p.add_argument("--venue", help="venue, e.g. 'ICLR 2026' (default: arXiv.org)")
     p.add_argument("--code", help="code repo URL")
     p.add_argument("--project", help="project page URL")
     p.add_argument("--html-only", action="store_true",
@@ -473,34 +426,23 @@ def main():
             return 0
 
         meta = fetch_meta_html(arxiv_id) if args.html_only else fetch_meta(arxiv_id)
-        entry = render_entry(
-            meta, tldr=args.tldr, affiliation=args.affiliation, venue=args.venue,
-            base=args.base, code=args.code, project=args.project,
-        )
+        entry = render_entry(meta, tldr=args.tldr, venue=args.venue,
+                             code=args.code, project=args.project)
 
         if args.dry_run:
             print(entry)
-        elif args.replace:
-            if not args.stub:
-                raise FetchError("--replace requires --stub")
-            replace_stub(args.readme, args.stub, entry)
         else:
-            insert_entry(args.readme, args.section, entry)
+            insert_entry(args.readme, args.section, entry, arxiv_id)
 
-        # short report to stderr
-        aff_status = (args.affiliation or (meta["affiliations"][0]
-                      if meta["affiliations"] else "(none from arXiv — omitted)"))
-        tldr_status = "manual" if args.tldr else "AUTO (refine!)"
         sys.stderr.write(
             "\n[report]\n"
-            f"  id        : {arxiv_id}\n"
-            f"  title     : {meta['title']}\n"
-            f"  date      : {meta['date'] or '?'}\n"
-            f"  source    : {meta['source']}\n"
-            f"  affiliation: {aff_status}\n"
-            f"  tldr      : {tldr_status}\n"
-            f"  section   : {args.section}\n"
-            f"  written   : {'no (dry-run)' if args.dry_run else args.readme}\n"
+            f"  id      : {arxiv_id}\n"
+            f"  title   : {meta['title']}\n"
+            f"  date    : {meta['date'] or '?'}\n"
+            f"  source  : {meta['source']}\n"
+            f"  tldr    : {'manual' if args.tldr else 'AUTO (refine!)'}\n"
+            f"  section : {args.section}\n"
+            f"  written : {'no (dry-run)' if args.dry_run else args.readme}\n"
         )
         return 0
     except FetchError as e:

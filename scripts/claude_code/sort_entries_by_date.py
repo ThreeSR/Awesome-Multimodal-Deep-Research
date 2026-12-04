@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
 """Reorder the paper entries in README.md by arXiv id, most-recent first.
 
-Each entry is a `#### ...` block; sections are delimited by `#`/`##`/`###`
-headings. Within every section the `####` entries are sorted by their arXiv id
-YYMM.NNNNN (descending), which orders by submission time even within the same
-month. Entries with no arXiv id (proprietary products, pending stubs) sort to
-the bottom, keeping their relative order. Content inside fenced code blocks
-(e.g. the template in How to Contribute) is ignored so its example `####` is
-never touched.
+Each entry starts with a line beginning with `🔹 ` and runs until the next
+entry or the next heading. Within every `###` section the entries are sorted by
+their arXiv id (YYMM.NNNNN), newest first; entries without an arXiv id (repos,
+product pages) go to the bottom of their section in their current order.
+Fenced code blocks (e.g. the example in How to Contribute) are left alone.
 
 Usage: python3 scripts/claude_code/sort_entries_by_date.py [README.md]
 """
@@ -20,57 +18,49 @@ with open(PATH, encoding="utf-8") as f:
     lines = f.read().split("\n")
 
 fence_re = re.compile(r"^\s*`{3,}")
-head_re = re.compile(r"^(#{1,6})\s+(.*)$")
-# Sort by arXiv id: YYMM.NNNNN encodes the submission time (year-month + an
-# in-month sequence number), so it orders entries more precisely than the
-# coarser YYYY-MM meta date, including within the same month.
-id_re = re.compile(r"arxiv\.org/(?:abs|pdf)/(\d{4})\.(\d{4,5})")
+head_re = re.compile(r"^#{1,6}\s")
+id_re = re.compile(r"arxiv\.org/abs/(\d{4})\.(\d{4,5})")
 
-# Mark which lines sit inside a fenced code block (toggle on each ``` line).
 in_fence = False
-fenced = [False] * len(lines)
-for i, ln in enumerate(lines):
+fenced = []
+for ln in lines:
     if fence_re.match(ln):
-        fenced[i] = True            # the fence marker line itself
+        fenced.append(True)
         in_fence = not in_fence
     else:
-        fenced[i] = in_fence
+        fenced.append(in_fence)
 
 
-def heading_level(i):
-    if fenced[i]:
-        return None
-    m = head_re.match(lines[i])
-    return len(m.group(1)) if m else None
+def is_entry(i):
+    return not fenced[i] and lines[i].startswith("🔹 ")
+
+
+def is_heading(i):
+    return not fenced[i] and bool(head_re.match(lines[i]))
 
 
 def id_key(block):
-    """(yymm, number) of the first arXiv id in the block; (0, 0) if none."""
-    for ln in block:
-        m = id_re.search(ln)
-        if m:
-            return (int(m.group(1)), int(m.group(2)))
-    return (0, 0)
+    m = id_re.search(block[0])
+    return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
 
 
 out = []
-i = 0
-n = len(lines)
+i, n = 0, len(lines)
 while i < n:
-    if heading_level(i) == 4:
-        # Collect a run of consecutive #### entry blocks within this section.
+    if is_entry(i):
         entries = []
-        while i < n and heading_level(i) == 4:
+        while i < n and is_entry(i):
             j = i + 1
-            while j < n and heading_level(j) is None:
+            while j < n and not is_entry(j) and not is_heading(j):
                 j += 1
             entries.append(lines[i:j])
             i = j
+        # stable sort: equal keys (no arXiv id) keep their order
         for block in sorted(entries, key=id_key, reverse=True):
             while block and block[-1].strip() == "":
                 block.pop()
             out.extend(block)
-            out.append("")  # exactly one blank line after each entry
+            out.append("")
     else:
         out.append(lines[i])
         i += 1
