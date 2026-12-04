@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you find this paper list useful for your research, please cite it as below."
+type: software
+authors:
+  - family-names: Sun
+    given-names: Rui
+  - name: "Awesome-Multimodal-Deep-Research Contributors"
+title: "Awesome-Multimodal-Deep-Research: Paper List of Multimodal Deep Research"
+version: "1.0.0"
+date-released: "2026-12-03"
+url: "https://github.com/ThreeSR/Awesome-Multimodal-Deep-Research"
+repository-code: "https://github.com/ThreeSR/Awesome-Multimodal-Deep-Research"
