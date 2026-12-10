@@ -68,13 +68,13 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
 - 🎯 [Search-Augmented Perception](#search-augmented-perception) (3)
 - 📊 [Multimodal Report Generation](#multimodal-report-generation) (3)
 - 🧠 [Memory and Context Management](#memory-and-context-management) (4)
-- 🔬 [Automated Research Agents](#automated-research-agents) (7)
+- 🔬 [Automated Research Agents](#automated-research-agents) (8)
 - 🏢 [Industry Systems and Model Cards](#industry-systems-and-model-cards) (5)
 - 🧩 [Other Related Work](#other-related-work) (3)
 
 **Surveys**
 
-- 📚 [Surveys](#surveys) (2)
+- 📚 [Surveys](#surveys) (3)
 
 ### Training Data
 
@@ -1875,6 +1875,19 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     Command-line coding agents (e.g., Claude Code, Gemini CLI) can already read and write files and sustain long sessions, yet end-to-end research still fragments across chat tools, IDEs, terminals, and writing environments, and the decisions that make it auditable are rarely preserved. We present Dr. Claw, an open-source workspace that wraps existing coding-agent executors in a controllable and auditable human-in-the-loop workflow rather than introducing another autonomous agent. Persistent state objects, a reusable skill library, and multi-executor coordination link human decisions to AI execution, turning planning, execution, and writing into one traceable, recoverable loop. We demonstrate Dr. Claw through an interactive three-view scenario and a failure-recovery walkthrough, and evaluate it against a bare command-line agent sharing the same backend executor, so the comparison contrasts the whole orchestration layer (task graph, state objects, and skill library) with the agent it wraps. Holding the executor fixed, Dr. Claw scores higher on research completeness while persisting an auditable, recoverable process trail. Demo access: repository this https URL, released under AGPL-3.0 with GPL-3.0 upstream components.
     </details>
 
+🔹 [Agon: An Autonomous Large-Scale Omnidisciplinary Research System Built on Prompt Economy](https://arxiv.org/abs/2606.24177)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2606.24177)
+- 💻 **Official Code:** [Agon](https://github.com/AutoResearch-Factory/Agon) [![Stars](https://img.shields.io/github/stars/AutoResearch-Factory/Agon?style=social)](https://github.com/AutoResearch-Factory/Agon)
+- 👤 **Authors:** Youran Sun, Xingyu Ren, Chugang Yi, Jiaxuan Guo, Kejia Zhang, Jianda Du, Haizhao Yang
+- 🗓️ **Date:** 2026-06-23
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Agon: an autonomous research system built on Prompt Economy, which treats prompt engineering as an engineering discipline. With 18 roles and 230.6 KiB of prompts, it has run in more than 10 fields without code changes, and its longest run went 30 days unattended.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Large language models are making research scalable. We present Agon, a research orchestrator designed to probe the limits of automated research. Agon is built on six design principles: Prompt Economy, Future-Facing, Minimal Prompts, OmniDisciplinary, Massive Parallelism, and Zero-Code. We deployed Agon across domains using only brief topic descriptions as starting points and no human-written code. These deployments demonstrate scalability but also reveal previously unseen classes of failure that are difficult to address through prompt engineering. We organize these failures into a taxonomy along four dimensions: severity, fixability, visibility, and capability locus. Together, these results show that Agon is pushing research towards a new paradigm: machines scale, humans steer. Our code is publicly available at \href{this https URL}{this GitHub repository}.
+    </details>
+
 🔹 [AutoResearchClaw: Self-Reinforcing Autonomous Research with Human-AI Collaboration](https://arxiv.org/abs/2605.20025)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2605.20025)
 - 💻 **Official Code:** [AutoResearchClaw](https://github.com/aiming-lab/AutoResearchClaw) [![Stars](https://img.shields.io/github/stars/aiming-lab/AutoResearchClaw?style=social)](https://github.com/aiming-lab/AutoResearchClaw)
@@ -2020,4 +2033,15 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     <details>
     <summary>Expand</summary>
     This survey examines the rapidly evolving field of Deep Research systems -- AI-powered applications that automate complex research workflows through the integration of large language models, advanced information retrieval, and autonomous reasoning capabilities. We analyze more than 80 commercial and non-commercial implementations that have emerged since 2023, including OpenAI/Deep Research, Gemini/Deep Research, Perplexity/Deep Research, and numerous open-source alternatives. Through comprehensive examination, we propose a novel hierarchical taxonomy that categorizes systems according to four fundamental technical dimensions: foundation models and reasoning engines, tool utilization and environmental interaction, task planning and execution control, and knowledge synthesis and output generation. We explore the architectural patterns, implementation approaches, and domain-specific adaptations that characterize these systems across academic, scientific, business, and educational applications. Our analysis reveals both the significant capabilities of current implementations and the technical and ethical challenges they present regarding information accuracy, privacy, intellectual property, and accessibility. The survey concludes by identifying promising research directions in advanced reasoning architectures, multimodal integration, domain specialization, human-AI collaboration, and ecosystem standardization that will likely shape the future evolution of this transformative technology. By providing a comprehensive framework for understanding Deep Research systems, this survey contributes to both the theoretical understanding of AI-augmented knowledge work and the practical development of more capable, responsible, and accessible research technologies. The paper resources can be viewed at this https URL.
+    </details>
+
+🔹 [What's Missing in Autonomous Research? A Systematization of Systems, Benchmarks, and Verification](https://doi.org/10.21203/rs.3.rs-10060294/v1)
+- 👤 **Authors:** Xingyu Ren, Youran Sun, Chugang Yi, Kejia Zhang, Jiaxuan Guo, Jianda Du, Haizhao Yang
+- 🗓️ **Date:** 2026-07-14
+- 📑 **Publisher:** Research Square (preprint)
+- 💡 **TL;DR:** A survey that maps 56 autonomous research systems on seven axes and reviews their benchmarks and verifier routes. Most systems can generate research artifacts, but few can block a weak result before release.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Autonomous research has rapidly expanded from isolated research-assistant systems to systems that automate increasingly large portions of scientific workflows. This expansion has made the literature difficult to synthesize, since existing work uses overlapping terminology, addresses different stages of the research process, reports heterogeneous forms of evidence, and evaluates systems using benchmarks that are often not directly comparable. To address this fragmentation, this survey systematizes public work on autonomous research through June 2026. For systems, we organize 56 systems along seven axes, namely loop topology (L), verifier gate scope (G), orchestration mode (O), portfolio parallelism (P), artifact substrate (A), disciplinary coverage (DC), and lifecycle coverage (LC). We also report an Evidence Reliability Grade (R-grade) for each system to record public-evidence strength rather than system capability. For evaluation and verification, we map benchmark targets (reconstruction, optimization, process quality, and soundness) and verifier routes (execution/deployment checks, formal/statistical gates, evidence bundles, and LLM judges). Read together, these axes expose a gap between what systems produce and what they can defend. Most reviewed systems can generate research artifacts, yet few can block a weak result before release. No reviewed public system reaches a full-manuscript release gate (G-paper-full), agent-dispatcher orchestration (O2), a multi-project portfolio (P2), or cross-disciplinary validation in the DC-Evidence column (DC3), and only four gate even selected paper-level claims (G-paper-partial). The resulting field map places each system by both its production and its defensibility, and makes the missing release architecture explicit.
     </details>
