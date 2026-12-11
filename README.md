@@ -51,32 +51,44 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
 
 **Data and Benchmarks**
 
-- 🗂️ [Training Data](#training-data) (5)
+- 🗂️ [Training Data](#training-data) (6)
 - 🔤 [Text Deep Research Benchmarks](#text-deep-research-benchmarks) (14)
-- 🖼️ [Multimodal Search Benchmarks](#multimodal-search-benchmarks) (18)
-- 🎬 [Video Search Benchmarks](#video-search-benchmarks) (2)
-- 📝 [Report Generation Benchmarks](#report-generation-benchmarks) (2)
-- 🎨 [Knowledge-Intensive Generation Benchmarks](#knowledge-intensive-generation-benchmarks) (3)
+- 🖼️ [Multimodal Search Benchmarks](#multimodal-search-benchmarks) (43)
+- 🎬 [Video Search Benchmarks](#video-search-benchmarks) (7)
+- 📝 [Report Generation Benchmarks](#report-generation-benchmarks) (4)
+- 🎨 [Knowledge-Intensive Generation Benchmarks](#knowledge-intensive-generation-benchmarks) (4)
 - 🧭 [General and Perception Evaluation](#general-and-perception-evaluation) (7)
 
 **Models and Methods**
 
-- 🔎 [Text Deep Research Agents](#text-deep-research-agents) (27)
-- 👁️ [Multimodal Search Agents](#multimodal-search-agents) (35)
-- 🎞️ [Video Deep Research Agents](#video-deep-research-agents) (3)
-- 🖌️ [Search-Augmented Generation Agents](#search-augmented-generation-agents) (16)
-- 🎯 [Search-Augmented Perception](#search-augmented-perception) (3)
-- 📊 [Multimodal Report Generation](#multimodal-report-generation) (3)
-- 🧠 [Memory and Context Management](#memory-and-context-management) (4)
+- 🔎 [Text Deep Research Agents](#text-deep-research-agents) (31)
+- 👁️ [Multimodal Search Agents](#multimodal-search-agents) (97)
+- 🎞️ [Video Deep Research Agents](#video-deep-research-agents) (12)
+- 🖌️ [Search-Augmented Generation Agents](#search-augmented-generation-agents) (18)
+- 🎯 [Search-Augmented Perception](#search-augmented-perception) (9)
+- 📊 [Multimodal Report Generation](#multimodal-report-generation) (11)
+- 🧠 [Memory and Context Management](#memory-and-context-management) (9)
 - 🔬 [Automated Research Agents](#automated-research-agents) (8)
-- 🏢 [Industry Systems and Model Cards](#industry-systems-and-model-cards) (5)
-- 🧩 [Other Related Work](#other-related-work) (3)
+- 🏢 [Industry Systems and Model Cards](#industry-systems-and-model-cards) (6)
+- 🧩 [Other Related Work](#other-related-work) (11)
 
 **Surveys**
 
 - 📚 [Surveys](#surveys) (3)
 
 ### Training Data
+
+🔹 [DocArena: Turning Raw Documents into Controllable Training Environments for Document Search Agents](https://arxiv.org/abs/2606.26122)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2606.26122)
+- 👤 **Authors:** Jiamian Wang, Ruiyi Zhang, Tong Yu, Jing Shi, Samyadeep Basu, Rajiv Jain, Zhiqiang Tao, Tong Sun
+- 🗓️ **Date:** 2026-05-27
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** DocArena: an automated pipeline that turns raw multimodal documents into controllable (question, answer, evidence) training environments for RL of document search agents.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Recent methods train search agents via reinforcement learning from (question, answer, evidence) tuples without requiring expert trajectories. The tuples serve as the training environment, and whose properties directly shape what search strategies and generalization abilities the agent can develop. While prior works have made encouraging progress in improving training data quality, existing environments remain predominantly text-based and existing approaches can struggle to construct training environments that are controllable, scalable, and account for multimodal data. Given this, we propose DocArena, a fully automated data curation pipeline building on the practical need for multimodal document search and question-answering. It transforms raw document collections into training environments for search agents without any human annotation. The pipeline first structures and indexes documents through MLLM-based visual perception, then profiles and leverage the cross-page information distribution to construct reasoning-intensive QA pairs, as well as performs cascaded quality assurance operations via MLLM. We introduce DocArena-79K with QA pairs from 8,336 documents spanning 16 domains and 49 languages. We further design a Doc-Search agent infrastructure that decouples visual perception from the policy model, allowing text-based LLMs to serve as the reasoning backbone for multimodal document retrieval and QA. Under a unified evaluation framework where only the policy model differs, experiments on six multimodal document scenarios and seven text-based QA benchmarks show that agents trained on DocArena data achieve the best performance on both retrieval accuracy and QA quality. Further analysis on agent search behaviors confirms the effectiveness and controllability of the constructed training environment.
+    </details>
 
 🔹 [FVQA (from MMSearch-R1)](https://arxiv.org/abs/2506.20670)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2506.20670)
@@ -314,6 +326,30 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
 
 ### Multimodal Search Benchmarks
 
+🔹 [Beyond Entity Recognition: Vision-Centric Knowledge Visual Question Answering](https://arxiv.org/abs/2611.25680)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2611.25680)
+- 👤 **Authors:** Jiatong Ma, Yuchen Liu, Longteng Guo, Yichen Yuan, Yuze Wu, Dongze Hao, Ru Zhen, Yanhao Zhang, Haonan Lu, Jing Liu
+- 🗓️ **Date:** 2026-11-19
+- 📑 **Publisher:** EACL 2027
+- 💡 **TL;DR:** VC-VQA: a vision-centric knowledge VQA benchmark where models must retrieve external visual evidence, with images involved before or after retrieval, beyond entity recognition.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    We propose VC-VQA, a large-scale benchmark for vision-centric knowledge reasoning, aiming to systematically evaluate the capabilities of Multimodal Large Language Models (MLLMs) in fine-grained visual knowledge acquisition and complex multi-stage reasoning. Unlike existing benchmarks that primarily treat visual information as entity recognition and rely on text-based external knowledge, VC-VQA explicitly models the role of visual information by considering both its source (internal vs. external images) and stage of involvement (pre-retrieval vs. post-retrieval). Specifically, VC-VQA requires models to retrieve external visual evidence, identify visual clues before retrieval, and localize, verify, or match retrieved knowledge against the internal image. We further construct a controlled multimodal knowledge base with traceable textual and visual evidence for each sample. We evaluate 21 representative MLLMs under four settings: no external knowledge, with provided evidence, knowledge base retrieval, and open-web search. Experimental results lead to three key findings: current models still struggle with vision-centric knowledge reasoning; fine-grained visual knowledge acquisition remains the primary bottleneck; and agentic retrieval highlights the value of multi-step planning and cross-modal knowledge integration. Overall, VC-VQA provides a more challenging benchmark for evaluating vision-centric knowledge reasoning in MLLMs. Our code and dataset are available at https://github.com/CASIA-IVA-Lab/VC-VQA.
+    </details>
+
+🔹 [Omni-Workspace: Benchmarking Omni-Modal AI Assistants on Multimodal Workspace Tasks](https://arxiv.org/abs/2611.19202)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2611.19202)
+- 👤 **Authors:** Yuhao Wang, Yucheng Zhao, Yiran Zhong, Feida Zhu, Hongcheng Liu, Qichao Wang, Ming Ma, Yu Wang
+- 🗓️ **Date:** 2026-11-14
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Omni-Workspace: a benchmark for omni-modal assistants completing tasks across heterogeneous files and modalities with cross-file dependencies in a realistic workspace.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Omni-modal agents are expected to move beyond multimodal understanding toward completing complex tasks in realistic multimodal environments. In these settings, information is distributed across heterogeneous files and modalities, with cross-file and cross-modal dependencies requiring agents to continually coordinate perception, reasoning, and tool use as newly gathered evidence informs subsequent actions. However, existing omni-modal benchmarks primarily focus on multimodal perception and understanding, leaving complex task completion through sustained interaction with multimodal workspaces underexplored. We introduce Omni-Workspace, a benchmark comprising 380 deep-research-style tasks across four multimodal workspace types and two difficulty levels. These tasks require agents to inspect and process workspace files, retrieve external information when needed, integrate evidence across files and modalities, and produce artifacts satisfying explicit requirements. Evaluating 18 representative models reveals limitations in long-horizon multimodal workspace execution, with the best model scoring only 65.93 on average. Further analysis identifies multimodal context inflation and task-state drift as recurring challenges. Motivated by these findings, we further propose OmniFocus, a lightweight approach combining multimodal working-memory management with explicit task-state tracking to improve performance and efficiency. Omni-Workspace advances the evaluation and development of omni-modal agents toward autonomous completion of complex tasks in multimodal workspaces.
+    </details>
+
 🔹 [VisSearch-Bench: Evaluating Long Horizon Visual Search in Multimodal Agents](https://arxiv.org/abs/2611.04894)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2611.04894)
 - 👤 **Authors:** ZhengXian Wu, Qianhao Nie, Zhuohong Chen, Junjie Gao, Yuyao Zhang, Yunyao Yu, Hangrui Xu, Cheng Cheng, Guiyu Ma, Jin Zhang, Xingzhong Xu, Kai Yang, Haoqian Wang
@@ -324,6 +360,18 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     <details>
     <summary>Expand</summary>
     Multimodal agents use web and image tools to answer questions beyond their internal knowledge. Some search tasks use images mainly to identify an initial entity, then rely on text retrieval. These tasks offer limited insight into how agents connect information across images, objects, and search steps. We therefore focus on visual context management. This involves organizing and using visual information and linking it to other findings during search. Visually intensive tasks require agents to combine object appearance, local details, or spatial relations with external information. We introduce VisSearch-Bench, with 204 human-written tasks across 7 main domains and 25 subdomains. It covers Set-wise Visual Search, Sequential Visual Search, Hybrid Wide-Deep Search, Competitive Visual Disambiguation, and Visual-Structure-Guided Search. Each task provides a reference answer, traceable evidence, and scoring rules. Accuracy measures complete task success, while Process Score measures the correctness and completeness of individual results and subquestion answers. Across 16 multimodal models, the best system fully solves only 26.47% of tasks, even with search tools. These results highlight the challenge of linking visual evidence with search results to produce complete answers.
+    </details>
+
+🔹 [TreasuryQA Bench: Can AI Agents Work an Archive of Scanned Financial Records?](https://arxiv.org/abs/2610.38924)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2610.38924)
+- 👤 **Authors:** Ritiz Tambi, Sahar Shayegan, Joshua Meyer, Sun Kim, Ali Khan, Victor Shih, Mehdi Jamei, Andi Partovi
+- 🗓️ **Date:** 2026-10-28
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** TreasuryQA Bench: 70 questions over 1,435 scanned U.S. Treasury publications in a Dropbox twin, where agents must both search the archive via MCP and read scanned pages.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Organisations keep decades of financial records as scanned PDFs on shared drives, and AI agents can now reach those drives through Model Context Protocol (MCP) servers. Existing benchmarks do not mirror this production setting because they simplify the task. In some, the relevant documents are handed to the agent, so it never has to search. In others, the agent searches through documents with pre-extracted text, so it never has to read scanned images. We introduce TreasuryQA Bench, which requires both: 70 questions over 1,435 scanned U.S. Treasury publications, held in Veris's high-fidelity Dropbox twin. In each task the agent searches for the relevant file through Dropbox's MCP server, reads the pages it needs with Reducto's hosted OCR server or its own tools, and replies with one exact figure. A Python grader checks each answer against an accepted range around the correct value. In this paper we present results from ten agents. The best, Claude Opus 5.5 in Claude Code, solves 64.8% of attempts and the worst, GPT-5.6 Terra in Codex, solves 16.7%, so the benchmark is far from saturated. We also test how scan quality affects performance: every agent solves fewer tasks on the blurriest scans. Most failed attempts reply with a wrong number rather than no number, and the most common cause is a digit misread from the scan. Three worked examples are included with their answer keys.
     </details>
 
 🔹 [Deep Search in Real-World Web Environments](https://arxiv.org/abs/2610.30181)
@@ -338,6 +386,19 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     Despite substantial progress in Deep Search agents, their ability to conduct end-to-end research in real-world open Web environments remains insufficiently evaluated. Unlike static retrieval settings, information on the real-world Web is distributed across diverse sources, modalities, and heterogeneous formats, often involving complex interaction mechanisms that require agents to autonomously search for, access, and integrate relevant evidence during execution. To address this gap, we introduce the OpenDS task, designed to evaluate agents' ability to perform multi-step deep search in the live, open Web. This task requires agents to autonomously explore the real Web, discover and connect relevant evidence from multiple independent sources through Web search, browser interaction, and evidence processing, and ultimately determine a unique factual answer. Building on this task formulation, we construct OpenDS-World, a benchmark comprising 200 challenging tasks spanning diverse information modalities, heterogeneous file formats, and interactive access requirements, with independent human verification to ensure evidence validity and answer uniqueness. We evaluate 12 frontier models under a unified tool environment and execution protocol. The best-performing model achieves 39.0% accuracy, while human evaluation across 1,000 independent attempts yields 21.1% accuracy. Further analyses of tool usage, search cost, termination behavior, and failure recovery reveal substantial differences in research strategies across models, as well as persistent challenges in tool coordination and long-horizon search management. OpenDS-World provides a unified evaluation platform for systematically assessing and advancing agents' autonomous deep search capabilities in real-world open Web environments.
     </details>
 
+🔹 [EviScene: Beyond "Is It AI?" for Agentic Image Factuality Assessment](https://arxiv.org/abs/2610.14609)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2610.14609)
+- 💻 **Official Code:** [EVISCENE](https://github.com/wangzian828/EVISCENE) [![Stars](https://img.shields.io/github/stars/wangzian828/EVISCENE?style=social)](https://github.com/wangzian828/EVISCENE)
+- 👤 **Authors:** ZiAn Wang, Ruiqi Liu, Zhengbo Zhang, Yi Han, Jialiang Shen, Ruoxin Chen, Manni Cui, Ximo Zhu, Jin Jiang, Mingzhe Liu, Linhao Wang, Wenhao Wang, Shu Wu
+- 🗓️ **Date:** 2026-10-10
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** EviLens: a 10k-image benchmark for agentic image factuality assessment, where a system must verify with external evidence whether the depicted situation really happened.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Determining whether an image is AI-generated does not establish whether the situation it depicts is factually supported. We formulate Image Factuality Assessment: given an image and a generic verification instruction, a system returns a supported or refuted verdict with an evidence-grounded explanation. Without a supplied textual claim, the system must progressively refine factual questions during investigation and align external evidence with the specific situation depicted. We introduce EviLens, an expert-reviewed benchmark of 10,174 supported and refuted images from controlled construction and web collection, covering twelve factual error types and evaluating both verdict accuracy and evidence sufficiency. We develop EviScene, a multimodal ReAct agent that interleaves visual inspection, external retrieval, and evidence analysis, using new findings to refine its questions and revisit relevant image details. We train a compact policy with supervised fine-tuning on reviewed teacher trajectories, followed by privileged on-policy self-distillation applied to verified decisions from the policy's own investigations. On the 1,527-image test set, the trained Qwen3.5-9B agent achieves 79.05% balanced accuracy and a Strict Evidence Sufficiency Rate (SESR) of 52.26%, improving over the same-backbone base agent by 6.71 and 9.37 percentage points, respectively. Its SESR is the highest among the evaluated agents.Code, models, and data will be released at https://github.com/wangzian828/EVISCENE and https://huggingface.co/ZiAnwang/EviScene.
+    </details>
+
 🔹 [HyperBrowseComp: A Multilingual and Multimodal Stress Test for Web-Browsing Agents](https://arxiv.org/abs/2610.03574)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2610.03574)
 - 👤 **Authors:** Alham Fikri Aji, Faiz Rizki Ramadhan, Zayd M. K. Zuhri, Seung Hun Eddie Han, Ryandito Diandaru, Qinrong Cui, Jan Christian Blaise Cruz, Badrinath Chandana, Peerawat Chomphooyod, Ahmed Attia, Jonibek Mansurov, Emilio Villa-Cueva, Canh Duong Nguyen, Imran Turganov, Minghao Wu, Peerat Limkonchotiwat, Irina Nikishina
@@ -348,6 +409,107 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     <details>
     <summary>Expand</summary>
     We introduce HyperBrowseComp, a multilingual and multimodal browsing benchmark comprising 423 manually authored and human-validated questions across 13 languages, written by native or highly proficient speakers. Questions are designed to be extremely challenging. Each question targets a concise, publicly verifiable answer whose discovery requires locating obscure evidence, following multi-step clue chains, or inspecting heterogeneous sources such as videos, scanned documents, images, or maps. Easier questions are filtered out by evaluating them with models without internet access to reduce the likelihood that they can be answered with parametric knowledge alone. We evaluate several models using provider-native search and a shared external retrieval harness under a common agent protocol. To contextualize model performance and effort, we also conduct a human evaluation on a sample of the questions. HyperBrowseComp provides a challenging testbed for persistent information seeking across languages and evidence modalities, with difficulty arising from discovering and connecting evidence on the open web.
+    </details>
+
+🔹 [NoteVQA: Benchmarking VLMs on Real-Life Questions from Human Communities](https://arxiv.org/abs/2609.15695)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2609.15695)
+- 💻 **Official Code:** [notevqa](https://github.com/AllSpark-Research/notevqa) [![Stars](https://img.shields.io/github/stars/AllSpark-Research/notevqa?style=social)](https://github.com/AllSpark-Research/notevqa)
+- 👤 **Authors:** Haonan Jiang, Guojian Zhan, Jiancong Xie, Shijun Wan, Dongiia Zhao, Cheng Chen, Yahui Liu, Chuan Mu
+- 🗓️ **Date:** 2026-09-14
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** NoteVQA: 252 real everyday visual questions from Xiaohongshu users across 12 categories, for evaluating VLM-powered AI search on long-tail photo-grounded questions.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Vision-language models (VLMs) increasingly power consumer-facing AI search, yet evaluating them on the diversity of everyday visual questions remains challenging. Existing benchmarks often target predefined capabilities, such as multi-hop retrieval or long-form synthesis, whereas users ask photo-grounded questions spanning a long tail of everyday scenarios. Despite advances in VLMs, users on Xiaohongshu, a mainstream Chinese image-sharing platform, continue to turn to other people for help with everyday visual questions. Motivated by this behaviour, we curate NoteVQA from these questions, yielding 252 items across 12 topical categories and 7 user intents. Each item includes a concise reference distilled from expert community responses and a human-audited interleaved reference answer that combines textual explanations with supporting visual evidence. We evaluate both short-answer correctness and interleaved-answer quality. To support the latter, we introduce AgenticInterleave, a single-agent ReAct framework for retrieval-supported answer generation, together with IVR-12, a 12-dimensional rubric for assessing the content, presentation, and image quality of interleaved references and model outputs. Across 9 frontier VLMs, the highest short-answer accuracy is 52.8%, while adding agentic search to Qwen3.5-397B-A17B improves accuracy by only 2.0%. For interleaved answers, the same model running AgenticInterleave scores 3.52 under IVR-12, compared with 4.65 for the human-audited references, with the largest gap in content quality. These results highlight the challenges that everyday visual questions pose for current VLMs in both answer accuracy and the quality of visually grounded explanations.
+    </details>
+
+🔹 [Mr.LHDR: A Benchmark for Multimodal Real-World Long-Horizon Deep Research Agents](https://arxiv.org/abs/2609.11318)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2609.11318)
+- 💻 **Official Code:** [Mr-LHDR](https://github.com/minghaoguo20/Mr-LHDR) [![Stars](https://img.shields.io/github/stars/minghaoguo20/Mr-LHDR?style=social)](https://github.com/minghaoguo20/Mr-LHDR)
+- 👤 **Authors:** Minghao Guo, Meng Cao, Sui Zhao, Siyu Ning, Xin Wang, Haoze Zhao, Jiaxuan Yang, Haihong Hao, Mingfei Han, Shunlin Rong, Haijun Wu, Xiaodan Liang, Xiaojun Chang
+- 🗓️ **Date:** 2026-09-10
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Mr. LHDR: real-world long-horizon multimodal deep research questions built from hidden node-relation graphs, needing about 12 intermediate conclusions each.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Deep research agents are increasingly capable of web search, tool use, multimodal evidence analysis, and information synthesis. However, existing benchmarks mainly evaluate medium-horizon exploration and rarely test whether agents can sustain long, dependency-heavy research processes. We introduce Mr. LHDR (Multimodal real-world Long-Horizon Deep Research), a benchmark for evaluating real-world deep research over long, irreducible chains of interdependent evidence across eight categories. Each question is constructed from a hidden Node-Relation graph and requires an average of 12.1 necessary intermediate conclusions with a mean dependency depth of 10.4 before reaching a short, unique, and verifiable answer. Questions incorporate multimodal evidence, including images, maps, PDFs, logos, charts, tables, and video frames, with at least one non-text element that changes the reasoning state. Mr. LHDR evaluates both final answers and the correctness of intermediate conclusions under annotated dependencies. We evaluate general models, deep research systems, and agent frameworks using Overall Accuracy (OA), Strict Accuracy (SA), Checklist Score (CS), and Dependency-Aware Checklist Score (DACS). Results show that even the strongest system achieves only 43.1% OA and 34.3% SA, indicating that final-answer accuracy substantially overestimates complete research success. Removing images reduces DACS by 12.6 points, demonstrating the importance of multimodal evidence, while SA consistently declines as reasoning chains become longer. These findings reveal sustained, dependency-consistent evidence integration, rather than isolated fact retrieval, as a key bottleneck for current deep research agents.
+    </details>
+
+🔹 [Sci-MMR: Benchmarking Multi-Step Evidence-Grounded Scientific Reasoning in Multimodal Agents](https://arxiv.org/abs/2609.11243)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2609.11243)
+- 👤 **Authors:** Jiaqiang Li, Yajie Yang, Zhiheng Xi, Jiadong Chen, Enyu Zhou, Senjie Jin, Yang Nan, Jiazheng Zhang, Han Wang, Yanxin Li, Dingwei Zhu, Bicheng Deng, Yuhui Wang, Xiang Zheng, Qi Zhang, Lei Bai, Xingjun Ma, Tao Gui
+- 🗓️ **Date:** 2026-09-10
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Sci-MMR: evaluates multi-step, evidence-grounded scientific reasoning in multimodal agents using argument graphs linking claims, citations and figures, not only final answers.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Autonomous research agents are increasingly expected to search the literature, analyze experimental evidence, and generate scientific hypotheses. These capabilities require multi-step evidence grounded reasoning that progressively acquires, integrates, and verifies evidence before reaching a conclusion. Existing multimodal benchmarks, however, largely evaluate final-answer accuracy, leaving open whether predictions are actually supported by traceable scientific evidence. We introduce Sci-MMR, a benchmark for multi-step evidence-grounded scientific reasoning built on structured argument graphs linking scientific claims, citation-grounded knowledge, visual evidence, and supporting regions. Sci-MMR comprises 235 multi-hop reasoning tasks spanning four scientific disciplines, with an average of nine figure panels per task. Evaluating eight frontier multimodal models, we find that answer accuracy consistently exceeds complete-evidence recovery rate by more than 20%, revealing a substantial gap that answer-only evaluation is structurally unable to capture. Through controlled interventions, we identify two fundamental bottlenecks. First, evidence acquisition: models struggle to extract complete structured evidence from scientific figures, accounting for 57.2% of failures. While cropping tools yield modest gains (+4.5 points), providing gold evidence improves accuracy by up to 37.0 points, indicating difficulty in assembling complete multi-region evidence. Second, evidence integration: models struggle to translate available evidence into correct conclusions, accounting for 31.8% of failures, while even with gold evidence the strongest model achieves only 69.1% accuracy on the hardest tasks. These findings indicate that current answer-centric benchmarks substantially overestimate the evidence-grounded reasoning capabilities of multimodal research agents
+    </details>
+
+🔹 [CrossModalQA: A Cross-modal and Multi-hop Benchmark for Multimodal Retrieval-augmented Generation](https://arxiv.org/abs/2609.05518)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2609.05518)
+- 👤 **Authors:** Jiacheng Cai, Zijin Hong, Zheng Yuan, Huachi Zhou, Qinggang Zhang, Xiao Huang
+- 🗓️ **Date:** 2026-08-31
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** CrossModalQA: an open-domain benchmark of cross-modal, multi-hop and multi-image questions for multimodal RAG, beyond single-hop retrieval over given contexts.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Despite the strong capabilities of multimodal large language models (MLLMs), their parametric knowledge remains incomplete and difficult to update, motivating multimodal retrieval-augmented generation (RAG) to ground responses in external text and images. However, existing benchmarks face two major limitations: (i) they typically emphasize single-hop retrieval or reasoning over a small set of provided contexts rather than open-domain evidence discovery; and (ii) they provide fragmented coverage of cross-modal reasoning paths, leaving complex multi-hop and multi-image reasoning underexplored. In this paper, we introduce CrossModalQA, an open-domain benchmark for evaluating multimodal retrieval and reasoning over heterogeneous corpora. CrossModalQA contains 1,863 question-answer pairs constructed from 4,987 Wikipedia articles and 4,431 Wikimedia Commons images. It covers five complementary reasoning paths: vision-to-text, text-to-vision, vision-to-text-to-vision, multi-image intersection, and image-set reasoning. Every question requires retrieving and composing distributed textual and visual evidence, with an average reasoning depth of 3.50 hops. We construct the benchmark through multimodal knowledge graph-guided subgraph sampling and apply rule-based consistency checking and LLM verification to ensure multimodal dependence and traceable evidence. Extensive experiments demonstrate that existing multimodal RAG systems struggle to recover complete evidence chains and can underperform closed-book models when incomplete retrieval introduces distracting context. Further analysis reveals that complete cross-modal retrieval contributes more to answer accuracy than generator scaling, while multi-image retrieval and reasoning remain the primary bottlenecks limiting end-to-end performance.
+    </details>
+
+🔹 [VisDocAgentBench: Benchmarking Agents for Visually Rich Document Retrieval](https://arxiv.org/abs/2608.17889)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2608.17889)
+- 🌐 **Project Page:** [Link](https://hulx2002.github.io/VisDocAgentBench)
+- 👤 **Authors:** Lexiang Hu, Yanzhao Zhang, Mingxin Li, Dingkun Long, Yikang Li, Fuwei Zhang, Yisen Wang, Zhouchen Lin
+- 🗓️ **Date:** 2026-08-18
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** VisDocAgentBench: compares static and agentic retrieval over visually rich documents (2,375 pages, 120 queries with 0 to 2 evidence bridges) under one ranked-output protocol.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Visually rich documents encode relevance through language, layout, structured visual elements, and corpus context, yet retrieval is typically evaluated by one-shot query--page matching. Agentic-search benchmarks usually score downstream question answering or report generation, leaving document ranking under iterative evidence acquisition underexplored. We introduce VisDocAgentBench, a closed-corpus benchmark comparing static and agentic retrieval under a shared ranked-output contract. It contains 2,375 pages from 100 documents and 120 unique-target queries balanced across direct, one-bridge, and two-bridge evidence structures. Relation-preserving construction yields semantic, relational, and visual queries, followed by full-document review and hard-negative validation. A strong late-interaction visual retriever reaches 97.50% Recall@1 on direct items but 2.50% on two-bridge items, exposing the limits of query--target matching when relevance depends on corpus context. Agents recover much of this loss, but planner choice and retrieval representation remain decisive. Every planner performs better with visual retrieval, whose best R@1 reaches 67.50% versus 37.50% for OCR-text. Ablations identify iterative search and page inspection as consequential capabilities, and providing the complete support context improves ranking on both routes. Trace analysis localizes the remaining losses to target discovery, candidate examination, and evidence-role integration. These findings motivate retrieval agents that combine modality-preserving discovery with evidence-directed verification.
+    </details>
+
+🔹 [VistaHop: Benchmarking Long-Horizon Visual DeepSearch](https://arxiv.org/abs/2606.03273)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2606.03273)
+- 👤 **Authors:** Hang He, Chuhuai Yue, Chengqi Dong, Chengcheng Wan, Ting Su, Haiying Sun, Jiajun Chai, Xiaohan Wang, Guojun Yin
+- 🗓️ **Date:** 2026-06-02
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** VistaHop: a benchmark for long-horizon visual deep search, where models must repeatedly revisit image regions and chain fine-grained visual clues across many steps.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Visual DeepSearch tasks require multimodal large language models (MLLMs) to resolve complex visual queries by repeatedly inspecting image regions, grounding reasoning in visual evidence, and connecting fine-grained clues across multiple steps. However, existing benchmarks primarily evaluate single-step visual understanding or isolated visual-query response generation. They have limited difficulty, limited search horizons, and single-pass image inspection, and thus fail to evaluate models' ability to iteratively revisit visual evidence and reason across multiple steps. In this work, we introduce VistaHop, a benchmark designed specifically to evaluate Visual DeepSearch. It evaluates repeated image inspection, visual-anchor grounding, and long-horizon evidence traversal across different visual regions. VistaHop comprises 600 images, 25 visual search scenarios, and 600 Visual DeepSearch tasks. We also propose VistaArena, a unified evaluation framework that supports tool-based interactions, including visual retrieval, image inspection, and evidence-grounded reasoning. Experiments show that even state-of-the-art MLRMs remain far from solving VistaHop, with the best-performing model, SenseNova-MARS-32B, achieving only 26.33% Pass@1. These findings highlight the importance of specialized benchmarks and improved agentic methods for Visual DeepSearch.
+    </details>
+
+🔹 [FIKA-Bench: From Fine-grained Recognition to Fine-Grained Knowledge Acquisition](https://arxiv.org/abs/2605.13193)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2605.13193)
+- 🌐 **Project Page:** [Link](https://ligeng0197.github.io/FIKA-Bench.github.io/)
+- 👤 **Authors:** Geng Li, Yuxin Peng
+- 🗓️ **Date:** 2026-05-13
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** FIKA-Bench: 311 leakage-aware, evidence-grounded instances for fine-grained knowledge acquisition, where systems must search and verify external evidence to recognize unfamiliar objects.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Fine-grained recognition in everyday life is often not a closed-book classification problem: when encountering unfamiliar objects, humans actively search, compare visual details, and verify evidence before deciding. Existing benchmarks primarily evaluate visually recognition, leaving this active external knowledge acquisition ability underexplored. We study fine-grained knowledge acquisition, where a system must seek, verify, and use external evidence to answer open-ended fine-grained recognition questions. We introduce FIKA-Bench, a leakage-aware and evidence-grounded collection of 311 public-source and real-life instances. To ensure high quality, every example is filtered against frontier closed-book models to remove memorized cases and audited to eliminate image-answer leakage, retaining only samples supported by verified evidence. Our evaluation of latest Large Multimodal Models (LMMs) and agents reveals that the task remains a formidable challenge: the best system reaches only 25.1% accuracy, with no model exceeding 30%. Crucially, we find that merely equipping models with tools is insufficient to bridge this gap; agent failures are predominantly driven by wrong entity retrieval and poor visual judgement. These results show that reliable knowledge acquisition needs better agent designs that focus on fine-grained recognition.
+    </details>
+
+🔹 [Omni-DeepSearch: A Benchmark for Audio-Driven Omni-Modal Deep Search](https://arxiv.org/abs/2605.08762)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2605.08762)
+- 💻 **Official Code:** [Omni-DeepSearch](https://github.com/yutao1024/Omni-DeepSearch) [![Stars](https://img.shields.io/github/stars/yutao1024/Omni-DeepSearch?style=social)](https://github.com/yutao1024/Omni-DeepSearch)
+- 👤 **Authors:** Tao Yu, yiming ding, Shenghua Chai, Minghui Zhang, Zhongtian Luo, Xinming Wang, Xinlong Chen, Zhaolu Kang, Junhao Gong, Yuxuan Zhou, Haopeng Jin, Zhiqing Cui, Jiabing Yang, YiFan Zhang, Hongzhu Yi, Zheqi He, Xi Yang, Yan Huang, Liang Wang
+- 🗓️ **Date:** 2026-05-09
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Omni-DeepSearch: 640 audio-driven deep-search questions where models start from audio clips and use text, image and video search for multi-hop answers.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Current omni-modal benchmarks mainly evaluate models under settings where multiple modalities are provided simultaneously, while the ability to start from audio alone and actively search for cross-modal evidence remains underexplored. In this paper, we introduce Omni-DeepSearch, a benchmark for audio-driven omni-modal deep search. Given one or more audio clips and a related question, models must infer useful clues from audio, invoke text, image, and video search tools, and perform multi-hop reasoning to produce a short, objective, and verifiable answer. Omni-DeepSearch contains 640 samples across 15 fine-grained categories, covering four retrieval target modalities and four audio content types. A multi-stage filtering pipeline ensures audio dependence, retrieval necessity, visual modality necessity, and answer uniqueness. Experiments on recent closed-source and open-source omni-modal models show that this task remains highly challenging: the strongest evaluated model, Gemini-3-Pro, achieves only 43.44% average accuracy. Further analyses illustrate key bottlenecks in audio entity inference, query formulation, tool-use reliability, multi-hop retrieval, and cross-modal verification. These results highlight audio-driven omni-modal deep search as an important and underexplored direction for future multimodal agents.
     </details>
 
 🔹 [InterLV-Search: Benchmarking Interleaved Multimodal Agentic Search](https://arxiv.org/abs/2605.07510)
@@ -375,6 +537,70 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     Existing multimodal search agents process target entities sequentially, issuing one tool call per entity and accumulating redundant interaction rounds whenever a query decomposes into independent sub-retrievals. We argue that effective multimodal agents should search wider rather than longer: dispatching multiple grounded queries concurrently within a round. To this end, we present HyperEyes, a parallel multimodal search agent that fuses visual grounding and retrieval into a single atomic action, enabling concurrent search across multiple entities while treating inference efficiency as a first-class training objective. HyperEyes is trained in two stages. For cold-start supervision, we develop a Parallel-Amenable Data Synthesis Pipeline covering visual multi-entity and textual multi-constraint queries, curating efficiency-oriented trajectories via Progressive Rejection Sampling. Building on this, our central contribution, a Dual-Grained Efficiency-Aware Reinforcement Learning framework, operates at two levels. At the macro level, we propose TRACE (Tool-use Reference-Adaptive Cost Efficiency), a trajectory-level reward whose reference is monotonically tightened during training to suppress superfluous tool calls without restricting genuine multi-hop search. At the micro level, we adapt On-Policy Distillation to inject dense token-level corrective signals from an external teacher on failed rollouts, mitigating the credit-assignment deficiency of sparse outcome rewards. Since existing benchmarks evaluate accuracy as the sole metric, omitting inference cost, we introduce IMEB, a human-curated benchmark of 300 instances that jointly evaluates search capability and efficiency. Across six benchmarks, HyperEyes-30B surpasses the strongest comparable open-source agent by 9.9% in accuracy with 5.3x fewer tool-call rounds on average.
     </details>
 
+🔹 [M$^3$-VQA: A Benchmark for Multimodal, Multi-Entity, Multi-Hop Visual Question Answering](https://arxiv.org/abs/2604.25122)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2604.25122)
+- 💻 **Official Code:** [M3VQA](https://github.com/CASIA-IVA-Lab/M3VQA) [![Stars](https://img.shields.io/github/stars/CASIA-IVA-Lab/M3VQA?style=social)](https://github.com/CASIA-IVA-Lab/M3VQA)
+- 👤 **Authors:** Jiatong Ma, Longteng Guo, Yuchen Liu, Zijia Zhao, Dongze Hao, Xuanxu Lin, Jing Liu
+- 🗓️ **Date:** 2026-04-28
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** M³-VQA: a knowledge-based VQA benchmark of multi-entity, multi-hop questions with traceable evidence across multiple documents and a curated multimodal knowledge base.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    We present M$^3$-VQA, a novel knowledge-based Visual Question Answering (VQA) benchmark, to enhance the evaluation of multimodal large language models (MLLMs) in fine-grained multimodal entity understanding and complex multi-hop reasoning. Unlike existing VQA datasets that focus on coarse-grained categories and simple reasoning over single entities, M$^3$-VQA introduces diverse multi-entity questions involving multiple distinct entities from both visual and textual sources. It requires models to perform both sequential and parallel multi-hop reasoning across multiple documents, supported by traceable, detailed evidence and a curated multimodal knowledge base. We evaluate 16 leading MLLMs under three settings: without external knowledge, with gold evidence, and with retrieval-augmented input. The poor results reveal significant challenges for MLLMs in knowledge acquisition and reasoning. Models perform poorly without external information but improve markedly when provided with precise evidence. Furthermore, reasoning-aware agentic retrieval surpasses heuristic methods, highlighting the importance of structured reasoning for complex multimodal understanding. M$^3$-VQA presents a more challenging evaluation for advancing the multimodal reasoning capabilities of MLLMs. Our code and dataset are available at https://github.com/CASIA-IVA-Lab/M3VQA.
+    </details>
+
+🔹 [MERRIN: A Benchmark for Multimodal Evidence Retrieval and Reasoning in Noisy Web Environments](https://arxiv.org/abs/2604.13418)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2604.13418)
+- 🌐 **Project Page:** [Link](https://merrin-benchmark.github.io)
+- 👤 **Authors:** Han Wang, David Wan, Hyunji Lee, Thinh Pham, Mikaela Cankosyan, Weiyuan Chen, Elias Stengel-Eskin, Tu Vu, Mohit Bansal
+- 🗓️ **Date:** 2026-04-15
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** MERRIN: a human-annotated benchmark for search-augmented agents over noisy, conflicting multimodal web results, with queries that give no explicit modality cues.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Motivated by the underspecified, multi-hop nature of search queries and the multimodal, heterogeneous, and often conflicting nature of real-world web results, we introduce MERRIN (Multimodal Evidence Retrieval and Reasoning in Noisy Web Environments), a human-annotated benchmark for evaluating search-augmented agents. MERRIN measures AI agents' ability to identify relevant modalities, retrieve multimodal evidence, and perform multi-hop reasoning over noisy web sources. It differs from prior work in three important aspects: (1) using natural language queries without explicit modality cues, (2) incorporating underexplored modalities such as video and audio, and (3) requiring the retrieval of complex, often noisy or conflicting multimodal evidence during web search. We evaluate diverse search agents powered by ten models, including strong closed-source models (e.g., GPT-5.4-mini, Gemini 3/3.1 Flash/Pro) and open-weight models (Qwen3-4B/30B/235B), across three search settings (no search, native search, and agentic search). Our results show that MERRIN is highly challenging: the average accuracy across all agents is 22.3%, with the best-performing agent reaching only 40.1%. We further observe that while stronger agents like Gemini Deep Research achieve higher performance, gains are modest due to over-exploration; they take more steps and use more tools, but are often distracted by conflicting or partially relevant web content, leading to incorrect answers. Compared to humans, these agents consume more resources yet achieve lower accuracy, largely due to inefficient source selection and an overreliance on text modalities. These findings highlight the need for search agents capable of robust search and reasoning across diverse modalities in noisy web environments, making MERRIN a valuable testbed for evaluating such capabilities.
+    </details>
+
+🔹 [PaperScope: A Multi-Modal Multi-Document Benchmark for Agentic Deep Research Across Massive Scientific Papers](https://arxiv.org/abs/2604.11307)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2604.11307)
+- 💻 **Official Code:** [PaperScope](https://github.com/CherYou/PaperScope) [![Stars](https://img.shields.io/github/stars/CherYou/PaperScope?style=social)](https://github.com/CherYou/PaperScope)
+- 👤 **Authors:** Lei Xiong, Huaying Yuan, Zheng Liu, Zhao Cao, Zhicheng Dou
+- 🗓️ **Date:** 2026-04-13
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** PaperScope: a multi-modal, multi-document benchmark for agentic deep research across many scientific papers, integrating text, tables and figures.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Leveraging Multi-modal Large Language Models (MLLMs) to accelerate frontier scientific research is promising, yet how to rigorously evaluate such systems remains unclear. Existing benchmarks mainly focus on single-document understanding, whereas real scientific workflows require integrating evidence from multiple papers, including their text, tables, and figures. As a result, multi-modal, multi-document scientific reasoning remains underexplored and lacks systematic evaluation. To address this gap, we introduce PaperScope, a multi-modal multi-document benchmark designed for agentic deep research. PaperScope presents three advantages: (1) Structured scientific grounding. It is built on a knowledge graph of over 2,000 AI papers spanning three years, providing a structured foundation for research-oriented queries. (2) Semantically dense evidence construction. It integrates semantically related key information nodes and employs optimized random-walk article selector to sample thematically coherent paper sets, thereby ensuring adequate semantic density and task complexity. (3) Multi-task evaluation of scientific reasoning. It contains over 2,000 QA pairs across reasoning, retrieval, summarization, and problem solving, enabling evaluation of multi-step scientific reasoning. Experimental results show that even advanced systems such as OpenAI Deep Research and Tongyi Deep Research achieve limited scores on PaperScope, highlighting the difficulty of long-context retrieval and deep multi-source reasoning. PaperScope thus provides a rigorous benchmark alongside a scalable pipeline for constructing large-scale multi-modal, multi-source deep research datasets.
+    </details>
+
+🔹 [EpiBench: Benchmarking Multi-turn Research Workflows for Multimodal Agents](https://arxiv.org/abs/2604.05557)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2604.05557)
+- 👤 **Authors:** Xuan Dong, Huanyang Zheng, Tianhao Niu, Zhe Han, Pengzhan Li, Bofei Liu, Zhengyang Liu, Guancheng Li, Qingfu Zhu, Wanxiang Che
+- 🗓️ **Date:** 2026-04-07
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** EpiBench: episodic multi-turn research workflows where agents search the literature, read figures and tables, and integrate evidence across papers over turns.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Scientific research follows multi-turn, multi-step workflows that require proactively searching the literature, consulting figures and tables, and integrating evidence across papers to align experimental settings and support reproducible conclusions. This joint capability is not systematically assessed in existing benchmarks, which largely under-evaluate proactive search, multi-evidence integration and sustained evidence use over time. In this work, we introduce EpiBench, an episodic multi-turn multimodal benchmark that instantiates short research workflows. Given a research task, agents must navigate across papers over multiple turns, align evidence from figures and tables, and use the accumulated evidence in the memory to answer objective questions that require cross paper comparisons and multi-figure integration. EpiBench introduces a process-level evaluation framework for fine-grained testing and diagnosis of research agents. Our experiments show that even the leading model achieves an accuracy of only 29.23% on the hard split, indicating substantial room for improvement in multi-turn, multi-evidence research workflows, providing an evaluation platform for verifiable and reproducible research agents.
+    </details>
+
+🔹 [GeoBrowse: A Geolocation Benchmark for Agentic Tool Use with Expert-Annotated Reasoning Traces](https://arxiv.org/abs/2604.04017)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2604.04017)
+- 💻 **Official Code:** [GeoBrowse](https://github.com/ornamentt/GeoBrowse) [![Stars](https://img.shields.io/github/stars/ornamentt/GeoBrowse?style=social)](https://github.com/ornamentt/GeoBrowse)
+- 👤 **Authors:** Xinyu Geng, Yanjing Xiao, Yuyang Zhang, Hanwen Wang, Xinyan Liu, Rui Min, Tianqing Fang, Yi R. Fung
+- 🗓️ **Date:** 2026-04-05
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** GeoBrowse: a geolocation benchmark that combines weak visual cues with BrowseComp-style multi-hop web verification, with expert-annotated reasoning traces.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Deep research agents integrate fragmented evidence through multi-step tool use. BrowseComp offers a text-only testbed for such agents, but existing multimodal benchmarks rarely require both weak visual cues composition and BrowseComp-style multi-hop verification. Geolocation is a natural testbed because answers depend on combining multiple ambiguous visual cues and validating them with open-web evidence. Thus, we introduce GeoBrowse, a geolocation benchmark that combines visual reasoning with knowledge-intensive multi-hop queries. Level 1 tests extracting and composing fragmented visual cues, and Level 2 increases query difficulty by injecting long-tail knowledge and obfuscating key entities. To support evaluation, we provide an agentic workflow GATE with five think-with-image tools and four knowledge-intensive tools, and release expert-annotated stepwise traces grounded in verifiable evidence for trajectory-level analysis. Experiments show that GATE outperforms direct inference and open-source agents, indicating that no-tool, search-only or image-only setups are insufficient. Gains come from coherent, level-specific tool-use plans rather than more tool calls, as they more reliably reach annotated key evidence steps and make fewer errors when integrating into the final decision. The GeoBrowse bernchmark and codes are provided in https://github.com/ornamentt/GeoBrowse
+    </details>
+
 🔹 [Agentic-MME: What Agentic Capability Really Brings to Multimodal Intelligence?](https://arxiv.org/abs/2604.03016)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2604.03016)
 - 👤 **Authors:** Qianshan Wei, Yishan Yang, Siyi Wang, Jinglin Chen, Binyu Wang, Jiaming Wang, Shuang Chen, Zechen Li, Yang Shi, Yuqi Tang, Weining Wang, Yi Yu, Chaoyou Fu, Qi Li, Yi-Fan Zhang
@@ -399,6 +625,19 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     The rapid advancement of Multimodal Large Language Models (MLLMs) has enabled browsing agents to acquire and reason over multimodal information in the real world. But existing benchmarks suffer from two limitations: insufficient evaluation of visual reasoning ability and the neglect of native visual information of web pages in the reasoning chains. To address these challenges, we introduce a new benchmark for visual-native search, VisBrowse-Bench. It contains 169 VQA instances covering multiple domains and evaluates the models' visual reasoning capabilities during the search process through multimodal evidence cross-validation via text-image retrieval and joint reasoning. These data were constructed by human experts using a multi-stage pipeline and underwent rigorous manual verification. We additionally propose an agent workflow that can effectively drive the browsing agent to actively collect and reason over visual information during the search process. We comprehensively evaluated both open-source and closed-source models in this workflow. Experimental results show that even the best-performing model, Claude-4.6-Opus only achieves an accuracy of 47.6%, while the proprietary Deep Research model, o3-deep-research only achieves an accuracy of 41.1%. The code and data can be accessed at: this https URL
     </details>
 
+🔹 [Strategic Navigation or Stochastic Search? How Agents and Humans Reason Over Document Collections](https://arxiv.org/abs/2603.12180)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2603.12180)
+- 👤 **Authors:** Łukasz Borchmann, Jordy Van Landeghem, Michał Turski, Shreyansh Padarha, Ryan Othniel Kearns, Adam Mahdi, Niels Rogge, Clémentine Fourrier, Siwei Han, Huaxiu Yao, Artemis Llabrés, Yiming Xu, Dimosthenis Karatzas, Hao Zhang, Anupam Datta
+- 🗓️ **Date:** 2026-03-12
+- 📑 **Publisher:** arXiv.org
+- 🗂️ **Data:** [Dataset](https://huggingface.co/datasets/OxRML/MADQA)
+- 💡 **TL;DR:** MADQA: 2,250 human-written questions over 800 PDFs, with an accuracy-effort protocol showing whether document agents reason strategically or search by trial and error.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Multimodal agents offer a promising path to automating complex document-intensive workflows. Yet, a critical question remains: do these agents demonstrate genuine strategic reasoning, or merely stochastic trial-and-error search? To address this, we introduce MADQA, a benchmark of 2,250 human-authored questions grounded in 800 heterogeneous PDF documents. Guided by Classical Test Theory, we design it to maximize discriminative power across varying levels of agentic abilities. To evaluate agentic behaviour, we introduce a novel evaluation protocol measuring the accuracy-effort trade-off. Using this framework, we show that while the best agents can match human searchers in raw accuracy, they succeed on largely different questions and rely on brute-force search to compensate for weak strategic planning. They fail to close the nearly 20% gap to oracle performance, persisting in unproductive loops. We release the dataset and evaluation harness to help facilitate the transition from brute-force retrieval to calibrated, efficient reasoning.
+    </details>
+
 🔹 [MC-Search: Evaluating and Enhancing Multimodal Agentic Search with Structured Long Reasoning Chains](https://arxiv.org/abs/2603.00873)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2603.00873)
 - 👤 **Authors:** Xuying Ning, Dongqi Fu, Tianxin Wei, Mengting Ai, Jiaru Zou, Ting-Wei Li, Hanghang Tong, Yada Zhu, Hendrik Hamann, Jingrui He
@@ -409,6 +648,32 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     <details>
     <summary>Expand</summary>
     With the increasing demand for step-wise, cross-modal, and knowledge-grounded reasoning, multimodal large language models (MLLMs) are evolving beyond the traditional fixed retrieve-then-generate paradigm toward more sophisticated agentic multimodal retrieval-augmented generation (MM-RAG). Existing benchmarks, however, mainly focus on simplified QA with short retrieval chains, leaving adaptive planning and multimodal reasoning underexplored. We present MC-Search, the first benchmark for agentic MM-RAG with long, step-wise annotated reasoning chains spanning five representative reasoning structures. Each example specifies sub-questions, retrieval modalities, supporting facts, and intermediate answers, with fidelity ensured by HAVE (Hop-wise Attribution and Verification of Evidence), resulting in 3,333 high-quality examples averaging 3.7 hops. Beyond answer accuracy, MC-Search introduces new process-level metrics for reasoning quality, stepwise retrieval and planning accuracy. By developing a unified agentic MM-RAG pipeline, we benchmark six leading MLLMs and reveal systematic issues such as over- and under-retrieval and modality-misaligned planning. Finally, we introduce Search-Align, a process-supervised fine-tuning framework leveraging verified reasoning chains, showing that our data not only enables faithful evaluation but also improves planning and retrieval fidelity in open-source MLLMs.
+    </details>
+
+🔹 [SUPERGLASSES: Benchmarking Vision Language Models as Intelligent Agents for AI Smart Glasses](https://arxiv.org/abs/2602.22683)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2602.22683)
+- 👤 **Authors:** Zhuohang Jiang, Xu Yuan, Haohao Qu, Shanru Lin, Kanglong Liu, Wenqi Fan, Qing Li
+- 🗓️ **Date:** 2026-02-26
+- 📑 **Publisher:** CVPR 2026 Findings
+- 🗂️ **Data:** [Dataset](https://huggingface.co/datasets/xandery/SuperGlasses)
+- 💡 **TL;DR:** SUPERGLASSES: a VQA benchmark from real smart-glasses use, where the agent must identify the object of interest before retrieving external knowledge.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    The rapid advancement of AI-powered smart glasses-one of the hottest wearable devices-has unlocked new frontiers for multimodal interaction, with Visual Question Answering (VQA) over external knowledge sources emerging as a core application. Existing Vision Language Models (VLMs) adapted to smart glasses are typically trained and evaluated on traditional multimodal datasets; however, these datasets lack the variety and realism needed to reflect smart glasses usage scenarios and diverge from their specific challenges, where accurately identifying the object of interest must precede any external knowledge retrieval. To bridge this gap, we introduce SUPER- GLASSES, the first comprehensive VQA benchmark built on real-world data entirely collected by smart glasses devices. SUPERGLASSES comprises 2,422 egocentric image-question pairs spanning 14 image domains and 8 query categories, enriched with full search trajectories and reasoning annotations. We evaluate 26 representative VLMs on this benchmark, revealing significant performance gaps. To address the limitations of existing models, we further propose the SUPERLENS, a multimodal smart glasses agent that enables retrieval-augmented answer generation by integrating automatic object detection, query decoupling, and multimodal web search. SUPERLENS achieves state-of-the-art performance, outperforming GPT-4o by 2.19%, underscoring the need for task-specific solutions in smart glasses VQA. Our dataset is publicly available at https://huggingface.co/datasets/xandery/SuperGlasses.
+    </details>
+
+🔹 [Fix Before Search: Benchmarking Agentic Query Visual Pre-processing in Multimodal Retrieval-augmented Generation](https://arxiv.org/abs/2602.13179)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2602.13179)
+- 💻 **Official Code:** [VQQP_Bench](https://github.com/phycholosogy/VQQP_Bench) [![Stars](https://img.shields.io/github/stars/phycholosogy/VQQP_Bench?style=social)](https://github.com/phycholosogy/VQQP_Bench)
+- 👤 **Authors:** Jiankun Zhang, Shenglai Zeng, Kai Guo, Xinnan Dai, Hui Liu, Jiliang Tang, Yi Chang
+- 🗓️ **Date:** 2026-02-13
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** V-QPP-Bench: the first benchmark for visual query pre-processing in multimodal RAG, testing whether agents fix distorted, degraded or ambiguous query images before searching.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Multimodal Retrieval-Augmented Generation (MRAG) has emerged as a key paradigm for grounding MLLMs with external knowledge. While query pre-processing (e.g., rewriting) is standard in text-based RAG, existing MRAG pipelines predominantly treat visual inputs as static and immutable, implicitly assuming they are noise-free. However, real-world visual queries are often ``imperfect'' -- suffering from geometric distortions, quality degradation, or semantic ambiguity -- leading to catastrophic retrieval failures. To address this gap, we propose V-QPP-Bench, the first comprehensive benchmark dedicated to Visual Query Pre-processing (V-QPP). We formulate V-QPP as an agentic decision-making task where MLLMs must autonomously diagnose imperfections and deploy perceptual tools to refine queries. Our extensive evaluation across 46,700 imperfect queries and diverse MRAG paradigms reveals three critical insights: (1) Vulnerability -- visual imperfections severely degrade both retrieval recall and end-to-end MRAG performance; (2) Restoration Potential & Bottleneck -- while oracle preprocessing recovers near-perfect performance, off-the-shelf MLLMs struggle with tool selection and parameter prediction without specialized training; and (3) Training Enhancement -- supervised fine-tuning enables compact models to achieve comparable or superior performance to larger proprietary models, demonstrating the benchmark's value for developing robust MRAG systems The code is available at https://github.com/phycholosogy/VQQP_Bench
     </details>
 
 🔹 [BrowseComp-$V^3$: A Visual, Vertical, and Verifiable Benchmark for Multimodal Browsing Agents](https://arxiv.org/abs/2602.12876)
@@ -485,6 +750,32 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     Web agents such as Deep Research have demonstrated superhuman cognitive abilities, capable of solving highly challenging information-seeking problems. However, most research remains primarily text-centric, overlooking visual information in the real world. This makes multimodal Deep Research highly challenging, as such agents require much stronger reasoning abilities in perception, logic, knowledge, and the use of more sophisticated tools compared to text-based agents. To address this limitation, we introduce WebWatcher, a multi-modal Agent for Deep Research equipped with enhanced visual-language reasoning capabilities. It leverages high-quality synthetic multimodal trajectories for efficient cold start training, utilizes various tools for deep reasoning, and further enhances generalization through reinforcement learning. To better evaluate the capabilities of multimodal agents, we propose BrowseComp-VL, a benchmark with BrowseComp-style that requires complex information retrieval involving both visual and textual information. Experimental results show that WebWatcher significantly outperforms proprietary baseline, RAG workflow and open-source agents in four challenging VQA benchmarks, which paves the way for solving complex multimodal information-seeking tasks.
     </details>
 
+🔹 [Taming the Untamed: Graph-Based Knowledge Retrieval and Reasoning for MLLMs to Conquer the Unknown](https://arxiv.org/abs/2506.17589)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2506.17589)
+- 💻 **Official Code:** [MH-MMKG](https://github.com/wbw520/MH-MMKG) [![Stars](https://img.shields.io/github/stars/wbw520/MH-MMKG?style=social)](https://github.com/wbw520/MH-MMKG)
+- 👤 **Authors:** Bowen Wang, Zhouqiang Jiang, Yasuaki Susumu, Shotaro Miwa, Tianwei Chen, Yuta Nakashima
+- 🗓️ **Date:** 2025-06-21
+- 📑 **Publisher:** ICCV 2025
+- 💡 **TL;DR:** MH-MMKG: a multimodal knowledge graph of Monster Hunter: World with challenging queries, testing whether MLLMs can retrieve and reason over unseen domain knowledge.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    The real value of knowledge lies not just in its accumulation, but in its potential to be harnessed effectively to conquer the unknown. Although recent multimodal large language models (MLLMs) exhibit impressing multimodal capabilities, they often fail in rarely encountered domain-specific tasks due to limited relevant knowledge. To explore this, we adopt visual game cognition as a testbed and select Monster Hunter: World as the target to construct a multimodal knowledge graph (MH-MMKG), which incorporates multi-modalities and intricate entity relations. We also design a series of challenging queries based on MH-MMKG to evaluate the models' ability for complex knowledge retrieval and reasoning. Furthermore, we propose a multi-agent retriever that enables a model to autonomously search relevant knowledge without additional training. Experimental results show that our approach significantly enhances the performance of MLLMs, providing a new perspective on multimodal knowledge-augmented reasoning and laying a solid foundation for future research.
+    </details>
+
+🔹 [On Path to Multimodal Historical Reasoning: HistBench and HistAgent](https://arxiv.org/abs/2505.20246)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2505.20246)
+- 💻 **Official Code:** [HistAgent](https://github.com/CharlesQ9/HistAgent) [![Stars](https://img.shields.io/github/stars/CharlesQ9/HistAgent?style=social)](https://github.com/CharlesQ9/HistAgent)
+- 👤 **Authors:** Jiahao Qiu, Fulian Xiao, Yimin Wang, Yuchen Mao, Yijia Chen, Xinzhe Juan, Shu Zhang, Siran Wang, Xuan Qi, Tongcheng Zhang, Zixin Yao, Jiacheng Guo, Yifu Lu, Charles Argon, Jundi Cui, Daixin Chen, Junran Zhou, Shuyao Zhou, Zhanpeng Zhou, Ling Yang, Shilong Liu, Hongru Wang, Kaixuan Huang, Xun Jiang, Yuming Cao, Yue Chen, Yunfei Chen, Zhengyi Chen, Ruowei Dai, Mengqiu Deng, Jiye Fu, Yunting Gu, Zijie Guan, Zirui Huang, Xiaoyan Ji, Yumeng Jiang, Delong Kong, Haolong Li, Jiaqi Li, Ruipeng Li, Tianze Li, Zhuoran Li, Haixia Lian, Mengyue Lin, Xudong Liu, Jiayi Lu, Jinghan Lu, Wanyu Luo, Ziyue Luo, Zihao Pu, Zhi Qiao, Ruihuan Ren, Liang Wan, Ruixiang Wang, Tianhui Wang, Yang Wang, Zeyu Wang, Zihua Wang, Yujia Wu, Zhaoyi Wu, Hao Xin, Weiao Xing, Ruojun Xiong, Weijie Xu, Yao Shu, Yao Xiao, Xiaorui Yang, Yuchen Yang, Nan Yi, Jiadong Yu, Yangyuxuan Yu, Huiting Zeng, Danni Zhang, Yunjie Zhang, Zhaoyu Zhang, Zhiheng Zhang, Xiaofeng Zheng, Peirong Zhou, Linyan Zhong, Xiaoyin Zong, Ying Zhao, Zhenxin Chen, Lin Ding, Xiaoyu Gao, Bingbing Gong, Yichao Li, Yang Liao, Guang Ma, Tianyuan Ma, Xinrui Sun, Tianyi Wang, Han Xia, Ruobing Xian, Gen Ye, Tengfei Yu, Wentao Zhang, Yuxi Wang, Xi Gao, Mengdi Wang
+- 🗓️ **Date:** 2025-05-26
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** HistBench: 414 historical-reasoning questions over multimodal sources across languages and eras, plus HistAgent, a history-specialized agent with OCR, translation and search tools.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Recent advances in large language models (LLMs) have led to remarkable progress across domains, yet their capabilities in the humanities, particularly history, remain underexplored. Historical reasoning poses unique challenges for AI, involving multimodal source interpretation, temporal inference, and cross-linguistic analysis. While general-purpose agents perform well on many existing benchmarks, they lack the domain-specific expertise required to engage with historical materials and questions. To address this gap, we introduce HistBench, a new benchmark of 414 high-quality questions designed to evaluate AI's capacity for historical reasoning and authored by more than 40 expert contributors. The tasks span a wide range of historical problems-from factual retrieval based on primary sources to interpretive analysis of manuscripts and images, to interdisciplinary challenges involving archaeology, linguistics, or cultural history. Furthermore, the benchmark dataset spans 29 ancient and modern languages and covers a wide range of historical periods and world regions. Finding the poor performance of LLMs and other agents on HistBench, we further present HistAgent, a history-specific agent equipped with carefully designed tools for OCR, translation, archival search, and image understanding in History. On HistBench, HistAgent based on GPT-4o achieves an accuracy of 27.54% pass@1 and 36.47% pass@2, significantly outperforming LLMs with online search and generalist agents, including GPT-4o (18.60%), DeepSeek-R1(14.49%) and Open Deep Research-smolagents(20.29% pass@1 and 25.12% pass@2). These results highlight the limitations of existing LLMs and generalist agents and demonstrate the advantages of HistAgent for historical reasoning.
+    </details>
+
 🔹 [Seeking and Updating with Live Visual Knowledge](https://arxiv.org/abs/2504.05288)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2504.05288)
 - 💻 **Official Code:** [LIVEVQA](https://github.com/fumingyang2004/LIVEVQA) [![Stars](https://img.shields.io/github/stars/fumingyang2004/LIVEVQA?style=social)](https://github.com/fumingyang2004/LIVEVQA)
@@ -496,6 +787,19 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     <details>
     <summary>Expand</summary>
     The visual world around us constantly evolves, from real-time news and social media trends to global infrastructure changes visible through satellite imagery and augmented reality enhancements. However, Multimodal Large Language Models (MLLMs), which automate many tasks, struggle to stay current, limited by the cutoff dates in their fixed training datasets. To quantify this stagnation, we introduce LiveVQA, the first-of-its-kind dataset featuring 107,143 samples and 12 categories data specifically designed to support research in both seeking and updating with live visual knowledge. Drawing from recent news articles, video platforms, and academic publications in April 2024-May 2025, LiveVQA enables evaluation of how models handle latest visual information beyond their knowledge boundaries and how current methods help to update them. Our comprehensive benchmarking of 17 state-of-the-art MLLMs reveals significant performance gaps on content beyond knowledge cutoff, and tool-use or agentic visual seeking framework drastically gain an average of 327% improvement. Furthermore, we explore parameter-efficient fine-tuning (PEFT) methods to update MLLMs with new visual knowledge. We dive deeply to the critical balance between adapter capacity and model capability when updating MLLMs with new visual knowledge. All the experimental dataset and source code are publicly available at: this https URL.
+    </details>
+
+🔹 [BEARCUBS: A benchmark for computer-using web agents](https://arxiv.org/abs/2503.07919)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2503.07919)
+- 🌐 **Project Page:** [Link](https://bear-cubs.github.io/)
+- 👤 **Authors:** Yixiao Song, Katherine Thai, Chau Minh Pham, Yapei Chang, Mazin Nadaf, Mohit Iyyer
+- 🗓️ **Date:** 2025-03-10
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** BEARCUBS: 111 information-seeking questions that require computer-using web agents to access live web content and often multimodal interaction such as video or 3D navigation.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Modern web agents possess computer use abilities that allow them to interact with webpages by sending commands to a virtual keyboard and mouse. While such agents have considerable potential to assist human users with complex tasks, evaluating their capabilities in real-world settings poses a major challenge. To this end, we introduce BEARCUBS, a "smallbut mighty" benchmark of 111 information-seeking questions designed to evaluate a web agent's ability to search, browse, and identify factual information from the web. Unlike prior web agent benchmarks, solving BEARCUBS requires (1) accessing live web content rather than synthetic or simulated pages, which captures the unpredictability of real-world web interactions; and (2) performing a broad range of multimodal interactions (e.g., video understanding, 3D navigation) that cannot be bypassed via text-based workarounds. Each question in BEARCUBS has a corresponding short, unambiguous answer and a human-validated browsing trajectory, allowing for transparent evaluation of agent performance and strategies. A human study confirms that BEARCUBS questions are solvable but non-trivial (84.7% human accuracy), revealing domain knowledge gaps and overlooked details as common failure points. We find that ChatGPT Agent significantly outperforms other computer-using agents with an overall accuracy of 65.8% (compared to e.g., Operator's 23.4%), showcasing substantial progress in tasks involving real computer use, such as playing web games and navigating 3D environments. Nevertheless, closing the gap to human performance requires improvements in areas like fine control, complex data filtering, and execution speed. To facilitate future research, BEARCUBS will be updated periodically to replace invalid or contaminated questions, keeping the benchmark fresh for future generations of web agents.
     </details>
 
 🔹 [SimpleVQA: Multimodal Factuality Evaluation for Multimodal Large Language Models](https://arxiv.org/abs/2502.13059)
@@ -522,6 +826,18 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     Benchmarks are important tools for tracking the rapid advancements in large language model (LLM) capabilities. However, benchmarks are not keeping pace in difficulty: LLMs now achieve over 90% accuracy on popular benchmarks like MMLU, limiting informed measurement of state-of-the-art LLM capabilities. In response, we introduce Humanity's Last Exam (HLE), a multi-modal benchmark at the frontier of human knowledge, designed to be the final closed-ended academic benchmark of its kind with broad subject coverage. HLE consists of 2,500 questions across dozens of subjects, including mathematics, humanities, and the natural sciences. HLE is developed globally by subject-matter experts and consists of multiple-choice and short-answer questions suitable for automated grading. Each question has a known solution that is unambiguous and easily verifiable, but cannot be quickly answered via internet retrieval. State-of-the-art LLMs demonstrate low accuracy and calibration on HLE, highlighting a significant gap between current LLM capabilities and the expert human frontier on closed-ended academic questions. To inform research and policymaking upon a clear understanding of model capabilities, we publicly release HLE at this https URL.
     </details>
 
+🔹 [WebQuest: A Benchmark for Multimodal QA on Web Page Sequences](https://arxiv.org/abs/2409.13711)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2409.13711)
+- 👤 **Authors:** Maria Wang, Srinivas Sunkara, Gilles Baechler, Jason Lin, Yun Zhu, Fedir Zubach, Lei Shu, Jindong Chen
+- 🗓️ **Date:** 2024-09-06
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** WebQuest: multi-page web QA that tests information extraction, multimodal retrieval and reasoning across sequences of related web screens.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    The rise of powerful multimodal LLMs has enhanced the viability of building web agents which can, with increasing levels of autonomy, assist users to retrieve information and complete tasks on various human-computer interfaces. It is hence necessary to build challenging benchmarks that span a wide-variety of use cases reflecting real-world usage. In this work, we present WebQuest, a multi-page question-answering dataset that requires reasoning across multiple related web pages. In contrast to existing UI benchmarks that focus on multi-step web navigation and task completion, our dataset evaluates information extraction, multimodal retrieval and composition of information from many web pages. WebQuest includes three question categories: single-screen QA, multi-screen QA, and QA based on navigation traces. We evaluate leading proprietary multimodal models like GPT-4V, Gemini Flash, Claude 3, and open source models like InstructBLIP, PaliGemma on our dataset, revealing a significant gap between single-screen and multi-screen reasoning. Finally, we investigate inference time techniques like Chain-of-Thought prompting to improve model capabilities on multi-screen reasoning.
+    </details>
+
 🔹 [MMSearch: Benchmarking the Potential of Large Models as Multi-modal Search Engines](https://arxiv.org/abs/2409.12959)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2409.12959)
 - 👤 **Authors:** Dongzhi Jiang, Renrui Zhang, Ziyu Guo, Yanmin Wu, Jiayi Lei, Pengshuo Qiu, Pan Lu, Zehui Chen, Chaoyou Fu, Guanglu Song, Peng Gao, Yu Liu, Chunyuan Li, Hongsheng Li
@@ -534,7 +850,84 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     The advent of Large Language Models (LLMs) has paved the way for AI search engines, e.g., SearchGPT, showcasing a new paradigm in human-internet interaction. However, most current AI search engines are limited to text-only settings, neglecting the multimodal user queries and the text-image interleaved nature of website information. Recently, Large Multimodal Models (LMMs) have made impressive strides. Yet, whether they can function as AI search engines remains under-explored, leaving the potential of LMMs in multimodal search an open question. To this end, we first design a delicate pipeline, MMSearch-Engine, to empower any LMMs with multimodal search capabilities. On top of this, we introduce MMSearch, a comprehensive evaluation benchmark to assess the multimodal search performance of LMMs. The curated dataset contains 300 manually collected instances spanning 14 subfields, which involves no overlap with the current LMMs' training data, ensuring the correct answer can only be obtained within searching. By using MMSearch-Engine, the LMMs are evaluated by performing three individual tasks (requery, rerank, and summarization), and one challenging end-to-end task with a complete searching process. We conduct extensive experiments on closed-source and open-source LMMs. Among all tested models, GPT-4o with MMSearch-Engine achieves the best results, which surpasses the commercial product, Perplexity Pro, in the end-to-end task, demonstrating the effectiveness of our proposed pipeline. We further present error analysis to unveil current LMMs still struggle to fully grasp the multimodal search tasks, and conduct ablation study to indicate the potential of scaling test-time computation for AI search engine. We hope MMSearch may provide unique insights to guide the future development of multimodal AI search engine. Project Page: this https URL
     </details>
 
+🔹 [MMInA: Benchmarking Multihop Multimodal Internet Agents](https://arxiv.org/abs/2404.09992)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2404.09992)
+- 💻 **Official Code:** [MMInA](https://github.com/shulin16/MMInA) [![Stars](https://img.shields.io/github/stars/shulin16/MMInA?style=social)](https://github.com/shulin16/MMInA)
+- 👤 **Authors:** Shulin Tian, Ziniu Zhang, Liangyu Chen, Ziwei Liu
+- 🗓️ **Date:** 2024-04-15
+- 📑 **Publisher:** Findings of ACL 2025
+- 💡 **TL;DR:** MMInA: 1,050 multihop tasks on evolving real-world multimodal websites for evaluating embodied internet agents, with a live leaderboard.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Autonomous embodied agents live on an Internet of multimedia websites. Can they hop around multimodal websites to complete complex user tasks? Existing benchmarks fail to assess them in a realistic, evolving environment for their embodiment across websites. To answer this question, we present MMInA, a multihop and multimodal benchmark to evaluate the embodied agents for compositional Internet tasks, with several appealing properties: 1) Evolving real-world multimodal websites. Our benchmark uniquely operates on evolving real-world websites, ensuring a high degree of realism and applicability to natural user tasks. Our data includes 1,050 human-written tasks covering various domains such as shopping and travel, with each task requiring the agent to extract multimodal information from web pages as observations autonomously; 2) Multihop web browsing. Our dataset features naturally compositional tasks that require information from or actions on multiple websites to solve, to assess long-range reasoning capabilities on web tasks; 3) Holistic evaluation. We propose a novel protocol for evaluating an agent's progress in completing multihop tasks. We experiment with both standalone (multimodal) language models and heuristic-based web agents. Extensive experiments demonstrate that while long-chain multihop web tasks are easy for humans, they remain challenging for state-of-the-art web agents. We identify that agents are more likely to fail on the early hops when solving tasks with more hops, which results in lower task success rates. To address this issue, we propose a simple memory augmentation approach that replays past action trajectories to reflect. Our method significantly improves the performance of both the single-hop and multihop web browsing abilities. Our code and data are available at github.com/shulin16/MMInA.
+    </details>
+
 ### Video Search Benchmarks
+
+🔹 [GroundedVDR: Grounding Video-to-Web Evidence Dependencies in Video Deep Research](https://arxiv.org/abs/2610.25493)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2610.25493)
+- 👤 **Authors:** Xiyuan Liang, Yu Wang, Zuhao Yang, Ziting Wang, Duo Li, Sudong Wang, Zhongyu Yang, Xiaoqin Zhang, Ling Shao, Shijian Lu
+- 🗓️ **Date:** 2026-10-18
+- 📑 **Publisher:** arXiv.org
+- 🗂️ **Data:** [Dataset](https://huggingface.co/datasets/hh721/vdr_temp)
+- 💡 **TL;DR:** GroundedVDR: a video deep-research benchmark that checks whether models really use the temporal video evidence and the retrieved web evidence, excluding questions answerable otherwise.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Video large multimodal models have improved at identifying cross-frame visual evidence and conducting open-web retrieval, as reflected in recent video deep research (VDR) benchmarks. However, existing VDR benchmarks primarily evaluate tool-use trajectories and final responses without verifying whether a model actually uses the temporal video information or the retrieved web evidence. To fill this gap, we introduce \method{}, an evidence-grounded benchmark with three features. First, it combines human review with restricted-access probing across multiple models to exclude questions answerable from parametric knowledge or a single information source. Second, each question carries structured video-to-web evidence annotations that link the relevant video segments to their supporting web evidence. Third, its evaluation protocol separately scores video grounding, web evidence grounding, and final-answer correctness. Across eight multimodal agent systems, the best reaches 76.0% answer accuracy, yet none recovers the complete required web evidence for more than 8% of questions. Our benchmark is publicly available at \url{https://huggingface.co/datasets/hh721/vdr_temp}.
+    </details>
+
+🔹 [When Seeing Is Not Believing -- A Benchmark for Search-Grounded Video Misinformation Detection](https://arxiv.org/abs/2606.04098)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2606.04098)
+- 💻 **Official Code:** [EVID-Bench](https://github.com/yutao1024/EVID-Bench) [![Stars](https://img.shields.io/github/stars/yutao1024/EVID-Bench?style=social)](https://github.com/yutao1024/EVID-Bench)
+- 👤 **Authors:** Tao Yu, Yujia Yang, Shenghua Chai, Jinshuai Zhang, Haopeng Jin, Hao Wang, Minghui Zhang, Zhongtian Luo, Yuchen Long, Xinlong Chen, Jiabing Yang, Zhaolu Kang, Yuxuan Zhou, Zhengyu Man, Xinming Wang, Hongzhu Yi, Zheqi He, Xi Yang, Yan Huang, Liang Wang
+- 🗓️ **Date:** 2026-06-02
+- 📑 **Publisher:** Findings of EMNLP 2026
+- 💡 **TL;DR:** EVID-Bench: search-grounded video misinformation detection, where a system must find related videos on the web and identify what was edited, spliced or fabricated.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Video misinformation increasingly operates at the semantic and evidential level: authentic footage may be selectively edited, temporally reordered, spliced across sources, or augmented with AI-generated content to construct false narratives. Such evidence-dependent manipulations cannot be reliably verified from the input video alone, because the missing, reordered, replaced, or recontextualized evidence lies outside the video itself. We introduce EVID-Bench, a benchmark for search-grounded video misinformation detection, where a system must search the open web for related videos and identify what information is false through cross-video comparison. EVID-Bench comprises 222 videos spanning 9 manipulation types across 3 categories: AI generation, single-source editing, and multi-source editing. All samples are verified to be undetectable by frontier models through visual inspection alone. We evaluate nine frontier multimodal models using a retrieval-augmented verification baseline. The best system achieves only 61.43% point-level accuracy and 43.24% video-level accuracy, while AI-generated manipulations remain especially challenging. Error analysis reveals recurring challenges: models fixate on irrelevant anchors, misattribute synthetic content to editorial splicing, and terminate search prematurely before fully explaining the manipulation.
+    </details>
+
+🔹 [SVFSearch: A Multimodal Knowledge-Intensive Benchmark for Short-Video Frame Search in the Gaming Vertical Domain](https://arxiv.org/abs/2605.17946)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2605.17946)
+- 💻 **Official Code:** [SVFSearch-code](https://github.com/SVFSearch/SVFSearch-code) [![Stars](https://img.shields.io/github/stars/SVFSearch/SVFSearch-code?style=social)](https://github.com/SVFSearch/SVFSearch-code)
+- 👤 **Authors:** Lingtao Mao, Huangyu Dai, Xinyu Sun, Zihan Liang, Ben Chen, Chenyi Lei, Wenwu Ou
+- 🗓️ **Date:** 2026-05-18
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** SVFSearch: 5,000 four-choice questions (plus 4,198 training examples) about paused game-video frames that need fast-changing vertical-domain knowledge from search.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Multimodal large language models are increasingly used as agent backbones that understand multimodal inputs, plan retrieval actions, invoke external tools, and reason over retrieved information. Yet existing benchmarks rarely evaluate this ability in short-video applications, where a paused frame is often visually ambiguous and answering requires vertical, long-tail, and fast-evolving domain knowledge. We introduce SVFSearch, the first open benchmark for short-video frame search in the Chinese gaming domain. SVFSearch contains 5,000 four-choice test examples and 4,198 auxiliary training examples, each centered on a paused game scene from a real short-video clip. To support fair and reproducible evaluation, SVFSearch provides a frozen offline retrieval environment with a game-domain text corpus, a topic-linked image gallery, and text, image, and multimodal retrieval interfaces, avoiding reliance on uncontrolled web search APIs. We evaluate representative paradigms ranging from direct QA and RAG workflow to Plan-Act-Replan agents and learned search models. Results reveal a large gap between model-only answering, practical agentic search, and oracle knowledge: the best open-source direct-QA model reaches 66.4%, the best practical agent achieves 79.1%, and oracle knowledge reaches 95.4%. Further analysis exposes bottlenecks in visual grounding, retrieval quality, evidence-grounded reasoning, and tool-use behavior, including over-search, answer-only shortcuts, and retrieval-induced misleading.
+    </details>
+
+🔹 [Beyond Closed-Pool Video Retrieval: A Benchmark and Agent Framework for Real-World Video Search and Moment Localization](https://arxiv.org/abs/2602.10159)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2602.10159)
+- 👤 **Authors:** Tao Yu, Yujia Yang, Haopeng Jin, Junhao Gong, Xinlong Chen, Yuxuan Zhou, Shanbin Zhang, Jiabing Yang, Xinming Wang, Hongzhu Yi, Ping Nie, Kai Zou, Zhang Zhang, Yan Huang, Liang Wang, Yeshani, Ruiwen Tao, Jin Ma, Haijin Liang, Jinwen Luo
+- 🗓️ **Date:** 2026-02-10
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** RVMS-Bench: 1,440 real-world open-web video search and moment localization tasks from fuzzy, multi-dimensional memories, plus the RACLO agent framework.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Traditional video retrieval benchmarks focus on matching precise descriptions to closed video pools, failing to reflect real-world searches characterized by fuzzy, multi-dimensional memories on the open web. We present RVMS-Bench, a comprehensive system for evaluating real-world video memory search. It consists of 1,440 samples spanning 20 diverse categories and four duration groups, sourced from real-world open-web videos. RVMS-Bench utilizes a hierarchical description framework encompassing Global Impression, Key Moment, Temporal Context, and Auditory Memory to mimic realistic multi-dimensional search cues, with all samples strictly verified via a human-in-the-loop protocol. We further propose RACLO, an agentic framework that employs abductive reasoning to simulate the human ``Recall-Search-Verify'' cognitive process, effectively addressing the challenge of searching for videos via fuzzy memories in the real world. Experiments reveal that existing MLLMs still demonstrate insufficient capabilities in real-world Video Retrieval and Moment Localization based on fuzzy memories. We believe this work will facilitate the advancement of video retrieval robustness in real-world unstructured scenarios.
+    </details>
+
+🔹 [ShotFinder: Imagination-Driven Open-Domain Video Shot Retrieval via Web Search](https://arxiv.org/abs/2601.23232)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2601.23232)
+- 💻 **Official Code:** [ShotFinder](https://github.com/yutao1024/ShotFinder) [![Stars](https://img.shields.io/github/stars/yutao1024/ShotFinder?style=social)](https://github.com/yutao1024/ShotFinder)
+- 👤 **Authors:** Tao Yu, Haopeng Jin, Hao Wang, Shenghua Chai, Yujia Yang, Junhao Gong, Jiaming Guo, Minghui Zhang, Xinlong Chen, Zhenghao Zhang, Yuxuan Zhou, Yufei Xiong, Shanbin Zhang, Jiabing Yang, YiFan Zhang, Hongzhu Yi, Xinming Wang, Cheng Zhong, Xiao Ma, Zhang Zhang, Yan Huang, Liang Wang
+- 🗓️ **Date:** 2026-01-30
+- 📑 **Publisher:** Findings of EMNLP 2026
+- 💡 **TL;DR:** ShotFinder: 1,210 open-domain video shot retrieval tasks via web search, with controllable constraints on temporal order, color, style, audio and resolution.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    In recent years, large language models (LLMs) have made rapid progress in information retrieval, yet existing research has mainly focused on text or static multimodal settings. Open-domain video shot retrieval, which involves richer temporal structure and more complex semantics, still lacks systematic benchmarks and analysis. To fill this gap, we introduce ShotFinder, a benchmark that formalizes editing requirements as keyframe-oriented shot descriptions and introduces five types of controllable single-factor constraints: Temporal order, Color, Visual style, Audio, and Resolution. We curate 1,210 high-quality samples from YouTube across 20 thematic categories, using large models for generation with human verification. Based on the benchmark, we propose ShotFinder, a text-driven three-stage retrieval and localization pipeline: (1) query expansion via video imagination, (2) candidate video retrieval with a search engine, and (3) description-guided shot localization. Experiments on multiple closed-source and open-source models reveal a significant gap to human performance, with clear imbalance across constraints: temporal localization is relatively tractable, while color and visual style remain major challenges. These results reveal that open-domain video shot retrieval is still a critical capability that multimodal large models have yet to overcome.
+    </details>
 
 🔹 [Watching, Reasoning, and Searching: A Video Deep Research Benchmark on Open Web for Agentic Video Reasoning](https://arxiv.org/abs/2601.06943)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2601.06943)
@@ -562,6 +955,19 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
 
 ### Report Generation Benchmarks
 
+🔹 [Beyond Watching and Searching: Benchmarking Agents for Video-centered Deep Research Reports](https://arxiv.org/abs/2610.31158)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2610.31158)
+- 💻 **Official Code:** [OmniDR-Bench](https://github.com/marinero4972/OmniDR-Bench) [![Stars](https://img.shields.io/github/stars/marinero4972/OmniDR-Bench?style=social)](https://github.com/marinero4972/OmniDR-Bench)
+- 👤 **Authors:** Jiahao Meng, Qize Yang, Yuxuan Wang, Yunfei Chu, Wensi Dai, Jin Xu, Yunhai Tong
+- 🗓️ **Date:** 2026-10-22
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** OmniDR-Bench: video-centered deep research report generation, where an agent researches questions raised by a source video and writes a report linked to video moments.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Deep research agents synthesize open-web evidence into long reports, but current benchmarks do not evaluate research centered on a source video. We introduce Video-Centered Deep Research Report Generation. Given a video and user request, an agent identifies research questions, retrieves external multimodal evidence, and produces an interactive report linked to relevant video moments. This task has direct practical value because it helps users locate relevant moments, verify claims, reproduce demonstrated procedures, and make informed decisions from video content. We present a skill-based workflow and OmniDR-Bench for this task. For evaluation, we propose Omni Atomic Rubric Trees (Omni-ARTs). Each tree contains three dimensions, 23 shared directions, and task-specific atomic binary criteria. The directions test audiovisual grounding, multimodal evidence use, and interactive presentation. Audited Rubric Construction (ARC) builds these trees through independent evidence collection, automated checks, behavioral calibration, and iterative human review. OmniDR-Bench contains 50 Chinese and English tasks across 19 realworld subcategories. It includes 6,414 criteria. Across 18 agent configurations, the best system scores 63.3 out of 100. Current agents still need broader content coverage, stronger causal and logical analysis across modalities, and more accurate citation support. We further analyze models, harnesses, skill configurations, video categories, and research trajectories. The code and data are released at https://github.com/marinero4972/OmniDR-Bench.
+    </details>
+
 🔹 [TVIR: Building Deep Research Agents Towards Text-Visual Interleaved Report Generation](https://arxiv.org/abs/2606.02320)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2606.02320)
 - 👤 **Authors:** Xinkai Ma, Zhiqi Bai, Dingling Zhang, Pei Liu, Yishuo Yuan, He Zhu, Jiakai Wang, Qianqian Xie, Yifan Zhao, Xinlong Yang, Hao Cong, Zhiheng Yao, Fengxia Xie, Zihao Xu, Haoran Xu, Zhaohui Wang, Minghao Liu, Shirong Lin, Yingshui Tan, Yuchi Xu, Wenbo Su, Zhaoxiang Zhang, Bo Zheng, Jiaheng Liu
@@ -572,6 +978,19 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     <details>
     <summary>Expand</summary>
     Deep Research Agents have shown strong capability in multi-step information retrieval, reasoning, and long-form report generation, but existing benchmarks and systems remain predominantly text-centric, with limited evaluation of whether visual elements are factually reliable and well aligned with the surrounding analysis. To address this gap, we introduce TVIR (Text-Visual Interleaved Report Generation), which includes TVIR-Bench, a benchmark of 100 expert-curated multimodal deep research tasks that require visual elements to serve specific analytical sub-goals, and TVIR-Agent, a hierarchical multi-agent framework that serves as a strong baseline for constructing outlines, retrieving images, generating charts with traceable sources, and composing reports through context-aware sequential writing. We further develop a dual-path evaluation framework that combines Textual Assessment and Visual Assessment. Experiments across nine deep research systems show that TVIR-Agent achieves strong overall performance, underscoring the importance of explicit multimodal design and evaluation for evidence-driven report generation.
+    </details>
+
+🔹 [MiroEval: Benchmarking Multimodal Deep Research Agents in Process and Outcome](https://arxiv.org/abs/2603.28407)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2603.28407)
+- 💻 **Official Code:** [MiroEval](https://github.com/MiroMindAI/MiroEval) [![Stars](https://img.shields.io/github/stars/MiroMindAI/MiroEval?style=social)](https://github.com/MiroMindAI/MiroEval)
+- 👤 **Authors:** Fangda Ye, Yuxin Hu, Pengxiang Zhu, Yibo Li, Ziqi Jin, Yao Xiao, Yibo Wang, Lei Wang, Zhen Zhang, Lu Wang, Yue Deng, Bin Wang, Yifan Zhang, Liangcai Su, Xinyu Wang, He Zhao, Chen Wei, Qiang Ren, Bryan Hooi, An Bo, Shuicheng Yan, Lidong Bing
+- 🗓️ **Date:** 2026-03-30
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** MiroEval: 100 real-user deep research tasks (30 multimodal) evaluating both the research process and the final report, with a refreshable construction pipeline.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Recent progress in deep research systems has been impressive, but evaluation still lags behind real user needs. Existing benchmarks predominantly assess final reports using fixed rubrics, failing to evaluate the underlying research process. Most also offer limited multimodal coverage, rely on synthetic tasks that do not reflect real-world query complexity, and cannot be refreshed as knowledge evolves. To address these gaps, we introduce MiroEval, a benchmark and evaluation framework for deep research systems. The benchmark comprises 100 tasks (70 text-only, 30 multimodal), all grounded in real user needs and constructed via a dual-path pipeline that supports periodic updates, enabling a live and evolving setting. The proposed evaluation suite assesses deep research systems along three complementary dimensions: adaptive synthesis quality evaluation with task-specific rubrics, agentic factuality verification via active retrieval and reasoning over both web sources and multimodal attachments, and process-centric evaluation audits how the system searches, reasons, and refines throughout its investigation. Evaluation across 13 systems yields three principal findings: the three evaluation dimensions capture complementary aspects of system capability, with each revealing distinct strengths and weaknesses across systems; process quality serves as a reliable predictor of overall outcome while revealing weaknesses invisible to output-level metrics; and multimodal tasks pose substantially greater challenges, with most systems declining by 3 to 10 points. The MiroThinker series achieves the most balanced performance, with MiroThinker-H1 ranking the highest overall in both settings. Human verification and robustness results confirm the reliability of the benchmark and evaluation framework. MiroEval provides a holistic diagnostic tool for the next generation of deep research agents.
     </details>
 
 🔹 [MMDeepResearch-Bench: A Benchmark for Multimodal Deep Research Agents](https://arxiv.org/abs/2601.12346)
@@ -587,6 +1006,19 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     </details>
 
 ### Knowledge-Intensive Generation Benchmarks
+
+🔹 [Search-to-World: Evaluation of 3D World Delivery from User Request through Web Search](https://arxiv.org/abs/2609.07605)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2609.07605)
+- 🌐 **Project Page:** [Link](https://night-killer.github.io/Search-to-World/)
+- 👤 **Authors:** Zixiao Gu, Yabo Chen, Xunzhi Xiang, Yu He, Haibin Huang, Chi Zhang, Yunbo Wang, Xuelong Li
+- 🗓️ **Date:** 2026-09-07
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Search-to-World: an end-to-end evaluation of turning a user request into a 3D world through web visual-content search, with WorldSearcher, a reuse-then-reconstruct harness built on search agents.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Agentic systems can interpret user requests, search the live web, and use external tools, but their ability to transform retrieved web content into a usable 3D world has not been systematically evaluated. No established end-to-end pipeline or benchmark exists for this capability. We introduce Search-to-World, an end-to-end evaluation task covering request understanding, web visual-content retrieval, and 3D-world delivery. We define Observed Retrieval Rate (ORR) and World Delivery Rate (WDR) to distinguish observing relevant content from successfully delivering a request-aligned, perceptually acceptable world. We also present WorldSearcher, a reuse-then-reconstruction harness that connects existing search agents to world delivery: it first retrieves reusable 3D worlds and, when none are available, reconstructs a world from video. A structured recovery controller revises temporal grounding, replaces source videos, or reformulates queries after failure. Using WorldSearcher, we benchmark representative models on Search-to-World and study supervised fine-tuning (SFT) for recovery subagents. Results show that delivery depends on the underlying agentic model, and that relevant-content observation does not ensure world delivery. Jointly training recovery agents improves delivery success and action efficiency. Search-to-World makes agentic 3D-world delivery measurable, while WorldSearcher provides a practical evaluation harness with recovery capabilities.
+    </details>
 
 🔹 [WorldGenBench: A World-Knowledge-Integrated Benchmark for Reasoning-Driven Text-to-Image Generation](https://arxiv.org/abs/2505.01490)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2505.01490)
@@ -714,6 +1146,56 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     </details>
 
 ### Text Deep Research Agents
+
+🔹 [Heterogeneous Co-Evolution Learning for Tool-Efficient Search Agents with Zero Labels](https://arxiv.org/abs/2610.39682)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2610.39682)
+- 👤 **Authors:** Qin-Wen Luo, Sheng Ren, Xiang Chen, Rui Liu, Jun Fang, Naiqiang Tan, Jun Wang, Hua Chai, Sheng-Jun Huang
+- 🗓️ **Date:** 2026-10-29
+- 📑 **Publisher:** AAAI 2027
+- 💡 **TL;DR:** ZEST-Search: zero-label co-evolution of a question generator and a search agent, with rewards that favor tool-efficient correct trajectories over redundant searching.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Deep search agents extend language models by interleaving reasoning with external retrieval. However, effective search-agent training requires addressing two challenges beyond final-answer optimization. First, the capability frontier of agents is largely determined by training questions, whereas fixed or labeled task collections cannot adapt as agents improve. Second, outcome-only reinforcement learning treats all successful trajectories equally, even when some correct answers rely on redundant searches, creating an inherent tension between answer accuracy and tool efficiency. To address these issues, we introduce ZEST-Search, a zero-label and tool-efficient framework for search-agent training via heterogeneous co-evolution. Starting from unlabeled reference questions, ZEST-Search constructs validated search tasks online through an answer-first and evidence-path-guided generation process. A heterogeneous proposer adaptively constructs training tasks around the solver's evolving capability boundary, while the solver learns search-augmented reasoning through reinforcement learning. To jointly optimize task difficulty and search efficiency, ZEST-Search employs an intermediate-difficulty reward for the proposer and a task-local tool-aware reward for the solver, encouraging informative tasks and correct answers with fewer redundant searches. Experiments on seven general-domain and multi-hop question answering benchmarks demonstrate that ZEST-Search consistently improves search-agent performance while achieving higher tool efficiency without labeled search-training data or expert search trajectories. Further analyses show that heterogeneous generation, adaptive difficulty control, and tool-aware optimization enable more effective search-agent training.
+    </details>
+
+🔹 [SearchMaster: Grounded and Regulated Self-Play for Search Agents](https://arxiv.org/abs/2608.01822)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2608.01822)
+- 💻 **Official Code:** [SearchMaster](https://github.com/WentaoTan/SearchMaster) [![Stars](https://img.shields.io/github/stars/WentaoTan/SearchMaster?style=social)](https://github.com/WentaoTan/SearchMaster)
+- 👤 **Authors:** Wentao Tan, Qiong Cao, Jiaqi Wang, Nan Duan
+- 🗓️ **Date:** 2026-08-03
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** SearchMaster: self-play that generates, solves and verifies search tasks in a local environment, with grounding and regulation to filter pseudo multi-hop questions and misleading rollouts.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Training LLM-based search agents requires high-quality search data: tasks that demand genuine multi-hop retrieval and trajectories that use search tools effectively. Existing pipelines often depend on human-written tasks, expert demonstrations, or stronger teacher models. We present SearchMaster, a self-play framework that trains a shared LLM policy from search tasks it generates, solves, and verifies in a local search environment. The key challenge is that self-generated tasks and rollouts can yield misleading signals: pseudo multi-hop questions, success-rate difficulty estimates that ignore search depth, and rollouts with excessive opening but little targeted evidence acquisition. SearchMaster addresses these failure modes with three controls. An Evidence-Chain Generator (ECG) grounds task generation in explicit cross-document evidence chains to reduce pseudo multi-hop questions. A Search-Depth Reward (SDR) scores task difficulty by the search depth of successful rollouts rather than success rate alone, keeping retained tasks search-intensive. An Over-Opening Penalty (OOP) regulates tool use by discouraging excessive document opening, avoiding long but shallow browsing. Verified Proposer and Solver rollouts are then jointly optimized with GRPO. Across six deep-search benchmarks, SearchMaster raises average accuracy from 38.19% to 51.52% with a Qwen3.5-9B backbone and from 51.25% to 62.54% with a Qwen3.5-27B backbone. On BrowseComp-Plus, the corresponding gains are 30.1 and 17.8 percentage points. These results show that grounded and regulated self-play provides effective search-agent training data across model scales, without human-labeled QA pairs or expert demonstrations. The code is available at https://github.com/WentaoTan/SearchMaster.
+    </details>
+
+🔹 [Self-Play Meets Skill Evolution: Self-Evolving Search Agents that Pose, Solve, and Remember](https://arxiv.org/abs/2607.29468)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2607.29468)
+- 💻 **Official Code:** [SESA-Self-Evolving-Search-Agents](https://github.com/Zenghuang-Fu/SESA-Self-Evolving-Search-Agents) [![Stars](https://img.shields.io/github/stars/Zenghuang-Fu/SESA-Self-Evolving-Search-Agents?style=social)](https://github.com/Zenghuang-Fu/SESA-Self-Evolving-Search-Agents)
+- 👤 **Authors:** Zenghuang Fu, Zhaoyang Li, Qiuyuan Ai, Haoyu Wu, Minghui Wu, Chenxu Zhao, Ante Wang, Guannan He, Changwei Wang
+- 🗓️ **Date:** 2026-07-31
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** SESA: search self-play where failures are distilled into reusable skills written back to memory, making procedural memory an evolving part of the curriculum.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Self-play agents can generate training problems without questions from target benchmarks, but their curricula lack persistent state: failures affect gradients yet do not explicitly shape future practice. External skill memories preserve procedural experience but are typically learned from fixed task distributions. We introduce SESA (Self-Evolving Skill-Augmented Agent), which makes procedural memory an evolving state of tool-augmented search self-play. A challenger poses problems, while a separately parameterized solver alone retrieves skills. Informative failures are distilled into reusable skills and written back to memory. The updated memory changes solver behavior and success, which changes the challenger's reward and the distribution of future problems; the resulting frontier produces new failures that rewrite memory. This bidirectional loop makes task generation and skill memory co-evolve. Because retrieved skills shape on-policy training trajectories, their benefits can enter the model parameters as well as remain in the external bank, enabling memory-free deployment and optional inference-time retrieval. Across seven open-domain and multi-hop question-answering benchmarks, SESA improves average accuracy over SSP by 1.2--3.2 points across multiple backbones and surpasses the skill-augmented SkillRL baseline by 0.9 points under a unified evaluation protocol. On Qwen3 models, SESA-Off retains 1.8--2.2 points of improvement over SSP, while the final skill bank adds a further 0.5--1.0 points. These results show that evolving skill memory is not merely an inference-time plug-in: it changes policy learning and the future training distribution while retaining value as optional external memory. Our code is available at https://github.com/Zenghuang-Fu/SESA-Self-Evolving-Search-Agents.
+    </details>
+
+🔹 [AREX: Towards a Recursively Self-Improving Agent for Deep Research](https://arxiv.org/abs/2607.21461)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2607.21461)
+- 👤 **Authors:** Shuqi Lu, Chaofan Li, Kun Luo, Zhang Zhang, Hui Wang, Hongwang Xiao, Lei Xiong, Jiahao Wang, Sen Wang, Xiyan Jiang, Wanli Li, Yuyang Hu, Hongjin Qian, Bingyu Yan, Jianlyu Chen, Ziyi Xia, Yingxia Shao, Kang Liu, Zhicheng Dou, Di He, Chaozhuo Li, Qiwei Ye, Zhongyuan Wang, Zheng Liu
+- 🗓️ **Date:** 2026-07-23
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** AREX: recursively self-improving deep research agents that alternate an inner research loop with constraint-wise verification of the current answer to guide refinement.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Deep research requires agents to find answers that jointly satisfy multiple constraints. Discovering such answers is costly, whereas verifying a candidate can often be decomposed into tractable constraint-wise checks. This discovery--verification asymmetry suggests that a research agent should do more than simply search longer: it should recursively improve its current answer by verifying intermediate results and using the partially verified state to guide subsequent refinement. We introduce AREX, a family of Recursively Self-Improving (RSI) deep research agents. AREX alternates between an inner research loop that gathers evidence and constructs a provisional answer, and an outer self-improvement loop that audits the answer constraint-wise, identifies unresolved claims, and launches targeted follow-up research. To sustain RSI over long horizons, AREX learns an autonomous context-update tool that compresses growing interaction history into a compact improvement state preserving verified evidence and unresolved constraints, without relying on an external model. We train AREX on verified synthetic tasks and high-quality trajectories through agentic mid-training and long-horizon reinforcement learning. To mitigate sparse final rewards during long horizon learning, we emphasize key steps where decisive evidence is acquired or erroneous research directions are corrected. We instantiate a dense 4B model and a 122B-A10B Mixture-of-Experts model. Across BrowseComp, WideSearch, DeepSearchQA, Humanity's Last Exam (HLE), and other reasoning and tool-use benchmarks, AREX substantially outperforms comparable-scale baselines and remains competitive with models using substantially more activated parameters.
+    </details>
 
 🔹 [S1-DeepResearch: Beyond Search, Toward Real-World Long-Horizon Research Agents](https://arxiv.org/abs/2606.15367)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2606.15367)
@@ -1040,6 +1522,91 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
 
 ### Multimodal Search Agents
 
+🔹 [RubricSearch: Learning Multimodal Agentic Search from Rubric Rewards and Experience-Conditioned Self-Distillation](https://arxiv.org/abs/2611.39664)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2611.39664)
+- 👤 **Authors:** Ming Dai, Zhihong Lu, Jinjie Gu, Jing Hao, Kai Chen, Jian Wang, Lijun Wu, Wankou Yang
+- 🗓️ **Date:** 2026-11-29
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** RubricSearch: trains multimodal search agents with source-backed rubric rewards for intermediate facts plus experience-conditioned self-distillation for finer credit assignment.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Multimodal agentic search requires an agent to ground visual entities, gather web evidence, and compose a factual answer over many tool calls. Rewarding only final-answer correctness limits such agents in two ways: partial factual progress receives no credit, and group-relative objectives assign one trajectory-level advantage to decisions with very different roles. We present RubricSearch, a training recipe that addresses both limitations. An agent-based pipeline synthesizes visual questions that explicitly request intermediate facts and pairs each fact with a weighted, source-backed rubric criterion. Hierarchical trajectory distillation collects demonstrations by enlarging the search budget only after shorter attempts fail. During online RL, rubric rewards credit partial completion, while experience-conditioned self-distillation refines token-level advantages. A self-teacher sharing the policy's weights reads a same-task action--observation trace and rescores the student's sampled actions and answers; bounded log-probability gaps act as corrections without a learned critic. Experience serves only this auxiliary scoring and is absent from rollout generation and inference. Our analyses show that rubric-supervised progressive tasks raise the fraction of sampled groups with nonzero reward variance from 36.5% to 57.7% relative to endpoint-only training. Action--observation traces are better calibration context than reference answers, and moderate corrections applied only to actions and answers work best. Across six public benchmarks, the final 9B policy gains 14.6 percentage points in mean accuracy over tool-enabled Qwen3.5-9B.
+    </details>
+
+🔹 [ToolSmith: An Automatic Tool-Generation Framework for Multimodal Search Agents](https://arxiv.org/abs/2611.31198)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2611.31198)
+- 👤 **Authors:** Rui Sun, Junhua Huang, Luca Zancato, Md Mofijul Islam, Kai-Wei Chang
+- 🗓️ **Date:** 2026-11-23
+- 📑 **Publisher:** Findings of EMNLP 2026
+- 💡 **TL;DR:** ToolSmith: grows and reuses new tool modules on top of a lean base library for multimodal search agents, instead of relying on a fixed hand-crafted tool set.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Recent multimodal search agents use reasoning, vision, and live web search across many turns to answer questions beyond parametric knowledge by orchestrating a small library of hand-crafted search and visual tools. However, the library is laborious to create and maintain, and frozen when new query types, evidence formats, and failure modes are encountered in the wild. Human practitioners, by contrast, cope with insufficient tools by fashioning new ones from familiar parts and reusing them across tasks. Inspired by this, we propose ToolSmith, an automatic tool-generation framework that grows and reuses modules on top of a lean base tool library. We evaluate ToolSmith on three in-domain multimodal search benchmarks and ten out-of-domain benchmarks under a VLM-as-a-Judge protocol. ToolSmith consistently improves over the base library across deployed agents of varying scales, with larger backbones reaping greater gains, demonstrating the scalability of the approach. Our code and data are available at https://threesr.github.io/toolsmith/.
+    </details>
+
+🔹 [Search-RSI: Expanding Search Worlds Along Multimodal Agents' Capability Frontier](https://arxiv.org/abs/2611.27780)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2611.27780)
+- 👤 **Authors:** Chengchao Lv, Yin Wang, Chunzheng Zhu, Wanli Chang
+- 🗓️ **Date:** 2026-11-20
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Search-RSI: a recursive self-improvement framework that expands the searchable world along with synthesized tasks, so unreachable questions do not penalize a correct search policy.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Multimodal search agents answer knowledge intensive visual questions by grounding them in retrieved evidence, and recent recipes train them on multi hop tasks that are synthesized from knowledge graphs and grown online to keep pace with the agent. These recipes, however, treat the searchable world as fixed: a new question can be well formed and verifiable while its evidence is absent from the retrieval backend, so the agent issues the right query, retrieves nothing, and is penalized as if its policy were at fault. Such unreachable negatives accumulate with every round of growth. We propose Search-RSI, a recursive self improvement framework that expands the search world along the agent's capability frontier. In each round, the current policy diagnoses its partially mastered regions of a task space spanned by hop depth, relation rarity, and distractor density; new tasks there are grown together with their evidence; and the same policy decides how they are used: candidates on which its probes disagree feed reinforcement learning, while those beyond its reach become hint guided demonstrations of its own. Keeping the policy inside this loop matters: an improver frozen at the start of training loses 3.2 points. On nine multimodal search benchmarks, Search-RSI keeps improving where static task growth saturates, raising the average accuracy of the recipe it builds on by 9.8 and 9.5 points at 9B and 27B, of which 7.0 points are out of reach for a world that is merely made consistent. The loop uses no external model and only privileged task structure that is removed before training, at 1.27x the compute of static growth.
+    </details>
+
+🔹 [Synergizing Evidence Retrieval and Utilization for Self-Improving Multimodal Scientific Document Reasoning](https://arxiv.org/abs/2611.22837)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2611.22837)
+- 👤 **Authors:** Frank Nie, Ethan B. Liu, Yuan Zhu, Jindong Han
+- 🗓️ **Date:** 2026-11-17
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** A Retriever-Perceiver-Reasoner agent for multimodal scientific document reasoning that co-evolves evidence retrieval and evidence use instead of relying on answer-level feedback.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Scientific document reasoning requires an agent to acquire and integrate evidence distributed across text, figures, and tables. Retrieval can identify relevant sources while missing complementary support, and answer-level feedback alone does not reveal whether an error stems from evidence acquisition or evidence use. We present an agentic Retriever--Perceiver--Reasoner framework for multimodal scientific document reasoning. The Retriever sequentially selects source-aligned evidence under a context budget. Given the selected evidence and question, the Perceiver constructs a question-conditioned latent ontology, an implicit organization of multimodal evidence in a shared continuous space. The Reasoner combines this latent guidance with the original sources to produce grounded answers. We train the three components through diagnostic-guided co-evolution: alternating updates optimize them with a shared answering reward, while Retrieval Potential Feedback (RPF) and Latent Efficacy Feedback (LEF) identify questions that need better retrieval or latent guidance and direct targeted resampling. Across four benchmarks and seven evaluation settings, our framework obtains average scores of 69.9 and 75.0 with 7B and 8B Reasoner backbones, exceeding the strongest baseline by 4.0 and 9.1 points, respectively.
+    </details>
+
+🔹 [SAGE-VQA: A Training-Free, Self-Evolving Agentic Framework with Grounded Evidence for Knowledge-Based Visual Question Answering](https://arxiv.org/abs/2611.19933)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2611.19933)
+- 👤 **Authors:** Ruirui Shen, Jianqi Gao, Xiangfeng Luo, Yonggang Zhang, Muran Yu, Barney Haoyun Miao, Hang Yu, Yike Guo
+- 🗓️ **Date:** 2026-11-15
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** SAGE-VQA: a training-free KB-VQA agent that verifies fine-grained visual evidence before answering and evolves reusable experience across questions.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Knowledge-based visual question answering (KB-VQA) aims to combine visual information with external knowledge to answer user questions. Existing methods face two main bottlenecks: visual perception errors can propagate into hallucinations, and generalization across scenarios remains limited. To address these issues, we propose SAGE-VQA (Self-evolving Agent framework with Grounded Evidence), a training-free agentic framework that combines evidence verification with experience evolution. Our key insight is to explore an Evidence-Driven Adaptive Reasoning (EDAR) strategy. It accurately acquires and verifies question-relevant fine-grained visual information. It also extracts and refines reusable experience to support robust reasoning across tasks. Specifically, we design a Co-verified Visual Grounding module that verifies question-relevant visual information and provides grounded evidence for subsequent reasoning. We further introduce a Self-evolving Hierarchical Memory (SHM) mechanism. SHM organizes experiences into declarative and procedural memories based on their nature. These memories can be reused in subsequent reasoning and continually refined through feedback, without updating model parameters. Experimental results show that our method outperforms competing methods based on lightweight open-source vision-language models (VLMs) as well as those based on closed-source VLMs. Moreover, our method can serve as a plug-and-play reasoning framework for existing VLMs without modifying their architectures.
+    </details>
+
+🔹 [MMGraph-Agent: Agentic Multimodal RAG via Cache-Inspired Multimodal Knowledge HyperGraphs](https://arxiv.org/abs/2611.10657)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2611.10657)
+- 💻 **Official Code:** [MMGraph-Agent](https://github.com/LHRLAB/MMGraph-Agent) [![Stars](https://img.shields.io/github/stars/LHRLAB/MMGraph-Agent?style=social)](https://github.com/LHRLAB/MMGraph-Agent)
+- 👤 **Authors:** Haoran Luo, Ziyue Zhu, Shangyang Wu, Linhao Luo, Yikai Guo, Qika Lin, Fangzhi Xu, Jiapu Wang, Xiaobao Wu, Yifan Zhu, Luu Anh Tuan
+- 🗓️ **Date:** 2026-11-07
+- 📑 **Publisher:** NeurIPS 2026
+- 💡 **TL;DR:** MMGraph-Agent: a multimodal RAG agent over cache-inspired knowledge hypergraphs that are cheap to build, with unified training across offline and online knowledge sources.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Driven by increasingly complex real-world applications, Retrieval-Augmented Generation (RAG) has evolved from textual pipelines to multimodal settings, comprising two complementary dimensions: knowledge organization and retrieval enhancement. However, existing methods still face challenges of high construction cost, context window limitations, and the lack of unified training across offline and online knowledge sources. To address these challenges, we propose MMGraph-Agent, a unified multimodal RAG framework based on cache-inspired multimodal knowledge hypergraphs. MMGraph-Agent enables extremely lightweight hypergraph construction with zero API cost and dynamic memory-based retrieval that alleviates long-context issues. Experiments across offline, online, and joint retrieval settings demonstrate consistent improvements in performance, efficiency, and architectural unification. Our software and data are publicly available at https://github.com/LHRLAB/MMGraph-Agent.
+    </details>
+
+🔹 [SkinMind: Equipping Agentic RAG with Human-Inspired Graph Probing for Reliable Dermatology AI](https://arxiv.org/abs/2611.08935)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2611.08935)
+- 👤 **Authors:** Jing Hao, Weinan Zhou, Zhihong Lu, Yaling Shen, Yiming Xu, Yefeng Liu, Siyuan Yan, Shuaibo Li, Ming Dai, Junjun He, Zuyi Zhu, Jinjie Gu, Lijun Wu, Jian Wang
+- 🗓️ **Date:** 2026-11-06
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** SkinMind: a multimodal agentic RAG framework for dermatology where the policy probes a graph environment with hierarchical actions to seek textual and visual clinical evidence.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Reliable dermatology AI requires access to verifiable evidence distributed across heterogeneous textual and visual sources. However, conventional retrieval-augmented generation (RAG) typically relies on one-shot retrieval from flat corpora, limiting its ability to adapt retrieval granularity, explore multi-hop relations, and integrate multimodal clinical evidence. We introduce SkinMind, a multimodal agentic RAG framework that equips policy models with human-inspired graph probing for autonomous evidence seeking. SkinMind organizes retrieval as an iterative interaction between an orchestrator and a graph environment. Through eight hierarchical graph-probing tools, the orchestrator progressively identifies relevant entities, inspects node-level information, traverses relations and paths, and retrieves source-text and visual evidence. This progressive-disclosure design allows the model to adaptively determine the retrieval modality, exploration direction, and evidence granularity while constructing a query-specific evidence subgraph. To support autonomous graph probing, we construct SkinMind-KG from a 62M-token corpus of dermatology guidelines and textbooks and 423K images, guided by a dermatologist-informed schema and a conflict-resolution mechanism. The resulting graph contains over 1.0M nodes and 2.0M edges, unifying textual, relational, and visual evidence for retrieval. Across six dermatology VQA benchmarks and two policy-model settings, SkinMind improves the average score over direct answering by 8.70 and 8.89 points with GPT-5.4-mini and Gemini-2.5-Flash, respectively, while consistently outperforming competing RAG methods. Together, SkinMind and SkinMind-KG provide an effective foundation for evidence-grounded multimodal reasoning in dermatology.
+    </details>
+
 🔹 [ModalSearcher: Weaving Visual Evidence into Autonomous Cross-Modal Deep Search](https://arxiv.org/abs/2611.06131)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2611.06131)
 - 💻 **Official Code:** [ModalSearcher](https://github.com/Hans-M-Yin/ModalSearcher) [![Stars](https://img.shields.io/github/stars/Hans-M-Yin/ModalSearcher?style=social)](https://github.com/Hans-M-Yin/ModalSearcher)
@@ -1063,6 +1630,68 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     <details>
     <summary>Expand</summary>
     Complex documents such as scientific papers contain rich information in tables, figures, and equations; however, existing deep research (DR) agents typically reduce papers to OCR-extracted text. We instead ask whether vision-language models (VLMs) can enable page-native deep research: directly retrieving and reasoning over rendered document page images. We introduce DR Pixel, the first open-source end-to-end multimodal DR agent that uses rendered page images as its sole retrieval and reasoning unit, operating over a corpus of 1.06M pages. To evaluate this setting, we construct DRPixelBench, a benchmark on scientific papers requiring reasoning over text, figures, tables, and equations. Surprisingly, page-native DR already works well without training, outperforming OCR-based baselines across state-of-the-art models like GPT-5.4, Gemini-3.5-Flash, and Qwen3.6-27B, while requiring fewer tool calls. We next turn to DR training. A key challenge is that teacher trajectories for agentic supervised finetuning are noisy, mixing critical reasoning and action steps with redundant or failed attempts. To address this, we introduce counterfactual credit reweighting, a fine-grained credit assignment method that weights individual reasoning and action steps by their counterfactual contribution to the final answer. Our training improves retrieval recall by about 15 points and final accuracy by over 10 points on DRPixelBench, and likewise outperforms the untrained baseline on four existing benchmarks. On out-of-distribution ViDoRe-V3, DR Pixel comes within 1.8 points of an oracle that is given the gold pages directly. Our results suggest that the conventional OCR-then-retrieve pipeline is not only unnecessary but suboptimal: directly retrieving and reasoning over visual document pages makes complex DR both more effective and more efficient.
+    </details>
+
+🔹 [MRC-MMAgent: Reinforcement Learning for Multi-Role Collaboration in Multimodal Tool-Using Agents](https://arxiv.org/abs/2610.39324)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2610.39324)
+- 👤 **Authors:** Shengqin Wang, Jie Jin, Xiaofan Li, Wentao Yan, Yu Cheng, Qingsong HuYihang Chen, Weilin Luo, Jingyu Gong, Xin Tan, Yuan Xie, Zhizhong Zhang
+- 🗓️ **Date:** 2026-10-29
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** MRC-MMAgent: multi-role collaborative RL (searching, inspecting evidence, reformulating, revising) for multimodal tool-using agents, beyond single-role terminal-reward training.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Multimodal tool-using agents augment vision-language models with access to external information and capabilities, enabling them to solve knowledge-intensive and visually complex tasks that cannot be addressed using visual context alone. However, existing reinforcement learning pipelines largely train single-role agents to search and answer using terminal rewards, overlooking how humans inspect retrieved evidence, reformulate queries, and revise conclusions during search. Consequently, they fail to optimize this self-corrective process over complete interaction trajectories. We propose MRC-MMAgent, a multi-role collaborative reinforcement learning framework that incorporates trajectory assessment and continuation directly into the executable agent loop. First, the framework establishes a multi-role collaborative loop that integrates solving, inspection, and continuation, enabling the agent to acquire evidence through tools, evaluate the preceding trajectory, and resume problem solving when the current answer is insufficiently supported. Second, we introduce a role-coupled learning objective that combines task success, interaction validity, and successful correction with full-trajectory policy optimization across the decisions generated by all roles. Extensive experiments show that, using only the original baseline training set without constructing additional datasets, our method consistently outperforms the corresponding base models and achieves leading or highly competitive performance across benchmarks.
+    </details>
+
+🔹 [RouteDRAG: Learning to Route and Control Agentic Execution for Multimodal Document RAG](https://arxiv.org/abs/2610.36444)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2610.36444)
+- 👤 **Authors:** Zekai Chen, Hao Zhu, Yu Liu, Xunkai Li, Zejian Kang, Rui Qian, Quanjiang Li, Rong-Hua Li
+- 🗓️ **Date:** 2026-10-27
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** RouteDRAG: learns when to invoke an agent at all and which follow-up operations to run in multimodal document RAG, since agentic execution helps some queries but hurts others.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Web-based applications increasingly rely on understanding long multimodal documents, where answering questions often requires combining information across pages, tables, and figures. Agentic retrieval-augmented generation addresses these tasks through iterative retrieval and reasoning. However, Agentic execution is not always necessary, introducing additional computation and potentially incorrect answers. Our empirical analysis reveals that Agentic execution provides query-dependent benefits, while additional operations may improve, preserve, or degrade answer accuracy. These findings motivate controlling both Agent invocation and subsequent execution. To address these challenges, we propose RouteDRAG, a learning-based framework comprising four components. Unified Document Index organizes multimodal content into a graph-backed index and derives query representations from initial retrieval. Adaptive Path Routing preserves exact answering and predicts the relative benefit of Agent over shorter execution paths. Dynamic Agent Execution maintains an evolving workspace and refines Planner proposals to control tool use and termination. Sequential Policy Learning first trains operation control from observed outcomes and then trains path routing using the resulting Agent's performance. Across two benchmarks, RouteDRAG achieves an average accuracy improvement of 3.47 percentage points over shorter-path-only execution while assigning only 79.3% of queries to Agent. Notably, it also surpasses uniform Agent execution on both benchmarks while requiring fewer answering calls. Our code is now available at https://github.com/Ereshkigal1/RouteDRAG.
+    </details>
+
+🔹 [MTA-Zero: Self-Improving Multimodal Deep Search via Online QA-Solver Co-training](https://arxiv.org/abs/2610.33799)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2610.33799)
+- 👤 **Authors:** Xiangyu Peng, Jiaxin Zhang, An Yan, Yu Li, Ran Xu, Zeyuan Chen, Chien-Sheng Wu
+- 🗓️ **Date:** 2026-10-24
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** MTA-Zero: online co-training of a QA generator and a solver for multimodal deep search, starting from image-grounded seeds instead of a fixed offline multi-hop corpus.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Multimodal large language models (MLLMs) have become strong visual reasoners, yet remain limited in open-world, multi-step search that requires grounding images, selecting tools, and integrating web evidence. Existing approaches typically construct and filter fixed offline corpora whose question distributions cannot adapt as the target deep-search agent improves. Building on MTA-Agent's image-grounded QA construction, we present MTA-Zero, an online multimodal QA-Solver co-training framework for self-improving multimodal deep-search agents that requires no precomputed multi-hop corpus. Starting from image-grounded VQA seed contexts, a trainable QA Generator retrieves evidence and constructs verified multi-hop questions online. A separate deep-search Solver then selects tools, gathers evidence, and answers the generated questions. To focus generation on the Solver's learning frontier, we derive a Goldilocks reward for the QA Generator from the Solver's group-wise rollout success rate: questions solved by all rollouts or by none receive zero reward, whereas questions near the current frontier are favored. We optimize the two policies independently with GRPO, without sharing parameters or gradients. Across six multimodal deep-search benchmarks, MTA-Zero improves a Qwen3-VL-8B Solver from 36.91% to 51.58% mean accuracy and achieves performance comparable to GPT-5 under the same agent workflow. The same framework also improves a newer Qwen3.6-27B Solver by 10.82 points. These results show that verified online question generation provides a policy-specific curriculum for continually improving multimodal deep-search agents.
+    </details>
+
+🔹 [RACE: Learning Multimodal Search through Referential Abstraction and Compositional Evidence](https://arxiv.org/abs/2610.28382)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2610.28382)
+- 👤 **Authors:** Eric Tao, Minhao Sun, Liyan Liu, Zhijing Wu, Xiaohan Yu, Lang Mei, Li Huang, Chao Feng, Jinchao Ma, Sichen Kang, Siyu Mo, Chong Chen
+- 🗓️ **Date:** 2026-10-20
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** RACE: image-conditioned task synthesis that removes textual identity clues and links target-specific evidence to answers, so synthetic questions cannot be solved without visual search.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Training multimodal search agents requires tasks that make visually grounded search necessary for determining the answer. Textual identity clues and unused target evidence allow shortcuts in synthetic questions, weakening supervision for visual search and evidence integration. We propose RACE, an image-conditioned task synthesis framework that constructs dependencies from images to targets and from target-specific evidence to answers. Referential Abstraction (RA) replaces identity-revealing text with specific visual references or ambiguous relational references resolved by searching among depicted candidates. Compositional Evidence (CE) links retrieved facts about multiple entities in one image or entities from different images into joint questions whose answers require every designated contribution. Both operations also apply to images found during search, allowing new visual observations to determine subsequent search targets or supply answer evidence. Fine-tuning Qwen3.5-27B on only 12K teacher-generated trajectories from RACE raises average accuracy across ten multimodal benchmarks from 53.5 to 56.0, a relative improvement of approximately 4.7% over the matched base agent. Our code, data, and model will be publicly available.
+    </details>
+
+🔹 [OpenVLHarness: Real World Visual Agentic Tool-Use with Multimodal Memory](https://arxiv.org/abs/2610.26860)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2610.26860)
+- 💻 **Official Code:** [OpenVLHarness](https://github.com/uclanlp/OpenVLHarness) [![Stars](https://img.shields.io/github/stars/uclanlp/OpenVLHarness?style=social)](https://github.com/uclanlp/OpenVLHarness)
+- 🌐 **Project Page:** [Link](https://openvlharness.github.io/)
+- 👤 **Authors:** Yu Zhou, Cheng-Fu Yang, Rui Sun, Di Wu, Sibo Peng, Mingyang Zhang, Zhen Yang, Ruiyi Zhang, Nanyun Peng, Zhe Gan, Kai-Wei Chang
+- 🗓️ **Date:** 2026-10-19
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** OpenVLHarness: a multimodal reasoning harness with a capability layer of heterogeneous tools and persistent multimodal memory, showing that tool evidence beats extra inference budget across 22 benchmarks.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Multimodal large language models (MLLMs) have made rapid progress on visual reasoning, yet many tasks require evidence that is difficult to obtain through internal reasoning alone: our controlled study on 22 benchmarks shows that simply increasing the inference budget of the base model yields only modest gains. Such tasks demand grounded perception, external knowledge, and numerical measurements obtained through heterogeneous tools, whose outputs must be made interpretable to the model and retained across reasoning steps. We introduce OpenVLHarness, a multimodal reasoning harness organized around a capability layer and persistent multimodal memory. The capability layer combines task-level tool interfaces with evidence rendering, providing consistent access to heterogeneous backends and converting their outputs into model-readable observations. Persistent multimodal memory retains the corresponding images, structured data, and web references as addressable artifacts throughout each query. A coding interface executes generated programs over stored data, enabling computations that combine results from multiple tools. Together, these mechanisms support an iterative process of acquiring, inspecting, and composing multimodal evidence. Evaluated on 22 benchmarks with eight open and proprietary backbones, OpenVLHarness improves average scores by 9.7-12.6 points over matched no-tool baselines, including +11.2 with Qwen3-VL-8B, +9.7 with Kimi K3, and +9.9 with GPT-6 Astra. With GPT-6 Luna at medium reasoning effort, OpenVLHarness outperforms the base model, Codex, and Visual Sketchpad at maximum effort by 7.7-8.5 points while incurring at most 37% of their model-token cost.
     </details>
 
 🔹 [MMSearch-OPD: Easy Made Hard, Hard Made Learnable for Long-Horizon Multimodal Search Agents](https://arxiv.org/abs/2610.22240)
@@ -1115,6 +1744,18 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     Single-image, multi-image, and video deep research require different visual operations but share a workflow of visual grounding, external retrieval, and fact composition. A key challenge is to preserve the dependencies linking localized visual anchors, entity relations, source-supported facts, and answer-producing operations. We introduce OneSearch-VL, a unified agent centered on the Visually Grounded Evidence Graph (VGEG), which encodes these dependencies as a shared task-level reference for data construction, process supervision, and operation-level evaluation. Our VGEG-based data engine constructs and verifies multi-image and video questions and filters expert trajectories. Using these data, we assemble OneSearch-VL-SFT-110K and OneSearch-VL-RL-10K for SFT and RL, respectively. We further derive the Evidence-aware Visual-Grounded Rubric reward (EVGR) from VGEG annotations to supervise evidence traceability and visual grounding during RL. For fine-grained evaluation, we construct OneSearch-MI-Bench and OneSearch-Video-Bench, organizing questions by the research operations encoded in their VGEGs. Experiments show that OneSearch-VL-8B improves over Qwen3-VL-8B with tool access by 20.2 and 17.6 percentage points on the two new benchmarks, respectively, while also achieving substantial gains across 7 image benchmarks and VideoDR. Project repository: this https URL
     </details>
 
+🔹 [Long-MDR: Long-Context Reinforcement Learning for Multimodal Deep-Research Agents](https://arxiv.org/abs/2610.05195)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2610.05195)
+- 👤 **Authors:** On Tai Tang, Huanyao Zhang, Jiepeng Zhou, Wentao Zhang
+- 🗓️ **Date:** 2026-10-04
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Long-MDR: online RL for multimodal deep-research agents at 128k context and 75+ tool turns, with techniques that make long-horizon agentic RL more efficient and stable.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    The next generation of multimodal research agents must reason over long-lived research histories rather than short model completions. During a single task, an agent may repeatedly search the web, inspect visual evidence, revisit earlier hypotheses, and accumulate tens of thousands of tokens of multimodal context. Despite this trend, online RL for multimodal research agents remains largely confined to shorter contexts and interaction horizons. We push online RL training to 128k context and 75+ tool-interaction turns. To our knowledge, this is the first online multimodal deep-research RL study trained at 128k context, and the first trained with a 75 tool-turn horizon. Scaling to this regime exposes several practical limitations of conventional RL training. Early in training, weak policies make poor use of large interaction budgets, causing expensive rollouts with little reward improvement. Later, policy entropy can collapse before performance has saturated, prematurely ending useful learning. We introduce Long-MDR, a three-component training recipe designed specifically for this setting: On-Policy Distillation Warmup, Progressive Horizon Expansion, and Entropy-Triggered Rescue. Together, these techniques improve both the learning efficiency and stability of long-horizon RL, enabling continued gains in a regime where direct training is slow and costly. Code will be available at https://github.com/navileon/Long-MDR
+    </details>
+
 🔹 [Selection-Based Structured Reasoning: Toward Efficient Multimodal Search Agents](https://arxiv.org/abs/2610.01892)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2610.01892)
 - 👤 **Authors:** Feiyu Gavin Zhu, Xiaoyu Zhu, Jiqi Yang, Rui Yang, Arnab Kumar Mondal, Yancheng Wang, Xinke Deng, Jean Oh, Reid Simmons, Joerg Liebelt, Xiang Kong, Zhongyu Jiang
@@ -1125,6 +1766,55 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     <details>
     <summary>Expand</summary>
     Multimodal agents commonly generate free-form reasoning before each action. For small models, limited model capacity can result in lengthy reasoning that provides little useful guidance for action generation while incurring substantial inference cost. To address this challenge, we introduce Selection-based Structured Reasoning (SSR), a framework that reformulates reasoning as selection instead of open-ended generation. SSR represents recurring high-level reasoning as pre-specified, reusable natural-language candidates. At each turn, the model selects from these reasoning candidates based on their likelihoods given the current context, without requiring an auxiliary task head. Using pre-specified reasoning traces enables parallel scoring, where teacher-forced prefilling computes token likelihoods concurrently within and across candidates using a shared context KV cache. We evaluate SSR on seven multimodal search benchmarks using 2B and 4B models. Across multiple reinforcement learning objectives and supervised fine-tuning, SSR delivers significant efficiency gains without sacrificing task performance. SSR achieves an average success rate competitive with leading search agents of the same scale, while reducing per-turn reasoning latency by over 90% and total per-question model inference latency by 28-54%. Project page: this https URL.
+    </details>
+
+🔹 [Learning to Route in Visual Space via Multi-Step Embedding Retrieval](https://arxiv.org/abs/2609.38743)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2609.38743)
+- 👤 **Authors:** Tianyu Chen, Mingyuan Zhou, Jiaxing Wu
+- 🗓️ **Date:** 2026-09-30
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** VHOP: a data generator and benchmark for visual multi-hop retrieval, plus a router that moves multi-step navigation across the embedding space into the retrieval tool itself.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    LLM agents rely on retrieval tools to access external knowledge, yet visual agentic search remains severely bottlenecked by standard single-step retrievers. In current pipelines, the agent must issue text queries for every intermediate step, struggling when visual clues are difficult to describe or when the retriever fails to surface necessary intermediate evidence within its top results. We hypothesize that offloading multi-step navigation across the entire embedding space directly to the retrieval tool resolves this performance bottleneck. To study this systematically, we introduce VHOP, a flexible data generation framework and benchmark with five core difficulty levels testing both visual matching and search planning. Using this framework, we develop VHOP-Router, an end-to-end training pipeline---combining supervised fine-tuning, online imitation learning, and reinforcement learning---that transforms a standard embedding model into an autoregressive multi-step retriever. Operating directly in the visual latent space, VHOP-Router retrieves linked image chains in a single tool call without requiring the agent to formulate intermediate text queries. Experiments show VHOP-Router boosts retrieval performance from under 5% to 76.3%. In agentic search, it improves task success rates by 52.7% and reduces the average token length by 61% from 1886 to 728, whereas upgrading the agent yields only a 3.7% gain. Compared to a strong baseline where the agent retrieves the top 50 results per step, VHOP-Router maintains superior performance while reducing in-context images by $23\times$ and cutting the cumulative API payload by $35\times$. The models also generalize robustly to unseen difficulty levels and realistic test sets. Ultimately, VHOP and VHOP-Router provide an efficient and effective solution for visual agentic search that leaves native LLM capabilities entirely intact.
+    </details>
+
+🔹 [Navigating Sparse Evidence: Agentic Visual RAG via Explicit Context Selection and Consolidation](https://arxiv.org/abs/2609.15800)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2609.15800)
+- 👤 **Authors:** Yucheng Shen, Lingyong Yan, Jiulong Wu, Shuaiqiang Wang, Jianmin WU, Dawei Yin, Min Cao
+- 🗓️ **Date:** 2026-09-14
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** SCoRE: an agentic visual RAG method that explicitly selects and consolidates sparse supporting page regions before answering, instead of answering from raw exploration trajectories.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Visual Retrieval-Augmented Generation (VRAG) empowers models to navigate and answer queries about visually rich documents by retrieving relevant page images as visual evidence and reasoning over their content. However, effectively utilizing this visual evidence is usually impeded by two main challenges. First, answer-relevant evidence is sparse and may be concentrated in a small region of one page or dispersed across multiple pages. Second, existing agentic methods often generate answers based on raw exploration trajectories or compressed textual memories rather than an explicitly organized set of supporting images, making answers susceptible to exploration noise and obscuring the evidence-backed reasoning trace. We argue that the bottleneck lies not only in evidence discovery but also in its preservation and organization before answer generation. We propose SCoRE (Selection and Consolidation for Robust Evidence), a unified agent loop for explicit evidence selection and consolidation. During exploration, SCoRE retains only query-relevant observations and their source pointers in a maintained textual ledger, preserving earlier evidence while keeping the visual context bounded. At termination, it reloads the referenced original images and consolidates the visual evidence for answering, arranging it into a logical sequence. This decouples final reasoning from exploratory trial-and-error while ensuring strict visual grounding via indexed claim-to-image linkages. To enable end-to-end optimization of this unified rollout, our training paradigm combines filtered cold-start trajectory distillation with evidence-aware reinforcement learning, whose reward promotes evidence coverage, consolidation compactness, and answer correctness.
+    </details>
+
+🔹 [Eliciting Self-Verification in Multimodal Reasoning Agents with Reinforcement Learning](https://arxiv.org/abs/2609.08025)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2609.08025)
+- 🌐 **Project Page:** [Link](https://vishwassathish.github.io/projects/svrl/)
+- 👤 **Authors:** Vishwas Sathish, Viresh Ranjan, Xinliang Zhu, Arnab Dhua, Douglas Gray
+- 🗓️ **Date:** 2026-09-07
+- 📑 **Publisher:** ECCV 2026
+- 💡 **TL;DR:** SVRL: an RL-only framework that teaches multimodal search agents to verify retrieved evidence and their own answers, without explicit verification labels.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Reasoning agents increasingly rely on external tools such as web search to answer complex queries. Reinforcement learning (RL) finetuning algorithms such as GRPO have improved long-form reasoning in text-only language models, particularly for coding and mathematics. Reliable tool use in multimodal agents, however, remains challenging because models must interpret text and images while integrating noisy retrieved evidence, often under sparse outcome-level supervision without explicit verification signals. We present Self-Verification via Reinforcement Learning (SVRL), an RL-only finetuning framework that trains multimodal agents to verify and filter retrieved evidence within their own reasoning traces, reducing reliance on external verifiers at inference time. SVRL also introduces a search-aware penalty that discourages unnecessary tool calls and a query-diversity reward that encourages diverse, well-formed search queries, providing fine-grained feedback on when and what to search. Finetuning Qwen-2.5-VL-7B with SVRL on only 5{,}000 visual question answering examples yields consistent gains in multi-hop VQA generalization and tool efficiency across benchmarks. Overall, SVRL narrows the gap between compact agents and much larger proprietary models while requiring substantially lower training and inference cost.
+    </details>
+
+🔹 [Making Every Tool Call Count: Necessary Tool-Evidence Path Rewards for Agentic Vision-Language Models](https://arxiv.org/abs/2609.03493)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2609.03493)
+- 👤 **Authors:** Xingming Long, Yu Liu, Zhiwei Yang, Hanqi Feng, Shaojie Zhang, Barnabas Poczos, Chao Jiang, Zhenbo Luo, Lei Jiang, Pei Fu
+- 🗓️ **Date:** 2026-09-03
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** NTEP-R: rewards agentic VLMs for the necessary tool-evidence path (crop, image search, text search), penalizing redundant or off-target calls instead of scoring only the final answer.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Modern vision-language models (VLMs) can directly answer many image-grounded questions, yet they often struggle with complex queries requiring fine-grained visual details or external knowledge. To acquire this missing evidence, agentic VLMs invoke tools such as image cropping, image search, and text search. However, existing training paradigms primarily evaluate tool-use based on final answer correctness, leaving evidence acquisition and utilization insufficiently supervised. This leads to two critical shortcomings: (i) models frequently issue redundant or off-target tool calls that fail to gather necessary evidence, and (ii) even when appropriate tools are called, models often fail to extract the necessary information from the resulting observations. To address these limitations, we introduce the NTEP (Necessary Tool-Evidence Path), a novel annotation scheme that explicitly specifies the essential external evidence and corresponding tool calls for each query. Building upon this, we propose NTEP-R (NTEP Reward), a supervision mechanism ensuring that each tool invocation strictly advances the reasoning process toward the final solution. Specifically, our approach rewards the agent for aligning its pre-call intent with a necessary evidence-seeking goal, and for ensuring the information summarized from the post-call observation aligns with the necessary evidence. Furthermore, we introduce a non-repeated-goal regularizer to penalize redundant calls that revisit satisfied NTEP goals. Extensive evaluations on seven image-grounded benchmarks demonstrate that our 8B-parameter instantiation, NTEP-8B, significantly improves both search-oriented accuracy and tool-use efficiency within a unified three-tool framework. These results highlight the critical value of fine-grained tool-evidence path supervision for training robust agentic VLMs.
     </details>
 
 🔹 [LiteSearch-VL: Small Multimodal Search Agents via Trajectory Distillation and Synthetic Step-DPO](https://arxiv.org/abs/2608.29357)
@@ -1151,6 +1841,55 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     Multimodal search agents extend parametric knowledge with newly emerging and long-tail evidence from the open web. Yet many existing agentic search environments often expose retrieved evidence only as text and omit tool-returned images from subsequent context, reducing visually grounded trajectories to text-only reasoning. Long-horizon interaction also compounds tool-call, response-length, timeout, and budget failures, which can discard salvageable trajectories, waste rollout computation, and disturb policy updates. To address these issues, we introduce WeAgent-Harness, a multimodal agentic harness that supports native text-vision interaction and runtime recovery. Retrieved images receive persistent disk references, allowing the model to inspect, process, and cite them throughout the trajectory. Based on this harness, we develop WeAgent-MMSearch, an integrated system spanning data construction, agentic post-training, and multimodal rollout. For data construction, a strong MLLM uses WeAgent-Harness to discover, synthesize, and verify MMSearch-style tasks and collect expert trajectories. During post-training, our Failure-Aware GSPO (FA-GSPO) recovers salvageable abnormal rollouts and filters invalid ones to improve bounded multimodal planning and search. We also introduce VisTarget-Bench, a 150-task human-verified benchmark that pairs each question with a held-out target image, distinguishing image-retrieval failures from visual-perception failures. Evaluation on VisTarget-Bench and seven public benchmarks shows that agentic post-training improves the average score by 19.22 points, enabling our model to outperform similarly sized open-source models and rival models with roughly ten times its parameter count.
     </details>
 
+🔹 [MCite-RL: Towards Reliable Multimodal RAG via Citation-enhanced Agentic Reinforcement Learning](https://arxiv.org/abs/2608.21808)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2608.21808)
+- 👤 **Authors:** Suifeng Zhao, Zida Liu, Xinyu Lei, Lei Sun, Jun Gao, Sujian Li
+- 🗓️ **Date:** 2026-08-22
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** MCite-RL: citation-enhanced agentic RL for multimodal RAG, with iterative retrieval and recursive cropping to produce precise visual citations tied to the answer.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Multimodal Retrieval-Augmented Generation (RAG) with visual citation is crucial for ensuring the traceability and verifiability of MLLMs. However, current RAG and SFT-based methods struggle to achieve robust cross-modal reasoning, causing imprecise visual citations or decoupling between the citation and the generated answers. To address these limitations, we propose MCite-RL, a citation-enhanced agentic reinforcement learning framework designed for reliable multimodal RAG. MCite-RL introduces an Agentic Refinement module for visual citation that employs iterative retrieval, reasoning, and recursive cropping to progressively narrow the search space, transforming citation into a dynamic, evidence-driven reasoning process rather than a static step. Furthermore, we incorporate a Citation-enhanced Reward mechanism that integrates both process-level and outcome-level feedback within a reinforcement learning paradigm to jointly optimize answer accuracy and source traceability. Extensive experiments on benchmarks such as Wiki-VISA, FinRAGBench-V, and MMLongBench-Doc demonstrate that MCite-RL effectively achieves the joint optimization of citation precision and answer quality.
+    </details>
+
+🔹 [TRACE: Agentic Catalog Enrichment with Multi-source Evidence Grounding](https://arxiv.org/abs/2608.20844)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2608.20844)
+- 👤 **Authors:** Rohan Kumar, Steven Xu, Kyle MacDonald, Matthew Long, Bernice Chow, Mac VanRenterghem, Sudeep Das
+- 🗓️ **Date:** 2026-08-21
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** TRACE: an agentic e-commerce catalog enrichment system that triangulates multimodal evidence from catalogs, feeds and web search to propose verified product attributes.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Product catalogs underpin search, discovery, and recommendation in e-commerce, yet they are often attribute-sparse: the attributes shoppers and downstream systems rely on are either buried in unstructured content such as titles and images or missing from the catalog altogether. Manually enriching e-commerce catalogs is impractical given their scale and rapid growth. This paper introduces TRACE, a novel framework for automated catalog attribute enrichment using agentic Large Language Models (LLMs). A ScoutAgent triangulates multimodal evidence across merchant catalogs, syndicated feeds, and identity-matched web search to propose candidate attribute values with supporting evidence, while a JudgeAgent verifies the proposed value for each attribute value against its supporting evidence and decides whether to publish it or route it to human review. On an offline human evaluation dataset, TRACE's proposed attribute values were 98.2% accurate at 74.7% attribute coverage. Deployed in production on an industry-scale catalog, TRACE increased impression-weighted enrichment coverage across four business verticals by 90.4%. An online experiment subsequently showed that surfacing the enriched attributes on the product detail page increased checkout conversion by 0.48%.
+    </details>
+
+🔹 [D2-ScaleAgent: Dual-Dimensional Scaling for Long Document Understanding](https://arxiv.org/abs/2608.16417)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2608.16417)
+- 👤 **Authors:** Hao Zhang, Longrong Yang, Lunhao Duan, Ziyang Wang, Qing-Guo Chen, Shanshan Zhao
+- 🗓️ **Date:** 2026-08-17
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** D2-ScaleAgent: an agentic framework for long visually rich documents that scales both retrieval and reasoning at test time instead of following a fixed workflow.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Multi-modal retrieval-augmented generation (RAG) is a key technique for visually rich long document understanding. Existing multi-modal RAG methods are progressively advancing toward multi-agent systems: they first retrieve relevant pages based on a query, and then iteratively understand information within those pages. However, these methods typically rely on fixed workflows and lack the ability to dynamically scale computation at test time, often leading to insufficient evidence. To address this, we propose D2-ScaleAgent, an agentic framework that introduces a dual-dimensional scaling paradigm for retrieval and reasoning. The core of D2-ScaleAgent is a Verifier agent-driven dynamic routing loop based on the intrinsic difficulty of the query, centered around a continuously updated evidence bank that serves as the agent's dynamic working memory: when retrieval needs to be expanded, the agent routes outward (retrieval scaling), decomposing the query into attributes and performing parallel page retrieval, followed by adaptive pruning to ensure comprehensive evidence coverage. When fine-grained reasoning is required, the agent routes inward (reasoning scaling), dynamically selecting sub-agents with varying granularity and count to extract evidence from pages. Finally, D2-ScaleAgent achieves logical closure over the evidence chain. Extensive experiments demonstrate that D2-ScaleAgent is effective on long and visually rich document benchmarks like MMLongBench-Doc, LongDocURL, etc.
+    </details>
+
+🔹 [MIRA: Medical Image Reflection for Agentic Diagnosis](https://arxiv.org/abs/2608.10827)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2608.10827)
+- 🌐 **Project Page:** [Link](https://MIRA-VL.github.io/)
+- 👤 **Authors:** Shengzhi Wang, Jun Yang, Kai Wu, Xiaozhong Ji, Yiwen Ye, Ziyang Chen, Mingliang Xiong, Wen Fang, Mingqing Liu, Mengyuan Xu, Miaoxuan Shan, Caiyan Liu, Bin He, Qingwen Liu
+- 🗓️ **Date:** 2026-08-11
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** MIRA (medical): a diagnostic agent that calls image tools (zoom, grounding, measurement) and retrieves knowledge, reflecting on whether each tool call and its evidence is needed.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Medical visual agents can use tools to inspect images and retrieve external knowledge, but indiscriminate tool use may introduce noisy or misleading evidence. Reliable diagnosis therefore requires not only acquiring additional observations, but also verifying whether tool actions are necessary and whether the resulting evidence supports the current hypothesis. We introduce MIRA (Medical Image Reflection for Agentic Diagnosis), a medical visual diagnostic framework for autonomous evidence search and reflective verification. MIRA dynamically invokes image-processing operations, including zooming, grounding, pointing, rotation, and measurement, as well as web search, while evaluating the relevance and consistency of the acquired evidence. We develop MIRA through a two-stage training strategy. First, a tool-augmented Monte Carlo Tree Search data engine explores diverse diagnostic hypotheses and jointly verifies visual grounding accuracy and semantic consistency to construct supervised fine-tuning trajectories. Second, reinforcement learning further improves decision-making through online reflective principle evolution: failure cases are distilled into candidate principles, and only principles that improve held-out rollout rewards are retained. Across nine medical visual reasoning benchmarks, MIRA achieves an average score of 64.73, improving its Qwen3-VL-8B backbone by 7.44 points. It also increases useful tool-use judgments from 56.2% to 73.8% and reduces harmful judgments from 8.9% to 1.6%. Qualitative analyses show that MIRA can re-examine evidence, correct premature conclusions, and adapt its tool-use strategy. Project page: https://MIRA-VL.github.io/
+    </details>
+
 🔹 [DeepVoyager-VL: Incentivizing Vision-in-the-Loop Search for Long-Horizon Multimodal Agents](https://arxiv.org/abs/2608.01827)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2608.01827)
 - 💻 **Official Code:** [DeepVoyager-VL](https://github.com/Halcyon-Zhang/DeepVoyager-VL) [![Stars](https://img.shields.io/github/stars/Halcyon-Zhang/DeepVoyager-VL?style=social)](https://github.com/Halcyon-Zhang/DeepVoyager-VL)
@@ -1162,6 +1901,66 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     <details>
     <summary>Expand</summary>
     Multimodal large language models (MLLMs) have advanced visual understanding and reasoning, yet their static parametric knowledge limits their ability to address knowledge-intensive and dynamically evolving open-world problems. To move beyond this limitation, multimodal deep search has emerged as a key direction for open-world information access, evolving from single-turn factual retrieval toward long-horizon, multi-turn search guided by visual evidence. However, existing methods typically confine vision to the input or answer stage, overlooking its role in intermediate reasoning, and lack designs tailored to long-horizon interaction. Consequently, visual evidence rarely drives continued retrieval, constraining both interaction depth and reasoning span. To address these limitations, we propose DeepVoyager-VL, a long-horizon multimodal deep-search framework for vision-in-the-loop search. Specifically, we construct a multimodal event graph to drive data synthesis, yielding problems with intermediate visual dependencies and long reasoning chains. We then design an agent framework for active visual acquisition and on-demand image loading. Finally, we fine-tune models on the synthesized data without reinforcement learning. Extensive experiments across ten multimodal search benchmarks demonstrate the effectiveness of our method.
+    </details>
+
+🔹 [VLD-RAG: Agentic Vision-Language Retrieval-Augmented Generation for Long, Visually-Rich Multi-Page Documents](https://arxiv.org/abs/2607.24748)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2607.24748)
+- 👤 **Authors:** Seonok Kim
+- 🗓️ **Date:** 2026-05-21
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** VLD-RAG: an agentic multimodal RAG framework with a page-preserving index for multi-page evidence retrieval and cross-page reasoning over long visually rich documents.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Visually-rich documents such as reports, slides, and manuals often distribute the evidence needed to answer a question across multiple pages, mixing text with layout cues, tables, charts, and figures. This work studies multimodal retrieval-augmented generation for question answering over such visually-rich long documents, where retrieval must select evidence pages that include both textual and visual signals. We present VLD-RAG, an agentic multimodal RAG framework for multi-page evidence retrieval and cross-page reasoning over long documents. VLD-RAG builds a page-preserving multimodal index that stores parsed text, page-level metadata, and dense visual representations, and uses a hybrid retrieval strategy that combines keyword-based sparse search with dense semantic queries to identify candidate sources and evidence pages. A verifier-guided agent workflow coordinates a Retrieval Agent, Answer Agent, and Validation Agent to broaden evidence coverage, detect missing citations, and refine retrieval requests when needed. We evaluate retrieval with Top-1 and Top-5 evidence-page accuracy and generation with generalized accuracy, and show that VLD-RAG improves both evidence-page retrieval and end-task question answering on visually-rich long-document benchmarks, including LongDocURL and MMLongBench-Doc, outperforming previous vision-based retrieval baselines. These findings highlight that coordinated agent verification and multimodal hybrid retrieval are crucial for reliable grounding when correct answers depend on evidence scattered across pages.
+    </details>
+
+🔹 [Reason Before You Retrieve: Agentic Planning for Multi-modal RAG](https://arxiv.org/abs/2607.22643)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2607.22643)
+- 👤 **Authors:** Tianyu Yang, Shir Simon, Zhenzhen Li, Minhao Cheng, Xiangliang Zhang
+- 🗓️ **Date:** 2026-06-24
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** MM-R2: reasons before retrieval, grounding the question to the right visual referent and choosing where to search in a structured evidence space for multimodal RAG.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Multimodal retrieval-augmented generation (mRAG) aims to answer image-text queries with external knowledge, but most existing systems still retrieve directly from raw multimodal input over a flat evidence space. This design often struggles with two key challenges: the retrieval target is under-specified because the question intent must be grounded to the correct visual referent, and the search space is weakly structured, forcing semantically distinct evidence to compete in a single global ranking step. We propose MM-R2, a multimodal agentic retrieval framework that reasons before retrieval by explicitly modeling both what to retrieve and where to search. MM-R2 first constructs an intent-grounded retrieval state from the image-question pair, capturing the information need, grounded referent, and retrieval constraints. It then performs retrieval over a structured KnowledgeMap, where the agent selects relevant retrieval units before issuing grounded queries within them. To enable this capability, we build MM-R2-Traj, a large-scale trajectory dataset of multi-step retrieval processes, and adopt a two-stage post-training strategy with supervised fine-tuning and GRPO. Experiments on Infoseek and Encyclopedic VQA datasets show that MM-R2 substantially outperforms strong baselines on answer accuracy while also yielding more interpretable and verifiable retrieval trajectories.
+    </details>
+
+🔹 [Omni-Decision: Evidence-Ledger Planning for Omni-Modal Agents](https://arxiv.org/abs/2607.11433)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2607.11433)
+- 👤 **Authors:** Ming Ma, Yi Zhu, Yiran Zhong, Feida Zhu, Yuhao Wang, Junhan Shi, Lingrui Mei, Tianming Yang, Steven Hoi
+- 🗓️ **Date:** 2026-07-13
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Omni-Decision: an omni-modal agent that replaces the growing dialogue history with an explicit evidence ledger for planning over video, audio, web and computation tools.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Omni-modal agents must seek evidence across video, audio, web pages, and computation to answer questions. Their main bottleneck is planning: noisy multimodal observations accumulate in conversation history and disrupt later decisions, while multimodal models have limited capacity for multi-step planning. Controlled backend replacements support this diagnosis: replacing the planner causes a much larger performance loss than replacing the perception backend. We present Omni-Decision, an omni-modal agent built on evidence-ledger planning: it replaces the growing dialogue history with an explicit evidence ledger that records what evidence is still missing, what has been confirmed, and where records conflict. A critic reads each noisy observation and passes only the usable content to the ledger, discarding the rest, so the planner works from a compact context throughout the task. Each run records the state, action, and verdict at every step, and supervised fine-tuning and decision-level reinforcement learning on these trajectories further improve the planner. Omni-Decision achieves state-of-the-art accuracy of 81.4% on OmniGAIA at approximately 43% of Gemini-3.1-Pro's cost per question, and 65.0% on WorldSense long-video understanding, level with the strongest end-to-end model.
+    </details>
+
+🔹 [UNIBROWSE: A Data-to-Agent Framework for Multimodal BrowseComp](https://arxiv.org/abs/2607.10557)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2607.10557)
+- 👤 **Authors:** Xiyu Wei, Qingwei Zong, Zhuocheng Yu, Sujian Li
+- 🗓️ **Date:** 2026-07-12
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** UniBrowse: a data-to-agent pipeline for multimodal BrowseComp that covers text-only, image-to-text and text-to-image information flows, and trains agents on it.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Multimodal BrowseComp tasks require agents to combine perception, tool use, and long-horizon reasoning over dynamic web content, challenging their ability to handle compositional structure, open-world uncertainty, and multimodal integration across extended interactions. Crucially, real-world multimodal browsing involves three distinct information-flow patterns: text-only, image-to-text, and text-to-image, yet existing data construction methods cover only the text-only and image-to-text patterns, leaving text-to-image largely unaddressed and limiting agent generality and robustness. We introduce UNIBROWSE, a unified data pipeline that for the first time simultaneously generates training data covering all three patterns, augments curated knowledge graphs with live web retrieval for improved fidelity, and introduces a novel metric of exploration degree to filter low-signal instances for efficient reinforcement learning. Through this pipeline, we produce high-quality cold-start tool-use trajectories and exploration-rich QA pairs, and train a 35B-scale agent via supervised fine-tuning and exploration-aware RL.The resulting UNIBROWSE agent achieves state-of-the-art performance on multimodal BrowseComp benchmarks, attaining an average accuracy of 54.4 across five diverse benchmarks -- an improvement of 10.5 points over its base model Qwen3.5-35B-A3B -- and surpassing serveral closed-source agent workflows such as GPT-5 (42.9), Gemini-2.5 Pro (44.8), and Gemini-2.5 Flash (41.3).
+    </details>
+
+🔹 [MMAgent-R$^2$: Learning to Rerank and Reject for Agentic mRAG](https://arxiv.org/abs/2607.07383)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2607.07383)
+- 👤 **Authors:** Tao Zhang, Ziqi Zhang, Zongyang Ma, Yuxin Yang, Bing Li, Chunfeng Yuan, Kang Rong, Fengyun Rao, Jing Lyu, Weiming Hu
+- 🗓️ **Date:** 2026-07-08
+- 📑 **Publisher:** ECCV 2026
+- 💡 **TL;DR:** MMAgent-R²: an agentic mRAG model for KB-VQA that learns to rerank candidate entities and reject mismatched ones, escaping the errors of a fixed visual-similarity candidate set.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Knowledge-based Visual Question Answering (KB-VQA) requires models to retrieve visual entities matching the query image from large-scale encyclopedic knowledge bases and answer related questions. Existing multimodal Retrieval Augmented Generation (mRAG) methods rely on global visual features to match candidate entities, yet when the knowledge base contains numerous visually similar entities, the retriever struggles to distinguish them, populating the candidate set with visually similar but factually mismatched distractors. Since subsequent processing steps such as noise filtering are also confined to this fixed candidate set, errors from failed retrieval inevitably propagate to the final answer. To address these challenges, we propose MMAgent-R$^2$, an agentic mRAG framework that integrates visual reranking and active rejection as its internal verification mechanism. Visual reranking directly compares query and candidate images, capturing discriminative details beyond textual descriptions to precisely identify the target entity among similar candidates; active rejection discards unreliable results and retrieves additional candidates when no confident match is found, moving beyond the fixed candidate pool. We design a composite reward function with step-level verification rewards and achieve joint optimization of external retrieval, internal verification, and answer generation via GRPO training. Experiments on InfoSeek, E-VQA, and MMhops demonstrate that \ours{} achieves state-of-the-art performance, with particularly notable advantages in challenging retrieval scenarios and complex multi-image multi-hop reasoning tasks.
     </details>
 
 🔹 [SearchEyes: Towards Frontier Multimodal Deep Search Intelligence via Search World Simulation](https://arxiv.org/abs/2607.05943)
@@ -1177,6 +1976,19 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     Training multimodal search agents to perform multi-hop reasoning remains challenging due to a fundamental structural disconnect: existing pipelines construct training data, search environments, and reward signals independently, causing synthesized structural metadata to be discarded, environments to rely on irreproducible external engines, and RL rewards to remain sparse at the trajectory level. We present SearchEyes, which uses a typed knowledge graph as the backbone of a simulated search world that unifies all three components. We propose Perception-Knowledge Chains (PKC) to sample constrained multi-hop paths over the visual-knowledge intersection of Wikidata5M, retaining hop-level entity metadata that simultaneously defines a self-contained search world and step-level reward anchors. We further propose Hop-Anchored Policy Optimization (HaPO), which reuses these anchors for step-level credit assignment without a separately trained process reward model. Experiments on six multimodal knowledge-intensive benchmarks show that SearchEyes achieves state-of-the-art performance among open-source multimodal search agents, with SearchEyes-27B improving over the strongest open-source baseline by 6.2 points on average.%
     </details>
 
+🔹 [BaRA: Budget-constrained and Reliable Web Data Collection Agent](https://arxiv.org/abs/2607.00007)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2607.00007)
+- 💻 **Official Code:** [BaRA-Agent](https://github.com/MLAI-Yonsei/BaRA-Agent) [![Stars](https://img.shields.io/github/stars/MLAI-Yonsei/BaRA-Agent?style=social)](https://github.com/MLAI-Yonsei/BaRA-Agent)
+- 👤 **Authors:** Soojeong Lee, Joseph Lee, Yongseong Cho, Sunjae Kim, Youngwoo Moon, Kyungwoo Song
+- 🗓️ **Date:** 2026-05-02
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** BaRA: a budget-constrained web agent for site-level multimodal data collection, using BFS link discovery with liveness checks and artifact validation for text, images and video.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Large language model (LLM)-based web agents automate web navigation and data collection. However, live web data collection demands capabilities beyond task completion: agents must discover site-internal pages and retrieve text, image, and video artifacts in an accessible form within a fixed interaction budget. We formulate this setting as budget-constrained, site-level multimodal web data collection and propose Budget-constrained and Reliable Agent (BaRA). BaRA performs breadth-first search (BFS)-based link discovery with liveness verification to filter hallucinated and dead links, then validates extracted multimodal artifacts using rule-based provenance and accessibility checks. A history-based self-reflection module recovers from execution failures and incomplete outputs. On controlled synthetic and real-world websites, BaRA consistently improves valid-link discovery and download-valid multimodal extraction over existing agents. Our code is available at https://github.com/MLAI-Yonsei/BaRA-Agent.
+    </details>
+
 🔹 [SimpleSearch-VL: A Simple Recipe for Multimodal Agentic Deep Search](https://arxiv.org/abs/2606.31504)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2606.31504)
 - 💻 **Official Code:** [SimpleSearch-VL](https://github.com/AQ-MedAI/SimpleSearch-VL) [![Stars](https://img.shields.io/github/stars/AQ-MedAI/SimpleSearch-VL?style=social)](https://github.com/AQ-MedAI/SimpleSearch-VL)
@@ -1188,6 +2000,32 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     <details>
     <summary>Expand</summary>
     We present SimpleSearch-VL, an efficient, reliable, and practical framework for multimodal agentic search. Its core idea is to improve the agent's own search-and-verification process rather than scaling data, tools, or auxiliary model components. For efficiency, Factorized Adaptive Rollout (FAR) improves sampling efficiency by forming more informative training groups while using redundant samples to mitigate long-tail latency and expose hard samples. For reliability, SimpleSearch-VL performs evidence-verified reasoning, explicitly using chain-of-thought verification to assess the relevance of retrieved visual and textual cues to the original context. For practicality, SimpleSearch-VL keeps a lightweight tool interface and performs webpage self-summary within the agent, requiring no additional external dependencies. With only 5K supervised tool-interleaved trajectories and 2K RL data, SimpleSearch-VL improves Qwen3-VL agentic baselines by 15.8 and 16.0 average points for the 8B and 30B-A3B variants, respectively. The SimpleSearch-VL-30B-A3B model further achieves performance competitive with agentic Gemini-3-Pro.
+    </details>
+
+🔹 [ProMSA:Progressive Multimodal Search Agents for Knowledge-Based Visual Question Answering](https://arxiv.org/abs/2606.27974)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2606.27974)
+- 💻 **Official Code:** [Promsa](https://github.com/DingWu1021/Promsa) [![Stars](https://img.shields.io/github/stars/DingWu1021/Promsa?style=social)](https://github.com/DingWu1021/Promsa)
+- 👤 **Authors:** ZhengXian Wu, Hangrui Xu, Kai Shi, Zhuohong Chen, Yunyao Yu, Chuanrui Zhang, Zirui Liao, Jun Yang, Zhenyu Yang, Haonan Lu, Haoqian Wang
+- 🗓️ **Date:** 2026-06-26
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** ProMSA: a progressive KB-VQA search agent that chooses image search, text search or stop under tool budgets, trained with rejection-sampling SFT and then RL.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Knowledge-based Visual Question Answering (KB-VQA) requires models to combine image understanding with external knowledge. Most prior methods use a fixed retrieve-then-generate pipeline with a pre-selected retriever and a static top-k setting, which is not adaptive during reasoning. We propose ProMSA, a progressive multimodal search agent for KB-VQA. Given an image-question pair, the agent iteratively chooses image search, text search, or stop, under explicit tool-call budgets and with deduplication to avoid redundant retrieval. For training, we first use rejection-sampling SFT to learn valid tool-use formats, then optimize the agent with TN-GSPO, a sequence-level RL objective that normalizes updates by both generation length and tool-interaction depth. Experiments on E-VQA and InfoSeek show consistent gains over strong RAG and agent baselines, and improved retrieval and end-to-end accuracy. The code is available at https://github.com/DingWu1021/Promsa.
+    </details>
+
+🔹 [MAGE-RAG: Multigranular Adaptive Graph Evidence for Agentic Multimodal RAG in Long-Document QA](https://arxiv.org/abs/2606.15906)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2606.15906)
+- 💻 **Official Code:** [MAGE-RAG.git](https://github.com/laonuo2004/MAGE-RAG.git) [![Stars](https://img.shields.io/github/stars/laonuo2004/MAGE-RAG?style=social)](https://github.com/laonuo2004/MAGE-RAG)
+- 👤 **Authors:** Yilong Zuo, Xunkai Li, Jing Yuan, Qiangqiang Dai, Hongchao Qin, Ronghua Li
+- 🗓️ **Date:** 2026-06-14
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** MAGE-RAG: multigranular adaptive graph evidence for long-document multimodal QA, choosing among text, region and page evidence to balance coverage, noise and cost.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Long-document multimodal question answering requires a system to locate sparse evidence in long PDFs and integrate clues from text, tables, images, charts, and complex layouts. Existing RAG methods mostly rely on fixed Top-k retrieval over text chunks or pages. Text retrieval can compress the context but often loses visual and layout information; page-level visual retrieval preserves the original page, yet it also sends large irrelevant regions to the reader, leading to a static trade-off among evidence coverage, noise, and inference cost. This paper proposes MAGE-RAG, a multigranular adaptive graph evidence framework for long-document multimodal QA. MAGE-RAG uses page retrieval as the entry point for query-time evidence construction. Offline, it builds an evidence graph with page nodes and element nodes, encoding containment, reading order, layout adjacency, section hierarchy, and semantic-neighbor relations. At query time, an online evidence controller iteratively activates, opens, searches, and prunes evidence under explicit budgets. The resulting evidence subgraph is then rendered into structured multimodal reader input, allowing the LVLM to consume compact and relevant evidence within a limited context. On LongDocURL and MMLongBench-Doc, we establish a unified comparison and analysis protocol covering Direct MLLM, Text RAG, Page-level Visual RAG, and Graph/Agentic RAG. Experiments show that MAGE-RAG achieves 52.75 overall accuracy on LongDocURL, and 53.26 accuracy with 51.19 F1 on MMLongBench-Doc. Fine-grained breakdowns, budget-performance curves, ablations, and trace-based analysis further show that query-time evidence subgraph construction can balance dispersed evidence coverage with context-noise control. Our code is available at https://github.com/laonuo2004/MAGE-RAG.git.
     </details>
 
 🔹 [Visual-Seeker: Towards Visual-Native Multimodal Agentic Search via Active Visual Reasoning](https://arxiv.org/abs/2606.15231)
@@ -1203,6 +2041,31 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     Multimodal large language models (MLLMs) have demonstrated impressive capabilities in many visual tasks, but they often struggle with factual grounding when confronted with complex, open-world scenarios. While recent multimodal deep search agents attempt to address this issue by utilizing external tools, the visual-native search paradigm remains underexplored. Existing methods primarily rely on simple images with explicit semantics and text-only evidence trajectories, limiting the agent's ability to perform multi-hop, cross-modal reasoning and search. To address these limitations, we propose Visual-Seeker, a visual-native multimodal deep search agent via active visual reasoning. Rather than treating vision as a static input, our agent actively attends to fine-grained visual details, dynamically harvests visual evidence throughout the search process. To unlock its visual-native potential, we design an active visual reasoning data pipeline and synthesize 5K high-quality multimodal trajectories for model training. Extensive experiments demonstrate the state-of-the-art performance across five challenging multimodal search benchmarks, even surpassing several proprietary models, validating robust visual-native reasoning and search in real-world web environments. The code and data can be accessed at: this https URL.
     </details>
 
+🔹 [Orchestra-o1: Omnimodal Agent Orchestration](https://arxiv.org/abs/2606.13707)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2606.13707)
+- 💻 **Official Code:** [Orchestra-o1](https://github.com/zfkarl/Orchestra-o1) [![Stars](https://img.shields.io/github/stars/zfkarl/Orchestra-o1?style=social)](https://github.com/zfkarl/Orchestra-o1)
+- 👤 **Authors:** Fan Zhang, Dongfu Yin, Hao Wu, Shengju Qian, Jinyang Wu, Donghao Zhou, Zhihong Zhu, Zheng Lian, Xin Wang, Haoxuan Li, Qingsong Wen, Zhouchen Lin, Pheng-Ann Heng
+- 🗓️ **Date:** 2026-06-10
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Orchestra-o1: an orchestration framework that decomposes omnimodal tasks (text, image, audio, video) and coordinates specialized agents across modalities.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    The recent success of agent swarms has shifted the paradigm of large language model (LLM)-based agents from single-agent workflows to multi-agent systems, highlighting the importance of agent orchestration for task decomposition and collaboration. However, existing orchestration frameworks are limited to a narrow set of modalities and struggle to generalize to more complex settings where heterogeneous modalities coexist and interact. This limitation becomes particularly pronounced in omnimodal scenarios, where tasks require the unified understanding and coordination of diverse inputs such as text, image, audio, and video. In this work, we propose Orchestra-o1, an omnimodal agent orchestration framework designed to support efficient agent collaboration across multiple modalities. Orchestra-o1 introduces a unified orchestration mechanism that enables modality-aware task decomposition, online sub-agent specialization, and parallel sub-task execution. This scalable design allows agent systems to effectively tackle complex real-world tasks involving heterogeneous information sources, surpassing the second-best approach by 10.3% accuracy on the OmniGAIA benchmark. Furthermore, we introduce decision-aligned group relative policy optimization (DA-GRPO), an efficient agentic reinforcement learning approach for training Orchestra-o1-8B, which also achieves state-of-the-art performance against all existing open-source omnimodal agents.
+    </details>
+
+🔹 [Struct-Searcher: Agentic Structural Thinking Advances Multimodal Deep Information Seeking](https://arxiv.org/abs/2606.07689)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2606.07689)
+- 👤 **Authors:** Fan Zhang, Vireo Zhang, Shengju Qian, Haoxuan Li, Zheng Lian, Hao Wu, Yuan Gao, Xinyu Geng, Xin Wang, Pheng-Ann Heng
+- 🗓️ **Date:** 2026-06-05
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Struct-Searcher: a multimodal deep-search workflow grounded in belief revision that maintains an evolving structural graph to resolve conflicting evidence across modalities.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Deep research agents have attracted increasing attention for their ability to collect large-scale online information to acquire target knowledge, with recent efforts shifting from purely text-based information seeking to multimodal settings. However, existing agentic workflows are largely aligned with evidence accumulation models, which linearly aggregate evidence and lack principled mechanisms for handling contradictory information across heterogeneous modalities. Towards this end, we propose Struct-Searcher, a structural agentic workflow grounded in belief revision theory that explicitly maintains an evolving multimodal structural graph throughout the reasoning process, enabling effective conflict-aware multimodal deep information seeking. Extensive experiments across multiple benchmark datasets and backbone models demonstrate that Struct-Searcher is (1) plug-and-play and model-agnostic, yielding an average relative accuracy improvement of 17.2% on BrowseComp-VL across five different backbones. (2) top-performing, consistently outperforming state-of-the-art vision-language models (VLMs) and deep research agents, with relative accuracy improvements of 3.7% on MM-BrowseComp, 1.5% on HLE-VL, and 0.7% on BrowseComp-VL over the second-best competing approach.
+    </details>
+
 🔹 [TAPO: Tool-Aware Policy Optimization via Credit Transfer for Multimodal Search Agents](https://arxiv.org/abs/2606.05784)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2606.05784)
 - 👤 **Authors:** Chengqi Dong, Chuhuai Yue, Hang He, yandong liu, Fenghe Tang, S Kevin Zhou, Xiaohan Wang, Jiajun Chai, Guojun Yin
@@ -1213,6 +2076,31 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     <details>
     <summary>Expand</summary>
     We identify and formally characterize credit misassignment as a systematic failure mode of GRPO in tool-augmented multimodal search agents: its uniform broadcast of trajectory-level advantages to all tokens causes valuable tool-use steps in failing trajectories to be penalized no differently from valueless ones. We further empirically quantify the scale of this phenomenon. Over half of failing trajectories and failing tool-use actions exhibit correctable credit misassignment, demonstrating that the wasted training signal is both substantial and structurally exploitable. Building on this insight, we propose Tool-Aware Policy Optimization (TAPO), which exploits the parameter-determinism property of information-acquisition tools: similar call parameters define equivalent information-acquisition actions and should therefore share comparable action credit. TAPO constructs counterfactual witnesses within the current training batch and compensates misassigned negative credit via confidence-gated conservative advantage correction. It requires no additional annotation, models, or sampling, and introduces negligible computational overhead. Across multiple multimodal search benchmarks, TAPO delivers consistent, plug-and-play improvements over strong baselines for three mainstream RL algorithms (GRPO, GSPO, and SAPO). Our code and models will be publicly released upon acceptance.
+    </details>
+
+🔹 [TechRAG: Evidence-Gated Multimodal Agentic RAG for Technical Literature Reasoning](https://arxiv.org/abs/2606.01613)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2606.01613)
+- 👤 **Authors:** Kanwar Bharat Singh
+- 🗓️ **Date:** 2026-06-01
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** TechRAG: an evidence-gated agentic multimodal RAG pipeline (intent routing, separate text and visual query rewrites, hybrid retrieval, knowledge-graph expansion) for technical literature.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    This paper presents an agentic multimodal retrieval-augmented generation (RAG) framework for domain-specific literature reasoning, instantiated on a curated corpus of several thousand papers in intelligent tires, vehicle dynamics, vehicle control, sensing, estimation, and machine learning. Unlike conventional single-pass RAG systems, the proposed architecture uses an autonomous, evidence-gated pipeline that classifies query intent, generates separate text and visual query rewrites, performs hybrid text retrieval with FAISS and BM25 followed by cross-encoder reranking, expands evidence through graph-guided chunk traversal over a Neo4j knowledge graph, and retrieves visual document evidence using ColSmol late-interaction embeddings with MUVERA fixed-dimensional encoding, approximate nearest-neighbor search, and MaxSim reranking. The framework scores evidence sufficiency using a 100-point rubric with hybrid rule-based/LLM review, retries retrieval through drift-guarded reformulation, searches external academic databases through optimize--search--vet loops, merges and deduplicates multimodal evidence, verifies citation integrity, and generates cited answers through Planner, Researcher, Writer, and Critic agents with self-correcting revision. Key contributions include: (i) a scalable multimodal retrieval architecture combining text, graph, and visual evidence over 40,000 document pages; (ii) an interpretable evidence sufficiency and retry mechanism; (iii) a multi-agent generation pipeline with evidence mapping and critic-driven revision; (iv) a domain knowledge graph with LLM-based entity extraction, OpenAlex author validation, and intra-corpus citation resolution; and (v) a route-dependent external search architecture for targeted literature expansion. The result is a practical, evidence-gated, multimodal agentic RAG architecture for technical reasoning over specialized research corpora.
+    </details>
+
+🔹 [OmniVL-Guard Pro: A Tool-Augmented Agent for Omnibus Vision-Language Forensics](https://arxiv.org/abs/2605.16962)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2605.16962)
+- 💻 **Official Code:** [OmniVL-Guard-Pro](https://github.com/shen8424/OmniVL-Guard-Pro) [![Stars](https://img.shields.io/github/stars/shen8424/OmniVL-Guard-Pro?style=social)](https://github.com/shen8424/OmniVL-Guard-Pro)
+- 👤 **Authors:** Jinjie Shen, Zheng Huang, Yuchen Zhang, Yujiao Wu, Yaxiong Wang, Lechao Cheng, Shengeng Tang, Tianrui Hui, Nan Pu, Zhun Zhong
+- 🗓️ **Date:** 2026-05-16
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** OmniVL-Guard Pro: a tool-augmented forensics agent that uses external search for open-world event verification and fine-grained tools for forgery segmentation.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Existing vision-language forgery detection and grounding methods operate under a closed-world paradigm, assuming verification can be completed by the model alone. However, self-contained MLLMs are constrained by finite parametric knowledge, static training corpora, and limited perceptual resolution, creating a practical ceiling in dynamic open-world forensics -- particularly for real-time event verification requiring external clues and forgery segmentation demanding fine-grained scrutiny of local manipulations. To address these limitations, we shift from scaling up the self-contained model toward reaching beyond it. We propose OmniVL-Guard Pro, a tool-augmented agent that extends unified forensics from closed-world prediction to open-world clues-driven reasoning. OmniVL-Guard Pro integrates a tool environment spanning real-time event search, local cropping and zooming, edge-anomaly screening, face detection, video frame extraction, and SAM3-based segmentation. To generate high-quality tool-reasoning trajectories, we introduce Tree-Structured Self-Evolving Tool Trajectory Generation, which produces diverse trajectories through seed guidance, guider-free self-evolution, and weakly-hinted hard sample synthesis, yielding the Full-Spectrum Tool Reasoning (FSTR) dataset for training. We further propose Checker-Guided Agentic Reinforcement Learning (CGARL), which provides process-level supervision to penalize cases where the answer is correct but the reasoning is distorted. Extensive experiments demonstrate that OmniVL-Guard Pro achieves state-of-the-art performance across various tasks, and exhibits strong zero-shot generalization. The FSTR dataset and code for OmniVL-Guard Pro will be publicly released at https://github.com/shen8424/OmniVL-Guard-Pro.
     </details>
 
 🔹 [Argus: Evidence Assembly for Scalable Deep Research Agents](https://arxiv.org/abs/2605.16217)
@@ -1266,6 +2154,43 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     Deep search has become a crucial capability for frontier multimodal agents, enabling models to solve complex questions through active search, evidence verification, and multi-step reasoning. Despite rapid progress, top-tier multimodal search agents remain difficult to reproduce, largely due to the absence of open high-quality training data, transparent trajectory synthesis pipelines, or detailed training recipes. To this end, we introduce OpenSearch-VL, a fully open-source recipe for training frontier multimodal deep search agents with agentic reinforcement learning. First, we curated a dedicated pipeline to construct high-quality training data through Wikipedia path sampling, fuzzy entity rewriting, and source-anchor visual grounding, which jointly reduce shortcuts and one-step retrieval collapse. Based on this pipeline, we curate two training datasets, SearchVL-SFT-36k for SFT and SearchVL-RL-8k for RL. Besides, we design a diverse tool environment that unifies text search, image search, OCR, cropping, sharpening, super-resolution, and perspective correction, enabling agents to combine active perception with external knowledge acquisition. Finally, we propose a multi-turn fatal-aware GRPO training algorithm that handles cascading tool failures by masking post-failure tokens while preserving useful pre-failure reasoning through one-sided advantage clamping. Built on this recipe, OpenSearch-VL delivers substantial performance gains, with over 10-point average improvements across seven benchmarks, and achieves results comparable to proprietary commercial models on several tasks. We will release all data, code, and models to support open research on multimodal deep search agents.
     </details>
 
+🔹 [ProMMSearchAgent: A Generalizable Multimodal Search Agent Trained with Process-Oriented Rewards](https://arxiv.org/abs/2604.20486)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2604.20486)
+- 👤 **Authors:** Wentao Yan, Shengqin Wang, Huichi Zhou, Yihang Chen, Kun Shao, Yuan Xie, Zhizhong Zhang
+- 🗓️ **Date:** 2026-04-22
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** ProMMSearchAgent: sim-to-real training of a multimodal search agent in a static local sandbox with an introspective process-oriented reward, then transfer to the live web.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Training multimodal agents via reinforcement learning for knowledge-intensive visual reasoning is fundamentally hindered by the extreme sparsity of outcome-based supervision and the unpredictability of live web environments. To resolve these algorithmic and environmental bottlenecks, we introduce ProMMSearchAgent, establishing a novel Sim-to-Real training paradigm for multimodal search. We decouple policy learning into a deterministic, local static sandbox. Crucially, to learn effectively within this constrained environment, we propose an introspective process-oriented reward. By probing the agent's own parametric knowledge boundaries, we generate dense behavioral metadata that explicitly rewards the correct cognitive decision, initiating a multimodal or text search only when visually or factually uncertain. Extensive experiments demonstrate that our locally-trained policy transfers zero-shot to the live Google Search API. ProMMSearchAgent achieves new SOTA performance, outperforming MMSearch-R1 by +5.1% on FVQA-test, +6.3% on InfoSeek, and +11.3% on MMSearch.
+    </details>
+
+🔹 [DR-MMSearchAgent: Deepening Reasoning in Multimodal Search Agents](https://arxiv.org/abs/2604.19264)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2604.19264)
+- 👤 **Authors:** Shengqin Wang, Wentao Yan, Huichi Zhou, Yihang Chen, Kun Shao, Zhizhong Zhang, Yuan Xie
+- 🗓️ **Date:** 2026-04-21
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** DR-MMSearchAgent: counters premature interaction collapse in multimodal search agents with structure-derived advantages for exploratory trajectories and leaner context.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Agentic multimodal models have garnered significant attention for their ability to leverage external tools to tackle complex tasks. However, it is observed that such agents often meet premature interaction collapse, caused by two primary reasons: 1) the terminal reward often appending on the last token prevents the advantage from distinguishing trajectories with exploratory behavior; 2) excessively redundant context hinders the agent from absorbing useful feedback. To address these issues, we propose the Deepening Reasoning MMSearchAgent, the framework leverages the structural proximity to derive advantage signals from the whole rollout trajectories in an entire batch, such that trajectories of different lengths are further encouraged to be generated, even when containing the same correct answer. Additionally, differentiated gaussian rewards are employed to dynamically calibrate interaction tolerance, thereby ensuring information reliability and reduce redundancy. To support multi-turn interaction training, we have constructed a multi-step deep-reasoning dataset including 3602 high-quality QA pair with at least 3 reasonning steps. Extensive experiments demonstrate that our method achieves state-of-the-art performance, outperforming the MMSearch-R1 by 8.4$%$ on FVQA-test.
+    </details>
+
+🔹 [UniDoc-RL: Coarse-to-Fine Visual RAG with Hierarchical Actions and Dense Rewards](https://arxiv.org/abs/2604.14967)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2604.14967)
+- 💻 **Official Code:** [UniDoc-RL](https://github.com/deepglint/UniDoc-RL) [![Stars](https://img.shields.io/github/stars/deepglint/UniDoc-RL?style=social)](https://github.com/deepglint/UniDoc-RL)
+- 👤 **Authors:** Jun Wang, Shuo Tan, Zelong Sun, Tiancheng Gu, Yongle Zhao, Ziyong Feng, Kaicheng Yang, Zhiwu Lu
+- 🗓️ **Date:** 2026-04-16
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** UniDoc-RL: one LVLM agent that jointly retrieves, reranks, actively crops and reasons over documents, trained with RL using hierarchical actions and dense rewards.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Retrieval-Augmented Generation (RAG) extends Large Vision-Language Models (LVLMs) with external visual knowledge. However, existing visual RAG systems typically rely on generic retrieval signals that overlook the fine-grained visual semantics essential for complex reasoning. To address this limitation, we propose UniDoc-RL, a unified reinforcement learning framework in which an LVLM agent jointly performs retrieval, reranking, active visual perception, and reasoning. UniDoc-RL formulates visual information acquisition as a sequential decision-making problem with a hierarchical action space. Specifically, it progressively refines visual evidence from coarse-grained document retrieval to fine-grained image selection and active region cropping, allowing the model to suppress irrelevant content and attend to information-dense regions. For effective end-to-end training, we introduce a dense multi-reward scheme that provides task-aware supervision for each action. Based on Group Relative Policy Optimization (GRPO), UniDoc-RL aligns agent behavior with multiple objectives without relying on a separate value network. To support this training paradigm, we curate a comprehensive dataset of high-quality reasoning trajectories with fine-grained action annotations. Experiments on three benchmarks demonstrate that UniDoc-RL consistently surpasses state-of-the-art baselines, yielding up to 17.7% gains over prior RL-based methods.
+    </details>
+
 🔹 [POINTS-Seeker: An Open Recipe for Multimodal Search Agents with Visual Memory Management](https://arxiv.org/abs/2604.14029)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2604.14029)
 - 💻 **Official Code:** [POINTS-Seeker](https://github.com/Tencent/POINTS-Seeker) [![Stars](https://img.shields.io/github/stars/Tencent/POINTS-Seeker?style=social)](https://github.com/Tencent/POINTS-Seeker)
@@ -1292,6 +2217,31 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     Multimodal deep search agents have shown great potential in solving complex tasks by iteratively collecting textual and visual evidence. However, managing the heterogeneous information and high token costs associated with multimodal inputs over long horizons remains a critical challenge, as existing methods often suffer from context explosion or the loss of crucial visual signals. To address this, we propose a novel Long-horizon MultiModal deep search framework, named LMM-Searcher, centered on a file-based visual representation mechanism. By offloading visual assets to an external file system and mapping them to lightweight textual identifiers (UIDs), our approach mitigates context overhead while preserving multimodal information for future access. We equip the agent with a tailored fetch-image tool, enabling a progressive, on-demand visual loading strategy for active perception. Furthermore, we introduce a data synthesis pipeline designed to generate queries requiring complex cross-modal multi-hop reasoning. Using this pipeline, we distill 12K high-quality trajectories to fine-tune Qwen3-VL-Thinking-30A3B into a specialized multimodal deep search agent. Extensive experiments across four benchmarks demonstrate that our method successfully scales to 100-turn search horizons, achieving state-of-the-art performance among open-source models on challenging long-horizon benchmarks like MM-BrowseComp and MMSearch-Plus, while also exhibiting strong generalizability across different base models. Our code will be released in this https URL.
     </details>
 
+🔹 [VISOR: Agentic Visual Retrieval-Augmented Generation via Iterative Search and Over-horizon Reasoning](https://arxiv.org/abs/2604.09508)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2604.09508)
+- 💻 **Official Code:** [VISOR](https://github.com/syc1336/VISOR) [![Stars](https://img.shields.io/github/stars/syc1336/VISOR?style=social)](https://github.com/syc1336/VISOR)
+- 👤 **Authors:** Yucheng Shen, Jiulong Wu, Jizhou Huang, Dawei Yin, Lingyong Yan, Min Cao
+- 🗓️ **Date:** 2026-04-10
+- 📑 **Publisher:** ACM MM 2026
+- 💡 **TL;DR:** VISOR: an agentic visual RAG method that links scattered cross-page evidence and controls search drift over long horizons of visual tokens.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Visual Retrieval-Augmented Generation (VRAG) empowers Vision-Language Models to retrieve and reason over visually rich documents. To tackle complex queries requiring multi-step reasoning, agentic VRAG systems interleave reasoning with iterative retrieval. However, existing agentic VRAG faces two critical bottlenecks. (1) Visual Evidence Sparsity: key evidence is scattered across pages yet processed in isolation, hindering cross-page reasoning; moreover, fine-grained intra-image evidence often requires precise visual actions, whose misuse degrades retrieval quality; (2) Search Drift in Long Horizons: the accumulation of visual tokens across retrieved pages dilutes context and causes cognitive overload, leading agents to deviate from their search objective. To address these challenges, we propose VISOR (Visual Retrieval-Augmented Generation via Iterative Search and Over-horizon Reasoning), a unified single-agent framework. VISOR features a structured Evidence Space for progressive cross-page reasoning, coupled with a Visual Action Evaluation and Correction mechanism to manage visual actions. Additionally, we introduce a Dynamic Trajectory with Sliding Window and Intent Injection to mitigate search drift. They anchor the evidence space while discarding earlier raw interactions, preventing context from being overwhelmed by visual tokens. We train VISOR using a Group Relative Policy Optimization-based Reinforcement Learning (GRPO-based RL) pipeline with state masking and credit assignment tailored for dynamic context reconstruction. Extensive experiments on ViDoSeek, SlideVQA, and MMLongBench demonstrate that VISOR achieves state-of-the-art performance while maintaining reasonable and controllable computational costs for long-horizon visual reasoning tasks. The source code is available at https://github.com/syc1336/VISOR.
+    </details>
+
+🔹 [Learning to Search: A Decision-Based Agent for Knowledge-Based Visual Question Answering](https://arxiv.org/abs/2604.07146)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2604.07146)
+- 👤 **Authors:** Zhuohong Chen, Zhenxian Wu, Yunyao Yu, Hangrui Xu, Zirui Liao, Zhifang Liu, Xiangwen Deng, Pen Jiao, Haoqian Wang
+- 🗓️ **Date:** 2026-04-08
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** DBAgent: a decision-based KB-VQA agent that learns when to search, how to refine queries and when to stop, instead of a fixed retrieve-filter-answer pipeline.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Knowledge-based visual question answering (KB-VQA) requires vision-language models to understand images and use external knowledge, especially for rare entities and long-tail facts. Most existing retrieval-augmented generation (RAG) methods adopt a fixed pipeline that sequentially retrieves information, filters it, and then produces an answer. Such a design makes it difficult to adapt to diverse question types. Moreover, it separates retrieval from reasoning, making it hard for the model to decide when to search, how to refine queries, or when to stop. As a result, the retrieved evidence is often poorly aligned with the question. To address these limitations, we reformulate KB-VQA as a search-agent problem and model the solving process as a multi-step decision-making procedure. At each step, the agent selects one of four actions-Answer, Image Retrieval, Text Retrieval, and Caption-based on its current information state. We further design an automated pipeline to collect multi-step trajectories that record the agent's reasoning process, tool usage, and intermediate decisions. These trajectories are then used as supervision for fine-tuning. Experiments on InfoSeek and E-VQA demonstrate that our method achieves state-of-the-art performance, consistently outperforming prior baselines and confirming the effectiveness of our framework.
+    </details>
+
 🔹 [MTA-Agent: An Open Recipe for Multimodal Deep Search Agents](https://arxiv.org/abs/2604.06376)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2604.06376)
 - 💻 **Official Code:** [MTA-Agent](https://github.com/SalesforceAIResearch/MTA-Agent) [![Stars](https://img.shields.io/github/stars/SalesforceAIResearch/MTA-Agent?style=social)](https://github.com/SalesforceAIResearch/MTA-Agent)
@@ -1305,6 +2255,19 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     Multimodal large language models (MLLMs) have demonstrated strong capabilities in visual understanding, yet they remain limited in complex, multi-step reasoning that requires deep searching and integrating visual evidence with external knowledge. In this work, we address this challenge by constructing high-quality, verified multi-hop vision-language training data for multimodal deep-search agents. We propose a Multi-hop Tool-Augmented Agent for Evidence-based QA Synthesis (MTA-Agent), which automatically selects tools and their parameters to retrieve and validate evidence from both visual and textual sources and generates structured multi-hop question-answer trajectories. Starting from diverse VQA seed datasets, our pipeline produces a large-scale training dataset, MTA-Vision-DeepSearch, containing 21K high-quality multi-hop examples. The data is filtered through a multi-stage verification process to ensure factual consistency and answer uniqueness. Using MTA-Vision-DeepSearch, a 32B open-source multimodal search agent achieves state-of-the-art performance, reaching an average of 54.63% across six challenging benchmarks, outperforming GPT-5 (51.86%), Gemini-2.5-Pro (50.98%), and Gemini-3-Pro (54.46%) under the same tool settings. We further show that training on our data improves both reasoning depth and tool-use behavior, increasing the average number of steps from 2.27 to 4.28, and leading to more systematic and persistent search strategies. Additionally, we demonstrate that training can be performed without real-time tool calls by replaying cached interactions, significantly reducing training cost. Importantly, we present MTA-Agent as a fully open recipe for multimodal deep search: we release the entire dataset, training trajectories, and implementation details to enable reproducibility and future research on open multimodal search agents.
     </details>
 
+🔹 [WikiSeeker: Rethinking the Role of Vision-Language Models in Knowledge-Based Visual Question Answering](https://arxiv.org/abs/2604.05818)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2604.05818)
+- 💻 **Official Code:** [WikiSeeker](https://github.com/zhuyjan/WikiSeeker) [![Stars](https://img.shields.io/github/stars/zhuyjan/WikiSeeker?style=social)](https://github.com/zhuyjan/WikiSeeker)
+- 👤 **Authors:** Yingjian Zhu, Xinming Wang, Kun Ding, Ying Wang, Bin Fan, Shiming Xiang
+- 🗓️ **Date:** 2026-04-07
+- 📑 **Publisher:** Findings of ACL 2026
+- 💡 **TL;DR:** WikiSeeker: a multimodal retriever plus VLMs recast as Refiner and Inspector agents for knowledge-based VQA, instead of using VLMs only as answer generators.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Multi-modal Retrieval-Augmented Generation (RAG) has emerged as a highly effective paradigm for Knowledge-Based Visual Question Answering (KB-VQA). Despite recent advancements, prevailing methods still primarily depend on images as the retrieval key, and often overlook or misplace the role of Vision-Language Models (VLMs), thereby failing to leverage their potential fully. In this paper, we introduce WikiSeeker, a novel multi-modal RAG framework that bridges these gaps by proposing a multi-modal retriever and redefining the role of VLMs. Rather than serving merely as answer generators, we assign VLMs two specialized agents: a Refiner and an Inspector. The Refiner utilizes the capability of VLMs to rewrite the textual query according to the input image, significantly improving the performance of the multimodal retriever. The Inspector facilitates a decoupled generation strategy by selectively routing reliable retrieved context to another LLM for answer generation, while relying on the VLM's internal knowledge when retrieval is unreliable. Extensive experiments on EVQA, InfoSeek, and M2KR demonstrate that WikiSeeker achieves state-of-the-art performance, with substantial improvements in both retrieval accuracy and answer quality. Our code will be released on https://github.com/zhuyjan/WikiSeeker.
+    </details>
+
 🔹 [VSearcher: Long-Horizon Multimodal Search Agent via Reinforcement Learning](https://arxiv.org/abs/2603.02795)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2603.02795)
 - 💻 **Official Code:** [VSearcher](https://github.com/Ruiyang-061X/VSearcher) [![Stars](https://img.shields.io/github/stars/Ruiyang-061X/VSearcher?style=social)](https://github.com/Ruiyang-061X/VSearcher)
@@ -1316,6 +2279,18 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     <details>
     <summary>Expand</summary>
     Large models are increasingly becoming autonomous agents that interact with real-world environments and use external tools to augment their static capabilities. However, most recent progress has focused on text-only large language models, which are limited to a single modality and therefore have narrower application scenarios. On the other hand, multimodal large models, while offering stronger perceptual capabilities, remain limited to static knowledge and lack the ability to access and leverage up-to-date web information. In this paper, we propose VSearcher, turning static multimodal model into multimodal search agent capable of long-horizon, multi-turn tool use in real-world web environments, including text search, image search, and web browsing, via reinforcement learning. Specifically, we introduce Iterative Injection Data Synthesis pipeline to generate large-scale, complex multimodal QA questions, which are further filtered with comprehensive metrics to ensure high quality and sufficient difficulty. We then adopt an SFT-then-RL training pipeline to turn base multimodal models to agent capable of multi-turn tool calling in real-world web environments. Besides, we propose a multimodal search benchmark MM-SearchExam dedicated to evaluating search capabilities of multimodal search agents, which proves highly challenging for recent proprietary models. Extensive evaluations across multiple multimodal search benchmarks reveal effectiveness of our method. VSearcher achieves superior performance compared to recent multimodal search agents and even surpasses several proprietary models on multimodal web search tasks.
+    </details>
+
+🔹 [Securing the Floor and Raising the Ceiling: A Merging-based Paradigm for Multi-modal Search Agents](https://arxiv.org/abs/2603.01416)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2603.01416)
+- 👤 **Authors:** Zhixiang Wang, Jingxuan Xu, Dajun Chen, Yunfang Wu, Wei Jiang, Yong Li
+- 🗓️ **Date:** 2026-03-02
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** A training-free route to multimodal search agents: merge a text search agent into a base VLM, which secures a performance floor as a zero-shot agent and raises the ceiling for further training.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Recent advances in Vision-Language Models (VLMs) have motivated the development of multi-modal search agents that can actively invoke external search tools and integrate retrieved evidence through multi-step reasoning. While promising, existing approaches typically rely on large-scale supervised trajectories or expensive reinforcement learning (RL), leading to high training cost, instability, and a severe cold-start problem for standard VLMs. We propose a training-free paradigm to empower VLMs with autonomous search capabilities via cross-modal model merging. By fusing a text-based search agent with a base VLM, we show that multi-modal search capabilities can be effectively composed without any additional multi-modal training data. To mitigate parameter interference during cross-modal integration, we introduce Optimal Brain Merging (OBM), a saliency-aware merging algorithm that identifies task-critical parameters based on their impact on model loss using only a small set of calibration samples. Extensive experiments on search-intensive benchmarks (e.g., InfoSeek, MMSearch) reveal that: (1) Model merging secures a reasonable performance floor as a zero-shot agent, with OBM achieving superior search rates; (2) OBM significantly raises the performance ceiling as a warm-start strategy, achieving faster convergence and higher peak accuracy than standard VLM initialization.
     </details>
 
 🔹 [MM-DeepResearch: A Simple and Effective Multimodal Agentic Search Baseline](https://arxiv.org/abs/2603.01050)
@@ -1357,6 +2332,19 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     Large language models are transitioning from generalpurpose knowledge engines to realworld problem solvers, yet optimizing them for deep search tasks remains challenging. The central bottleneck lies in the extreme sparsity of highquality search trajectories and reward signals, arising from the difficulty of scalable longhorizon task construction and the high cost of interactionheavy rollouts involving external tool calls. To address these challenges, we propose REDSearcher, a unified framework that codesigns complex task synthesis, midtraining, and posttraining for scalable searchagent optimization. Specifically, REDSearcher introduces the following improvements: (1) We frame task synthesis as a dualconstrained optimization, where task difficulty is precisely governed by graph topology and evidence dispersion, allowing scalable generation of complex, highquality tasks. (2) We introduce toolaugmented queries to encourage proactive tool use rather than passive recall.(3) During midtraining, we strengthen core atomic capabilities knowledge, planning, and function calling substantially reducing the cost of collecting highquality trajectories for downstream training. (4) We build a local simulated environment that enables rapid, lowcost algorithmic iteration for reinforcement learning experiments. Across both textonly and multimodal searchagent benchmarks, our approach achieves stateoftheart performance. To facilitate future research on longhorizon search agents, we will release 10K highquality complex text search trajectories, 5K multimodal trajectories and 1K text RL query set, and together with code and model checkpoints.
     </details>
 
+🔹 [ICA: Information-Aware Credit Assignment for Visually Grounded Long-Horizon Information-Seeking Agents](https://arxiv.org/abs/2602.10863)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2602.10863)
+- 💻 **Official Code:** [ICA_MM_deepsearch](https://github.com/pc-inno/ICA_MM_deepsearch) [![Stars](https://img.shields.io/github/stars/pc-inno/ICA_MM_deepsearch?style=social)](https://github.com/pc-inno/ICA_MM_deepsearch)
+- 👤 **Authors:** Cong Pang, Xuyu Feng, Yujie Yi, Jiaqi Su, Zixuan Chen, Jiawei Hong, Tiankuo Yao, Nang Yuan, Jiapeng Luo, Lewei Lu, Xin Lou
+- 🗓️ **Date:** 2026-02-11
+- 📑 **Publisher:** EMNLP 2026
+- 💡 **TL;DR:** ICA: represents fetched webpages as rendered snapshots and assigns credit to the information units that enabled correct answers, for long-horizon visually grounded search agents.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Long-horizon reinforcement learning for information seeking agents remains difficult because terminal rewards reveal whether the final answer is correct, but not which acquired information enabled it. This difficulty is amplified by text-derived webpage observations, where parsing, truncation, and summarization often produce incomplete and unstable content representations across trajectories. We propose an evidence-centric framework for web agent learning that represents information acquired through tools as identifiable units for comparison across trajectories. In particular, fetched webpages are represented as rendered snapshots, preserving layout and multimodal content as stable content-level observations. Building on these units, we introduce Information-Aware Credit Assignment, a post hoc reward propagation method that estimates turn-level utility scores from rollout success rates and assigns dense rewards to intermediate steps that introduced high-utility information. Integrated with GSPO, our method consistently improves performance on BrowseComp, GAIA, Xbench-DS, and Seal-0. Code and datasets will be released at https://github.com/pc-inno/ICA_MM_deepsearch.
+    </details>
+
 🔹 [Vision-DeepResearch: Incentivizing DeepResearch Capability in Multimodal Large Language Models](https://arxiv.org/abs/2601.22060)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2601.22060)
 - 💻 **Official Code:** [Vision-DeepResearch](https://github.com/Osilly/Vision-DeepResearch) [![Stars](https://img.shields.io/github/stars/Osilly/Vision-DeepResearch?style=social)](https://github.com/Osilly/Vision-DeepResearch)
@@ -1368,6 +2356,18 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     <details>
     <summary>Expand</summary>
     Multimodal large language models (MLLMs) have achieved remarkable success across a broad range of vision tasks. However, constrained by the capacity of their internal world knowledge, prior work has proposed augmenting MLLMs by ``reasoning-then-tool-call'' for visual and textual search engines to obtain substantial gains on tasks requiring extensive factual information. However, these approaches typically define multimodal search in a naive setting, assuming that a single full-level or entity-level image query and few text query suffices to retrieve the key evidence needed to answer the question, which is unrealistic in real-world scenarios with substantial visual noise. Moreover, they are often limited in the reasoning depth and search breadth, making it difficult to solve complex questions that require aggregating evidence from diverse visual and textual sources. Building on this, we propose Vision-DeepResearch, which proposes one new multimodal deep-research paradigm, i.e., performs multi-turn, multi-entity and multi-scale visual and textual search to robustly hit real-world search engines under heavy noise. Our Vision-DeepResearch supports dozens of reasoning steps and hundreds of engine interactions, while internalizing deep-research capabilities into the MLLM via cold-start supervision and RL training, resulting in a strong end-to-end multimodal deep-research MLLM. It substantially outperforming existing multimodal deep-research MLLMs, and workflows built on strong closed-source foundation model such as GPT-5, Gemini-2.5-pro and Claude-4-Sonnet. The code will be released in this https URL.
+    </details>
+
+🔹 [Efficient Multimodal Planning Agent for Visual Question-Answering](https://arxiv.org/abs/2601.20676)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2601.20676)
+- 👤 **Authors:** Zhuo Chen, Xinyu Geng, Xinyu Wang, Yong Jiang, Zhen Zhang, Pengjun Xie, Kewei Tu
+- 🗓️ **Date:** 2026-01-28
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Trains a multimodal planning agent that decides which mRAG steps a VQA query needs, cutting the cost of multi-stage pipelines while keeping accuracy.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Visual Question-Answering (VQA) is a challenging multimodal task that requires integrating visual and textual information to generate accurate responses. While multimodal Retrieval-Augmented Generation (mRAG) has shown promise in enhancing VQA systems by providing more evidence on both image and text sides, the default procedure that addresses VQA queries, especially the knowledge-intensive ones, often relies on multi-stage pipelines of mRAG with inherent dependencies. To mitigate the inefficiency limitations while maintaining VQA task performance, this paper proposes a method that trains a multimodal planning agent, dynamically decomposing the mRAG pipeline to solve the VQA task. Our method optimizes the trade-off between efficiency and effectiveness by training the agent to intelligently determine the necessity of each mRAG step. In our experiments, the agent can help reduce redundant computations, cutting search time by over 60% compared to existing methods and decreasing costly tool calls. Meanwhile, experiments demonstrate that our method outperforms all baselines, including a Deep Research agent and a carefully designed prompt-based method, on average over six various datasets. Code will be released.
     </details>
 
 🔹 [M$^3$Searcher: Modular Multimodal Information Seeking Agency with Retrieval-Oriented Reasoning](https://arxiv.org/abs/2601.09278)
@@ -1395,6 +2395,19 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     While Vision-Language Models (VLMs) can solve complex tasks through agentic reasoning, their capabilities remain largely constrained to text-oriented chain-of-thought or isolated tool invocation. They fail to exhibit the human-like proficiency required to seamlessly interleave dynamic tool manipulation with continuous reasoning, particularly in knowledge-intensive and visually complex scenarios that demand coordinated external tools such as search and image cropping. In this work, we introduce SenseNova-MARS, a novel Multimodal Agentic Reasoning and Search framework that empowers VLMs with interleaved visual reasoning and tool-use capabilities via reinforcement learning (RL). Specifically, SenseNova-MARS dynamically integrates the image search, text search, and image crop tools to tackle fine-grained and knowledge-intensive visual understanding challenges. In the RL stage, we propose the Batch-Normalized Group Sequence Policy Optimization (BN-GSPO) algorithm to improve the training stability and advance the model's ability to invoke tools and reason effectively. To comprehensively evaluate the agentic VLMs on complex visual tasks, we introduce the HR-MMSearch benchmark, the first search-oriented benchmark composed of high-resolution images with knowledge-intensive and search-driven questions. Experiments demonstrate that SenseNova-MARS achieves state-of-the-art performance on open-source search and fine-grained image understanding benchmarks. Specifically, on search-oriented benchmarks, SenseNova-MARS-32B scores 74.3 on MMSearch and 54.4 on HR-MMSearch, surpassing proprietary models such as Gemini-3-Pro and GPT-5.2. SenseNova-MARS represents a promising step toward agentic VLMs by providing effective and robust tool-use capabilities. To facilitate further research in this field, we will release all code, models, and datasets.
     </details>
 
+🔹 [MindWatcher: Toward Smarter Multimodal Tool-Integrated Reasoning](https://arxiv.org/abs/2512.23412)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2512.23412)
+- 💻 **Official Code:** [MindWatcher](https://github.com/TIMMY-CHAN/MindWatcher) [![Stars](https://img.shields.io/github/stars/TIMMY-CHAN/MindWatcher?style=social)](https://github.com/TIMMY-CHAN/MindWatcher)
+- 👤 **Authors:** Jiawei Chen, Xintian Shen, Lihao Zheng, Zhenwei Shao, Handong Cui, Chaoqun Du, Li Gong, Feng Gu, Xuefeng Hao, Wei He, Jiabang He, Yi Hu, Bin Huang, Shanshan Li, Qizhen Li, Jing Luo, Zide Liu, Xiaobo Liu, Ning Mao, Lifu Mu, Xuhao Pan, Zhiheng Qu, Chang Ren, Xudong Rao, Haoyi Sun, Qian Wang, Shuai Wang, Zhichao Wang, Wei Wang, Lian Wen, Jiqing Zhan, Hongfu Yang, Sheng Yang, Jiajun Yang, Pengfei Yu, Hongyuan Zhang, Bin Zhang, Chunpeng Zhou, Zheng Zhou, Shucheng Zhou, Shuo Xie, Yun Zhu, Hao Ma, Tao Wei, Pan Zhou, Wei Chen
+- 🗓️ **Date:** 2025-12-29
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** MindWatcher: a tool-integrated reasoning agent with interleaved thinking and multimodal chain-of-thought that decides on its own whether and how to call diverse tools.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Traditional workflow-based agents exhibit limited intelligence when addressing real-world problems requiring tool invocation. Tool-integrated reasoning (TIR) agents capable of autonomous reasoning and tool invocation are rapidly emerging as a powerful approach for complex decision-making tasks involving multi-step interactions with external environments. In this work, we introduce MindWatcher, a TIR agent integrating interleaved thinking and multimodal chain-of-thought (CoT) reasoning. MindWatcher can autonomously decide whether and how to invoke diverse tools and coordinate their use, without relying on human prompts or workflows. The interleaved thinking paradigm enables the model to switch between thinking and tool calling at any intermediate stage, while its multimodal CoT capability allows manipulation of images during reasoning to yield more precise search results. We implement automated data auditing and evaluation pipelines, complemented by manually curated high-quality datasets for training, and we construct a benchmark, called MindWatcher-Evaluate Bench (MWE-Bench), to evaluate its performance. MindWatcher is equipped with a comprehensive suite of auxiliary reasoning tools, enabling it to address broad-domain multimodal problems. A large-scale, high-quality local image retrieval database, covering eight categories including cars, animals, and plants, endows model with robust object recognition despite its small size. Finally, we design a more efficient training infrastructure for MindWatcher, enhancing training speed and hardware utilization. Experiments not only demonstrate that MindWatcher matches or exceeds the performance of larger or more recent models through superior tool invocation, but also uncover critical insights for agent training, such as the genetic inheritance phenomenon in agentic RL.
+    </details>
+
 🔹 [Skywork-R1V4: Toward Agentic Multimodal Intelligence through Interleaved Thinking with Images and DeepResearch](https://arxiv.org/abs/2512.02395)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2512.02395)
 - 💻 **Official Code:** [Skywork-R1V](https://github.com/SkyworkAI/Skywork-R1V) [![Stars](https://img.shields.io/github/stars/SkyworkAI/Skywork-R1V?style=social)](https://github.com/SkyworkAI/Skywork-R1V)
@@ -1406,6 +2419,18 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     <details>
     <summary>Expand</summary>
     Despite recent progress in multimodal agentic systems, existing approaches often treat image manipulation and web search as disjoint capabilities, rely heavily on costly reinforcement learning, and lack planning grounded in real tool-execution traces. To address these limitations, we present Skywork-R1V4, a 30B (A3B) parameter multimodal agentic model that unifies multimodal planning, active image manipulation ("thinking with images"), deep multimodal search, and, most critically, interleaved reasoning that dynamically alternates between visual operations and external knowledge retrieval. Trained solely via supervised fine-tuning on fewer than 30,000 high-quality, planning-execution-consistent trajectories and validated through stepwise consistency filtering, Skywork-R1V4 achieves state-of-the-art results across perception and multimodal search benchmarks: it scores 66.1 on MMSearch and 67.2 on FVQA, surpassing Gemini 2.5 Flash on all 11 metrics. Skywork-R1V4 exhibits emergent long-horizon reasoning at inference time, successfully orchestrating more than 10 tool calls to solve complex, multi-step tasks. Our results demonstrate that sophisticated agentic multimodal intelligence can be achieved through carefully curated supervised learning alone, without any reliance on reinforcement learning.
+    </details>
+
+🔹 [DocLens : A Tool-Augmented Multi-Agent Framework for Long Visual Document Understanding](https://arxiv.org/abs/2511.11552)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2511.11552)
+- 👤 **Authors:** Dawei Zhu, Rui Meng, Jiefeng Chen, Sujian Li, Tomas Pfister, Jinsung Yoon
+- 🗓️ **Date:** 2025-11-14
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** DocLens: a tool-augmented multi-agent framework that zooms from a long document to the relevant pages and visual elements to localize evidence.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Comprehending long visual documents, where information is distributed across extensive pages of text and visual elements, is a critical but challenging task for modern Vision-Language Models (VLMs). Existing approaches falter on a fundamental challenge: evidence localization. They struggle to retrieve relevant pages and overlook fine-grained details within visual elements, leading to limited performance and model hallucination. To address this, we propose DocLens, a tool-augmented multi-agent framework that effectively ``zooms in'' on evidence like a lens. It first navigates from the full document to specific visual elements on relevant pages, then employs a sampling-adjudication mechanism to generate a single, reliable answer. Paired with Gemini-2.5-Pro, DocLens achieves state-of-the-art performance on MMLongBench-Doc and FinRAGBench-V, surpassing even human experts. The framework's superiority is particularly evident on vision-centric and unanswerable queries, demonstrating the power of its enhanced localization capabilities.
     </details>
 
 🔹 [DeepEyesV2: Toward Agentic Multimodal Model](https://arxiv.org/abs/2511.05271)
@@ -1421,6 +2446,55 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     Agentic multimodal models should not only comprehend text and images, but also actively invoke external tools, such as code execution environments and web search, and integrate these operations into reasoning. In this work, we introduce DeepEyesV2 and explore how to build an agentic multimodal model from the perspectives of data construction, training methods, and model evaluation. We observe that direct reinforcement learning alone fails to induce robust tool-use behavior. This phenomenon motivates a two-stage training pipeline: a cold-start stage to establish tool-use patterns, and reinforcement learning stage to further refine tool invocation. We curate a diverse, moderately challenging training dataset, specifically including examples where tool use is beneficial. We further introduce RealX-Bench, a comprehensive benchmark designed to evaluate real-world multimodal reasoning, which inherently requires the integration of multiple capabilities, including perception, search, and reasoning. We evaluate DeepEyesV2 on RealX-Bench and other representative benchmarks, demonstrating its effectiveness across real-world understanding, mathematical reasoning, and search-intensive tasks. Moreover, DeepEyesV2 exhibits task-adaptive tool invocation, tending to use image operations for perception tasks and numerical computations for reasoning tasks. Reinforcement learning further enables complex tool combinations and allows model to selectively invoke tools based on context. We hope our study can provide guidance for community in developing agentic multimodal models.
     </details>
 
+🔹 [From Evidence to Verdict: An Agent-Based Forensic Framework for AI-Generated Image Detection](https://arxiv.org/abs/2511.00181)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2511.00181)
+- 👤 **Authors:** Mengfei Liang, Yiting Qu, Yukun Jiang, Michael Backes, Yang Zhang
+- 🗓️ **Date:** 2025-10-31
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** AIFo: a training-free multi-agent forensic framework for AI-generated image detection that combines reverse image search, metadata extraction, classifiers and VLM analysis.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    The rapid evolution of AI-generated images poses growing challenges to information integrity and media authenticity. Existing detection approaches face limitations in robustness, interpretability, and generalization across diverse generative models, particularly when relying on a single source of visual evidence. We introduce AIFo (Agent-based Image Forensics), a training-free framework that formulates AI-generated image detection as a multi-stage forensic analysis process through multi-agent collaboration. The framework integrates a set of forensic tools, including reverse image search, metadata extraction, pre-trained classifiers, and vision-language model analysis, and resolves insufficient or conflicting evidence through a structured multi-agent debate mechanism. An optional memory-augmented module further enables the framework to incorporate information from historical cases. We evaluate AIFo on a benchmark of 6,000 images spanning controlled laboratory settings and challenging real-world scenarios, where it achieves 97.05% accuracy and consistently outperforms traditional classifiers and strong vision-language model baselines. These findings demonstrate the effectiveness of agent-based procedural reasoning for AI-generated image detection.
+    </details>
+
+🔹 [ALDEN: Reinforcement Learning for Active Navigation and Evidence Gathering in Long Documents](https://arxiv.org/abs/2510.25668)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2510.25668)
+- 👤 **Authors:** Tianyu Yang, Terry Ruas, Yijun Tian, Jan Philip Wahle, Daniel Kurzawe, Bela Gipp
+- 🗓️ **Date:** 2025-10-29
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** ALDEN: multi-turn RL that trains VLMs to actively navigate long visually rich documents, including a fetch action that jumps directly to a page by index.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Vision-language models (VLMs) excel at interpreting text-rich images but struggle with long, visually complex documents that demand analysis and integration of information spread across multiple pages. Existing approaches typically rely on fixed reasoning templates or rigid pipelines, which force VLMs into a passive role and hinder both efficiency and generalization. We present Active Long-DocumEnt Navigation (ALDEN), a multi-turn reinforcement learning framework that fine-tunes VLMs as interactive agents capable of actively navigating long, visually rich documents. ALDEN introduces a novel fetch action that directly accesses the page by index, complementing the classic search action and better exploiting document structure. For dense process supervision and efficient training, we propose a rule-based cross-level reward that provides both turn- and token-level signals. To address the empirically observed training instability caused by numerous visual tokens from long documents, we further propose a visual-semantic anchoring mechanism that applies a dual-path KL-divergence constraint to stabilize visual and textual representations separately during training. Trained on a corpus constructed from three open-source datasets, ALDEN achieves state-of-the-art performance on five long-document benchmarks. Overall, ALDEN marks a step beyond passive document reading toward agents that autonomously navigate and reason across long, visually rich documents, offering a robust path to more accurate and efficient long-document understanding.
+    </details>
+
+🔹 [Doc-Researcher: A Unified System for Multimodal Document Parsing and Deep Research](https://arxiv.org/abs/2510.21603)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2510.21603)
+- 👤 **Authors:** Kuicai Dong, Shurui Huang, Fangda Ye, Wei Han, Zhi Zhang, Dexun Li, Wenjun Li, Qu Yang, Gang Wang, Yichao Wang, Chen Zhang, Yong Liu
+- 🗓️ **Date:** 2025-10-24
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Doc-Researcher: a deep research system over multimodal documents that combines layout-aware parsing, structure-preserving chunking and adaptive multimodal retrieval.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Deep Research systems have revolutionized how LLMs solve complex questions through iterative reasoning and evidence gathering. However, current systems remain fundamentally constrained to textual web data, overlooking the vast knowledge embedded in multimodal documents Processing such documents demands sophisticated parsing to preserve visual semantics (figures, tables, charts, and equations), intelligent chunking to maintain structural coherence, and adaptive retrieval across modalities, which are capabilities absent in existing systems. In response, we present Doc-Researcher, a unified system that bridges this gap through three integrated components: (i) deep multimodal parsing that preserves layout structure and visual semantics while creating multi-granular representations from chunk to document level, (ii) systematic retrieval architecture supporting text-only, vision-only, and hybrid paradigms with dynamic granularity selection, and (iii) iterative multi-agent workflows that decompose complex queries, progressively accumulate evidence, and synthesize comprehensive answers across documents and modalities. To enable rigorous evaluation, we introduce M4DocBench, the first benchmark for Multi-modal, Multi-hop, Multi-document, and Multi-turn deep research. Featuring 158 expert-annotated questions with complete evidence chains across 304 documents, M4DocBench tests capabilities that existing benchmarks cannot assess. Experiments demonstrate that Doc-Researcher achieves 50.6% accuracy, 3.4xbetter than state-of-the-art baselines, validating that effective document research requires not just better retrieval, but fundamentally deep parsing that preserve multimodal integrity and support iterative research. Our work establishes a new paradigm for conducting deep research on multimodal document collections.
+    </details>
+
+🔹 [Proactive Reasoning-with-Retrieval Framework for Medical Multimodal Large Language Models](https://arxiv.org/abs/2510.18303)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2510.18303)
+- 💻 **Official Code:** [Med-RwR](https://github.com/xmed-lab/Med-RwR) [![Stars](https://img.shields.io/github/stars/xmed-lab/Med-RwR?style=social)](https://github.com/xmed-lab/Med-RwR)
+- 👤 **Authors:** Lehan Wang, Yi Qin, Honglong Yang, Xiaomeng Li
+- 🗓️ **Date:** 2025-10-21
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Med-RwR: a medical MLLM that proactively retrieves external knowledge during reasoning using both visual and textual cues, trained with RL.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Incentivizing the reasoning ability of Multimodal Large Language Models (MLLMs) is essential for medical applications to transparently analyze medical scans and provide reliable diagnosis. However, existing medical MLLMs rely solely on internal knowledge during reasoning, leading to hallucinated reasoning and factual inaccuracies when encountering cases beyond their training scope. Although recent Agentic Retrieval-Augmented Generation (RAG) methods elicit the medical model's proactive retrieval ability during reasoning, they are confined to unimodal LLMs, neglecting the crucial visual information during reasoning and retrieval. Consequently, we propose the first Multimodal Medical Reasoning-with-Retrieval framework, Med-RwR, which actively retrieves external knowledge by querying observed symptoms or domain-specific medical concepts during reasoning. Specifically, we design a two-stage reinforcement learning strategy with tailored rewards that stimulate the model to leverage both visual diagnostic findings and textual clinical information for effective retrieval. Building on this foundation, we further propose a Confidence-Driven Image Re-retrieval (CDIR) method for test-time scaling when low prediction confidence is detected. Evaluation on various public medical benchmarks demonstrates Med-RwR's significant improvements over baseline models, proving the effectiveness of enhancing reasoning capabilities with external knowledge integration. Furthermore, Med-RwR demonstrates remarkable generalizability to unfamiliar domains, evidenced by 8.8% performance gain on our proposed EchoCardiography Benchmark (ECBench), despite the scarcity of echocardiography data in the training corpus. Our data, model, and codes will be made publicly available at https://github.com/xmed-lab/Med-RwR.
+    </details>
+
 🔹 [DeepMMSearch-R1: Empowering Multimodal LLMs in Multimodal Web Search](https://arxiv.org/abs/2510.12801)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2510.12801)
 - 👤 **Authors:** Kartik Narayan, Yang Xu, Tian Cao, Kavya Nerella, Vishal M. Patel, Navid Shiee, Peter Grasch, Chao Jia, Yinfei Yang, Zhe Gan
@@ -1431,6 +2505,30 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     <details>
     <summary>Expand</summary>
     Multimodal Large Language Models (MLLMs) in real-world applications require access to external knowledge sources and must remain responsive to the dynamic and ever-changing real-world information in order to address information-seeking and knowledge-intensive user queries. Existing approaches, such as retrieval augmented generation (RAG) methods, search agents, and search equipped MLLMs, often suffer from rigid pipelines, excessive search calls, and poorly constructed search queries, which result in inefficiencies and suboptimal outcomes. To address these limitations, we present DeepMMSearch-R1, the first multimodal LLM capable of performing on-demand, multi-turn web searches and dynamically crafting queries for both image and text search tools. Specifically, DeepMMSearch-R1 can initiate web searches based on relevant crops of the input image making the image search more effective, and can iteratively adapt text search queries based on retrieved information, thereby enabling self-reflection and self-correction. Our approach relies on a two-stage training pipeline: a cold start supervised finetuning phase followed by an online reinforcement learning optimization. For training, we introduce DeepMMSearchVQA, a novel multimodal VQA dataset created through an automated pipeline intermixed with real-world information from web search tools. This dataset contains diverse, multi-hop queries that integrate textual and visual information, teaching the model when to search, what to search for, which search tool to use and how to reason over the retrieved information. We conduct extensive experiments across a range of knowledge-intensive benchmarks to demonstrate the superiority of our approach. Finally, we analyze the results and provide insights that are valuable for advancing multimodal web-search.
+    </details>
+
+🔹 [Progressive Multimodal Search and Reasoning for Knowledge-Intensive Visual Question Answering](https://arxiv.org/abs/2509.00798)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2509.00798)
+- 👤 **Authors:** Changin Choi, Wonseok Lee, Jungmin Ko, Wonjong Rhee
+- 🗓️ **Date:** 2025-08-31
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** PMSR: progressively builds a structured reasoning trajectory with alternating multimodal search and reasoning steps, revising misdirected reasoning for knowledge-intensive VQA.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Knowledge-intensive visual question answering (VQA) requires external knowledge beyond image content, demanding precise visual grounding and coherent integration of visual and textual information. Although multimodal retrieval-augmented generation has achieved notable advances by incorporating external knowledge bases, existing approaches largely adopt single-pass frameworks that often fail to acquire sufficient knowledge and lack mechanisms to revise misdirected reasoning. We propose PMSR (Progressive Multimodal Search and Reasoning), a framework that progressively constructs a structured reasoning trajectory to enhance both knowledge acquisition and synthesis. PMSR uses dual-scope queries conditioned on both the latest record and the trajectory to retrieve diverse knowledge from heterogeneous knowledge bases. The retrieved evidence is then synthesized into compact records via compositional reasoning. This design facilitates controlled iterative refinement, which supports more stable reasoning trajectories with reduced error propagation. Extensive experiments across six diverse benchmarks (Encyclopedic-VQA, InfoSeek, MMSearch, LiveVQA, FVQA, and OK-VQA) demonstrate that PMSR consistently improves both retrieval recall and end-to-end answer accuracy.
+    </details>
+
+🔹 [Efficient Agent: Optimizing Planning Capability for Multimodal Retrieval Augmented Generation](https://arxiv.org/abs/2508.08816)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2508.08816)
+- 👤 **Authors:** Yuechen Wang, Yuming Qiao, Dan Meng, Jun Yang, Haonan Lu, Zhenyu Yang, Xudong Zhang
+- 🗓️ **Date:** 2025-08-12
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** E-Agent: a trained mRAG planner that orchestrates multimodal tools plus a tool-aware executor, reducing redundant searches for time-sensitive VQA.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Multimodal Retrieval-Augmented Generation (mRAG) has emerged as a promising solution to address the temporal limitations of Multimodal Large Language Models (MLLMs) in real-world scenarios like news analysis and trending topics. However, existing approaches often suffer from rigid retrieval strategies and under-utilization of visual information. To bridge this gap, we propose E-Agent, an agent framework featuring two key innovations: a mRAG planner trained to dynamically orchestrate multimodal tools based on contextual reasoning, and a task executor employing tool-aware execution sequencing to implement optimized mRAG workflows. E-Agent adopts a one-time mRAG planning strategy that enables efficient information retrieval while minimizing redundant tool invocations. To rigorously assess the planning capabilities of mRAG systems, we introduce the Real-World mRAG Planning (RemPlan) benchmark. This novel benchmark contains both retrieval-dependent and retrieval-independent question types, systematically annotated with essential retrieval tools required for each instance. The benchmark's explicit mRAG planning annotations and diverse question design enhance its practical relevance by simulating real-world scenarios requiring dynamic mRAG decisions. Experiments across RemPlan and three established benchmarks demonstrate E-Agent's superiority: 13% accuracy gain over state-of-the-art mRAG methods while reducing redundant searches by 37%.
     </details>
 
 🔹 [WebWatcher: Breaking New Frontier of Vision-Language Deep Research Agent](https://arxiv.org/abs/2508.05748)
@@ -1446,6 +2544,31 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     Web agents such as Deep Research have demonstrated superhuman cognitive abilities, capable of solving highly challenging information-seeking problems. However, most research remains primarily text-centric, overlooking visual information in the real world. This makes multimodal Deep Research highly challenging, as such agents require much stronger reasoning abilities in perception, logic, knowledge, and the use of more sophisticated tools compared to text-based agents. To address this limitation, we introduce WebWatcher, a multi-modal Agent for Deep Research equipped with enhanced visual-language reasoning capabilities. It leverages high-quality synthetic multimodal trajectories for efficient cold start training, utilizes various tools for deep reasoning, and further enhances generalization through reinforcement learning. To better evaluate the capabilities of multimodal agents, we propose BrowseComp-VL, a benchmark with BrowseComp-style that requires complex information retrieval involving both visual and textual information. Experimental results show that WebWatcher significantly outperforms proprietary baseline, RAG workflow and open-source agents in four challenging VQA benchmarks, which paves the way for solving complex multimodal information-seeking tasks.
     </details>
 
+🔹 [QA-Dragon: Query-Aware Dynamic RAG System for Knowledge-Intensive Visual Question Answering](https://arxiv.org/abs/2508.05197)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2508.05197)
+- 💻 **Official Code:** [QA-Dragon](https://github.com/jzzzzh/QA-Dragon) [![Stars](https://img.shields.io/github/stars/jzzzzh/QA-Dragon?style=social)](https://github.com/jzzzzh/QA-Dragon)
+- 👤 **Authors:** Zhuohang Jiang, Pangjing Wu, Xu Yuan, Wenqi Fan, Qing Li
+- 🗓️ **Date:** 2025-08-07
+- 📑 **Publisher:** KDD Cup 2025 Workshop
+- 💡 **TL;DR:** QA-Dragon: a query-aware dynamic RAG system that routes between text and image retrieval with domain and search routers for knowledge-intensive VQA (KDD Cup 2025 CRAG-MM).
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Retrieval-Augmented Generation (RAG) has been introduced to mitigate hallucinations in Multimodal Large Language Models (MLLMs) by incorporating external knowledge into the generation process, and it has become a widely adopted approach for knowledge-intensive Visual Question Answering (VQA). However, existing RAG methods typically retrieve from either text or images in isolation, limiting their ability to address complex queries that require multi-hop reasoning or up-to-date factual knowledge. To address this limitation, we propose QA-Dragon, a Query-Aware Dynamic RAG System for Knowledge-Intensive VQA. Specifically, QA-Dragon introduces a domain router to identify the query's subject domain for domain-specific reasoning, along with a search router that dynamically selects optimal retrieval strategies. By orchestrating both text and image search agents in a hybrid setup, our system supports multimodal, multi-turn, and multi-hop reasoning, enabling it to tackle complex VQA tasks effectively. We evaluate our QA-Dragon on the Meta CRAG-MM Challenge at KDD Cup 2025, where it significantly enhances the reasoning performance of base models under challenging scenarios. Our framework achieves substantial improvements in both answer accuracy and knowledge overlap scores, outperforming baselines by 5.06% on the single-source task, 6.35% on the multi-source task, and 5.03% on the multi-turn task.
+    </details>
+
+🔹 [Multimedia Verification Through Multi-Agent Deep Research Multimodal Large Language Models](https://arxiv.org/abs/2507.04410)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2507.04410)
+- 👤 **Authors:** Huy Hoan Le, Van Sy Thinh Nguyen, Thi Le Chi Dang, Vo Thanh Khang Nguyen, Truong Thanh Hung Nguyen, Hung Cao
+- 🗓️ **Date:** 2025-07-06
+- 📑 **Publisher:** ACM MM 2025 Grand Challenge
+- 💡 **TL;DR:** A multi-agent deep-research verification system (planning, extraction, deep research with reverse image search and fact-checking tools, reporting) for multimedia misinformation.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    This paper presents our submission to the ACMMM25 - Grand Challenge on Multimedia Verification. We developed a multi-agent verification system that combines Multimodal Large Language Models (MLLMs) with specialized verification tools to detect multimedia misinformation. Our system operates through six stages: raw data processing, planning, information extraction, deep research, evidence collection, and report generation. The core Deep Researcher Agent employs four tools: reverse image search, metadata analysis, fact-checking databases, and verified news processing that extracts spatial, temporal, attribution, and motivational context. We demonstrate our approach on a challenge dataset sample involving complex multimedia content. Our system successfully verified content authenticity, extracted precise geolocation and timing information, and traced source attribution across multiple platforms, effectively addressing real-world multimedia verification scenarios.
+    </details>
+
 🔹 [MMSearch-R1: Incentivizing LMMs to Search](https://arxiv.org/abs/2506.20670)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2506.20670)
 - 💻 **Official Code:** [multimodal-search-r1](https://github.com/EvolvingLMMs-Lab/multimodal-search-r1) [![Stars](https://img.shields.io/github/stars/EvolvingLMMs-Lab/multimodal-search-r1?style=social)](https://github.com/EvolvingLMMs-Lab/multimodal-search-r1)
@@ -1457,6 +2580,44 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     <details>
     <summary>Expand</summary>
     Robust deployment of large multimodal models (LMMs) in real-world scenarios requires access to external knowledge sources, given the complexity and dynamic nature of real-world information. Existing approaches such as retrieval-augmented generation (RAG) and prompt engineered search agents rely on rigid pipelines, often leading to inefficient or excessive search behaviors. We present MMSearch-R1, the first end-to-end reinforcement learning framework that enables LMMs to perform on-demand, multi-turn search in real-world Internet environments. Our framework integrates both image and text search tools, allowing the model to reason about when and how to invoke them guided by an outcome-based reward with a search penalty. To support training, We collect a multimodal search VQA dataset through a semi-automated pipeline that covers diverse visual and textual knowledge needs and curate a search-balanced subset with both search-required and search-free samples, which proves essential for shaping efficient and on-demand search behavior. Extensive experiments on knowledge-intensive and info-seeking VQA tasks show that our model not only outperforms RAG-based baselines of the same model size, but also matches the performance of a larger RAG-based model while reducing search calls by over 30%. We further analyze key empirical findings to offer actionable insights for advancing research in multimodal search.
+    </details>
+
+🔹 [Coding Agents with Multimodal Browsing are Generalist Problem Solvers](https://arxiv.org/abs/2506.03011)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2506.03011)
+- 💻 **Official Code:** [OpenHands-Versa](https://github.com/adityasoni9998/OpenHands-Versa) [![Stars](https://img.shields.io/github/stars/adityasoni9998/OpenHands-Versa?style=social)](https://github.com/adityasoni9998/OpenHands-Versa)
+- 👤 **Authors:** Aditya Bharat Soni, Boxuan Li, Xingyao Wang, Valerie Chen, Graham Neubig
+- 🗓️ **Date:** 2025-06-03
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** OpenHands-Versa: shows that a coding agent with a minimal general toolset (code, multimodal web browsing, file access) is a strong generalist across SWE, web and GAIA-style tasks.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Modern human labor is characterized by specialization; we train for years and develop particular tools that allow us to perform well across a variety of tasks. In addition, AI agents have been specialized for domains such as software engineering, web navigation, and workflow automation. However, this results in agents that are good for one thing but fail to generalize beyond their intended scope. One reason for this is that agent developers provide a highly specialized set of tools or make architectural decisions optimized for a specific use case or benchmark. In this work, we ask the question: what is the minimal set of general tools that can be used to achieve high performance across a diverse set of tasks? Our answer is OpenHands-Versa, a generalist agent built with a modest number of general tools: code editing and execution, web search, as well as multimodal web browsing and file access. Importantly, OpenHands-Versa demonstrates superior or competitive performance over leading specialized agents across three diverse and challenging benchmarks: SWE-Bench Multimodal, GAIA, and The Agent Company, outperforming the best-performing previously published results with absolute improvements in success rate of 9.1, 1.3, and 9.1 points respectively. Further, we show how existing state-of-the-art multi-agent systems fail to generalize beyond their target domains. These results demonstrate the feasibility of developing a generalist agent to solve diverse tasks and establish OpenHands-Versa as a strong baseline for future research.
+    </details>
+
+🔹 [VRAG-RL: Empower Vision-Perception-Based RAG for Visually Rich Information Understanding via Iterative Reasoning with Reinforcement Learning](https://arxiv.org/abs/2505.22019)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2505.22019)
+- 💻 **Official Code:** [VRAG](https://github.com/Alibaba-NLP/VRAG) [![Stars](https://img.shields.io/github/stars/Alibaba-NLP/VRAG?style=social)](https://github.com/Alibaba-NLP/VRAG)
+- 👤 **Authors:** Qiuchen Wang, Ruixue Ding, Yu Zeng, Zehui Chen, Lin Chen, Shihang Wang, Pengjun Xie, Fei Huang, Feng Zhao
+- 🗓️ **Date:** 2025-05-28
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** VRAG-RL: RL for vision-based RAG where VLMs interact with search engines and use visual perception actions to reason over visually rich information.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Effectively retrieving, reasoning and understanding visually rich information remains a challenge for RAG methods. Traditional text-based methods cannot handle visual-related information. On the other hand, current vision-based RAG approaches are often limited by fixed pipelines and frequently struggle to reason effectively due to the insufficient activation of the fundamental capabilities of models. As RL has been proven to be beneficial for model reasoning, we introduce VRAG-RL, a novel RL framework tailored for complex reasoning across visually rich information. With this framework, VLMs interact with search engines, autonomously sampling single-turn or multi-turn reasoning trajectories with the help of visual perception tokens and undergoing continual optimization based on these samples. Our approach highlights key limitations of RL in RAG domains: (i) Prior Multi-modal RAG approaches tend to merely incorporate images into the context, leading to insufficient reasoning token allocation and neglecting visual-specific perception; and (ii) When models interact with search engines, their queries often fail to retrieve relevant information due to the inability to articulate requirements, thereby leading to suboptimal performance. To address these challenges, we define an action space tailored for visually rich inputs, with actions including cropping and scaling, allowing the model to gather information from a coarse-to-fine perspective. Furthermore, to bridge the gap between users' original inquiries and the retriever, we employ a simple yet effective reward that integrates query rewriting and retrieval performance with a model-based reward. Our VRAG-RL optimizes VLMs for RAG tasks using specially designed RL strategies, aligning the model with real-world applications. The code is available at https://github.com/Alibaba-NLP/VRAG.
+    </details>
+
+🔹 [Enhancing LLMs' Reasoning-Intensive Multimedia Search Capabilities through Fine-Tuning and Reinforcement Learning](https://arxiv.org/abs/2505.18831)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2505.18831)
+- 👤 **Authors:** Jinzheng Li, Sibo Ju, Yanzhou Su, Hongguang Li, Yiqing Shen
+- 🗓️ **Date:** 2025-05-24
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** SearchExpert: SFT plus RL that teaches LLMs a compact search-plan format and reasoning-intensive multimedia search, with multimedia inputs and responses.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Existing large language models (LLMs) driven search agents typically rely on prompt engineering to decouple the user queries into search plans, limiting their effectiveness in complex scenarios requiring reasoning. Furthermore, they suffer from excessive token consumption due to Python-based search plan representations and inadequate integration of multimedia elements for both input processing and response generation. To address these challenges, we introduce SearchExpert, a training method for LLMs to improve their multimedia search capabilities in response to complex search queries. Firstly, we reformulate the search plan in an efficient natural language representation to reduce token consumption. Then, we propose the supervised fine-tuning for searching (SFTS) to fine-tune LLM to adapt to these representations, together with an automated dataset construction pipeline. Secondly, to improve reasoning-intensive search capabilities, we propose the reinforcement learning from search feedback (RLSF) that takes the search results planned by LLM as the reward signals. Thirdly, we propose a multimedia understanding and generation agent that enables the fine-tuned LLM to process visual input and produce visual output during inference. Finally, we establish an automated benchmark construction pipeline and a human evaluation framework. Our resulting benchmark, SearchExpertBench-25, comprises 200 multiple-choice questions spanning financial and international news scenarios that require reasoning in searching. Experiments demonstrate that SearchExpert outperforms the commercial LLM search method (Perplexity Pro) by 36.60% on the existing FinSearchBench-24 benchmark and 54.54% on our proposed SearchExpertBench-25. Human evaluations further confirm the superior readability.
     </details>
 
 🔹 [Visual Agentic Reinforcement Fine-Tuning](https://arxiv.org/abs/2505.14246)
@@ -1472,6 +2633,31 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     A key trend in Large Reasoning Models (e.g., OpenAI's o3) is the native agentic ability to use external tools such as web browsers for searching and writing/executing code for image manipulation to think with images. In the open-source research community, while significant progress has been made in language-only agentic abilities such as function calling and tool integration, the development of multi-modal agentic capabilities that involve truly thinking with images, and their corresponding benchmarks, are still less explored. This work highlights the effectiveness of Visual Agentic Reinforcement Fine-Tuning (Visual-ARFT) for enabling flexible and adaptive reasoning abilities for Large Vision-Language Models (LVLMs). With Visual-ARFT, open-source LVLMs gain the ability to browse websites for real-time information updates and write code to manipulate and analyze input images through cropping, rotation, and other image processing techniques. We also present a Multi-modal Agentic Tool Bench (MAT) with two settings (MAT-Search and MAT-Coding) designed to evaluate LVLMs' agentic search and coding abilities. Our experimental results demonstrate that Visual-ARFT outperforms its baseline by +18.6% F1 / +13.0% EM on MAT-Coding and +10.3% F1 / +8.7% EM on MAT-Search, ultimately surpassing GPT-4o. Visual-ARFT also achieves +29.3 F1% / +25.9% EM gains on existing multi-hop QA benchmarks such as 2Wiki and HotpotQA, demonstrating strong generalization capabilities. Our findings suggest that Visual-ARFT offers a promising path toward building robust and generalizable multimodal agents.
     </details>
 
+🔹 [ViDoRAG: Visual Document Retrieval-Augmented Generation via Dynamic Iterative Reasoning Agents](https://arxiv.org/abs/2502.18017)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2502.18017)
+- 💻 **Official Code:** [ViDoRAG](https://github.com/Alibaba-NLP/ViDoRAG) [![Stars](https://img.shields.io/github/stars/Alibaba-NLP/ViDoRAG?style=social)](https://github.com/Alibaba-NLP/ViDoRAG)
+- 👤 **Authors:** Qiuchen Wang, Ruixue Ding, Zehui Chen, Weiqi Wu, Shihang Wang, Pengjun Xie, Feng Zhao
+- 🗓️ **Date:** 2025-02-25
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** ViDoRAG: a multi-agent iterative reasoning framework for visual document RAG, plus the ViDoSeek benchmark of visually rich documents requiring complex reasoning.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Understanding information from visually rich documents remains a significant challenge for traditional Retrieval-Augmented Generation (RAG) methods. Existing benchmarks predominantly focus on image-based question answering (QA), overlooking the fundamental challenges of efficient retrieval, comprehension, and reasoning within dense visual documents. To bridge this gap, we introduce ViDoSeek, a novel dataset designed to evaluate RAG performance on visually rich documents requiring complex reasoning. Based on it, we identify key limitations in current RAG approaches: (i) purely visual retrieval methods struggle to effectively integrate both textual and visual features, and (ii) previous approaches often allocate insufficient reasoning tokens, limiting their effectiveness. To address these challenges, we propose ViDoRAG, a novel multi-agent RAG framework tailored for complex reasoning across visual documents. ViDoRAG employs a Gaussian Mixture Model (GMM)-based hybrid strategy to effectively handle multi-modal retrieval. To further elicit the model's reasoning capabilities, we introduce an iterative agent workflow incorporating exploration, summarization, and reflection, providing a framework for investigating test-time scaling in RAG domains. Extensive experiments on ViDoSeek validate the effectiveness and generalization of our approach. Notably, ViDoRAG outperforms existing methods by over 10% on the competitive ViDoSeek benchmark. The code is available at https://github.com/Alibaba-NLP/ViDoRAG.
+    </details>
+
+🔹 [CogPlanner: Unveiling the Potential of Agentic Multimodal Retrieval Augmented Generation with Planning](https://arxiv.org/abs/2501.15470)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2501.15470)
+- 👤 **Authors:** Xiaohan Yu, Zhihan Yang, Chong Chen
+- 🗓️ **Date:** 2025-01-26
+- 📑 **Publisher:** SIGIR-AP 2025
+- 💡 **TL;DR:** CogPlanner: defines MRAG Planning and proposes a plug-and-play agent that iteratively decides query reformulation and retrieval modality to balance accuracy and cost.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Multimodal Retrieval Augmented Generation (MRAG) systems have shown promise in enhancing the generation capabilities of multimodal large language models (MLLMs). However, existing MRAG frameworks primarily adhere to rigid, single-step retrieval strategies that fail to address real-world challenges of information acquisition and query reformulation. In this work, we introduce the task of Multimodal Retrieval Augmented Generation Planning (MRAG Planning) that aims at effective information seeking and integration while minimizing computational overhead. Specifically, we propose CogPlanner, an agentic plug-and-play framework inspired by human cognitive processes, which iteratively determines query reformulation and retrieval strategies to generate accurate and contextually relevant responses. CogPlanner supports parallel and sequential modeling paradigms. Furthermore, we introduce CogBench, a new benchmark designed to rigorously evaluate the MRAG Planning task and facilitate lightweight CogPlanner integration with resource-efficient MLLMs, such as Qwen2-VL-7B-Cog. Experimental results demonstrate that CogPlanner significantly outperforms existing MRAG baselines, offering improvements in both accuracy and efficiency with minimal additional computational costs.
+    </details>
+
 🔹 [Benchmarking Multimodal Retrieval Augmented Generation with Dynamic VQA Dataset and Self-adaptive Planning Agent](https://arxiv.org/abs/2411.02937)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2411.02937)
 - 👤 **Authors:** Yangning Li, Yinghui Li, Xinyu Wang, Yong Jiang, Zhen Zhang, Xinran Zheng, Hui Wang, Hai-Tao Zheng, Philip S. Yu, Fei Huang, Jingren Zhou
@@ -1484,7 +2670,108 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     Multimodal Retrieval Augmented Generation (mRAG) plays an important role in mitigating the "hallucination" issue inherent in multimodal large language models (MLLMs). Although promising, existing heuristic mRAGs typically predefined fixed retrieval processes, which causes two issues: (1) Non-adaptive Retrieval Queries. (2) Overloaded Retrieval Queries. However, these flaws cannot be adequately reflected by current knowledge-seeking visual question answering (VQA) datasets, since the most required knowledge can be readily obtained with a standard two-step retrieval. To bridge the dataset gap, we first construct Dyn-VQA dataset, consisting of three types of "dynamic" questions, which require complex knowledge retrieval strategies variable in query, tool, and time: (1) Questions with rapidly changing answers. (2) Questions requiring multi-modal knowledge. (3) Multi-hop questions. Experiments on Dyn-VQA reveal that existing heuristic mRAGs struggle to provide sufficient and precisely relevant knowledge for dynamic questions due to their rigid retrieval processes. Hence, we further propose the first self-adaptive planning agent for multimodal retrieval, OmniSearch. The underlying idea is to emulate the human behavior in question solution which dynamically decomposes complex multimodal questions into sub-question chains with retrieval action. Extensive experiments prove the effectiveness of our OmniSearch, also provide direction for advancing mRAG. The code and dataset will be open-sourced at this https URL.
     </details>
 
+🔹 [Vision Search Assistant: Empower Vision-Language Models as Multimodal Search Engines](https://arxiv.org/abs/2410.21220)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2410.21220)
+- 💻 **Official Code:** [VSA](https://github.com/cnzzx/VSA) [![Stars](https://img.shields.io/github/stars/cnzzx/VSA?style=social)](https://github.com/cnzzx/VSA)
+- 👤 **Authors:** Zhixin Zhang, Yiyuan Zhang, Xiaohan Ding, Xiangyu Yue
+- 🗓️ **Date:** 2024-10-28
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Vision Search Assistant: a training-free framework where a VLM and a web agent collaborate to answer questions about unseen objects and events via multimodal search.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Search engines enable the retrieval of unknown information with texts. However, traditional methods fall short when it comes to understanding unfamiliar visual content, such as identifying an object that the model has never seen before. This challenge is particularly pronounced for large vision-language models (VLMs): if the model has not been exposed to the object depicted in an image, it struggles to generate reliable answers to the user's question regarding that image. Moreover, as new objects and events continuously emerge, frequently updating VLMs is impractical due to heavy computational burdens. To address this limitation, we propose Vision Search Assistant, a novel framework that facilitates collaboration between VLMs and web agents. This approach leverages VLMs' visual understanding capabilities and web agents' real-time information access to perform open-world Retrieval-Augmented Generation via the web. By integrating visual and textual representations through this collaboration, the model can provide informed responses even when the image is novel to the system. Extensive experiments conducted on both open-set and closed-set QA benchmarks demonstrate that the Vision Search Assistant significantly outperforms the other models and can be widely applied to existing VLMs.
+    </details>
+
+🔹 [A Learnable Agent Collaboration Network Framework for Personalized Multimodal AI Search Engine](https://arxiv.org/abs/2409.00636)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2409.00636)
+- 👤 **Authors:** Yunxiao Shi, Min Xu, Haimin Zhang, Xing Zi, Qiang Wu
+- 🗓️ **Date:** 2024-09-01
+- 📑 **Publisher:** ACM MM 2024 MMGR Workshop
+- 💡 **TL;DR:** ACN: a learnable agent collaboration network for a personalized multimodal AI search engine, with role agents that handle multimodal queries and flexible dialogue.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Large language models (LLMs) and retrieval-augmented generation (RAG) techniques have revolutionized traditional information access, enabling AI agent to search and summarize information on behalf of users during dynamic dialogues. Despite their potential, current AI search engines exhibit considerable room for improvement in several critical areas. These areas include the support for multimodal information, the delivery of personalized responses, the capability to logically answer complex questions, and the facilitation of more flexible interactions. This paper proposes a novel AI Search Engine framework called the Agent Collaboration Network (ACN). The ACN framework consists of multiple specialized agents working collaboratively, each with distinct roles such as Account Manager, Solution Strategist, Information Manager, and Content Creator. This framework integrates mechanisms for picture content understanding, user profile tracking, and online evolution, enhancing the AI search engine's response quality, personalization, and interactivity. A highlight of the ACN is the introduction of a Reflective Forward Optimization method (RFO), which supports the online synergistic adjustment among agents. This feature endows the ACN with online learning capabilities, ensuring that the system has strong interactive flexibility and can promptly adapt to user feedback. This learning method may also serve as an optimization approach for agent-based systems, potentially influencing other domains of agent applications.
+    </details>
+
+🔹 [Reverse Image Retrieval Cues Parametric Memory in Multimodal LLMs](https://arxiv.org/abs/2405.18740)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2405.18740)
+- 💻 **Official Code:** [reverse-image-rag](https://github.com/mi92/reverse-image-rag) [![Stars](https://img.shields.io/github/stars/mi92/reverse-image-rag?style=social)](https://github.com/mi92/reverse-image-rag)
+- 👤 **Authors:** Jialiang Xu, Michael Moor, Jure Leskovec
+- 🗓️ **Date:** 2024-05-29
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Reverse Image Retrieval (RIR): augmenting GPT-4V/4o with web reverse image search results greatly improves knowledge-intensive VQA, mostly by cueing the model's own parametric knowledge.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Despite impressive advances in recent multimodal large language models (MLLMs), state-of-the-art models such as from the GPT-4 suite still struggle with knowledge-intensive tasks. To address this, we consider Reverse Image Retrieval (RIR) augmented generation, a simple yet effective strategy to augment MLLMs with web-scale reverse image search results. RIR robustly improves knowledge-intensive visual question answering (VQA) of GPT-4V by 37-43%, GPT-4 Turbo by 25-27%, and GPT-4o by 18-20% in terms of open-ended VQA evaluation metrics. To our surprise, we discover that RIR helps the model to better access its own world knowledge. Concretely, our experiments suggest that RIR augmentation helps by providing further visual and textual cues without necessarily containing the direct answer to a query. In addition, we elucidate cases in which RIR can hurt performance and conduct a human evaluation. Finally, we find that the overall advantage of using RIR makes it difficult for an agent that can choose to use RIR to perform better than an approach where RIR is the default setting.
+    </details>
+
+🔹 [WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models](https://arxiv.org/abs/2401.13919)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2401.13919)
+- 💻 **Official Code:** [WebVoyager](https://github.com/MinorJerry/WebVoyager) [![Stars](https://img.shields.io/github/stars/MinorJerry/WebVoyager?style=social)](https://github.com/MinorJerry/WebVoyager)
+- 👤 **Authors:** Hongliang He, Wenlin Yao, Kaixin Ma, Wenhao Yu, Yong Dai, Hongming Zhang, Zhenzhong Lan, Dong Yu
+- 🗓️ **Date:** 2024-01-25
+- 📑 **Publisher:** ACL 2024
+- 💡 **TL;DR:** WebVoyager: an end-to-end LMM web agent that completes tasks on real websites from screenshots, with a benchmark of live-web tasks and GPT-4V-based automatic evaluation.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    The rapid advancement of large language models (LLMs) has led to a new era marked by the development of autonomous applications in real-world scenarios, which drives innovation in creating advanced web agents. Existing web agents typically only handle one input modality and are evaluated only in simplified web simulators or static web snapshots, greatly limiting their applicability in real-world scenarios. To bridge this gap, we introduce WebVoyager, an innovative Large Multimodal Model (LMM) powered web agent that can complete user instructions end-to-end by interacting with real-world websites. Moreover, we establish a new benchmark by compiling real-world tasks from 15 popular websites and introduce an automatic evaluation protocol leveraging multimodal understanding abilities of GPT-4V to evaluate open-ended web agents. We show that WebVoyager achieves a 59.1% task success rate on our benchmark, significantly surpassing the performance of both GPT-4 (All Tools) and the WebVoyager (text-only) setups, underscoring the exceptional capability of WebVoyager. The proposed automatic evaluation metric achieves 85.3% agreement with human judgment, indicating its effectiveness in providing reliable and accurate assessments of web agents.
+    </details>
+
+🔹 [AVIS: Autonomous Visual Information Seeking with Large Language Model Agent](https://arxiv.org/abs/2306.08129)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2306.08129)
+- 👤 **Authors:** Ziniu Hu, Ahmet Iscen, Chen Sun, Kai-Wei Chang, Yizhou Sun, David A Ross, Cordelia Schmid, Alireza Fathi
+- 🗓️ **Date:** 2023-06-13
+- 📑 **Publisher:** NeurIPS 2023
+- 💡 **TL;DR:** AVIS: an LLM-planned agent that chains image search, object detection, Lens-style APIs and web search, guided by a transition graph learned from human decisions, for knowledge-seeking VQA.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    In this paper, we propose an autonomous information seeking visual question answering framework, AVIS. Our method leverages a Large Language Model (LLM) to dynamically strategize the utilization of external tools and to investigate their outputs, thereby acquiring the indispensable knowledge needed to provide answers to the posed questions. Responding to visual questions that necessitate external knowledge, such as "What event is commemorated by the building depicted in this image?", is a complex task. This task presents a combinatorial search space that demands a sequence of actions, including invoking APIs, analyzing their responses, and making informed decisions. We conduct a user study to collect a variety of instances of human decision-making when faced with this task. This data is then used to design a system comprised of three components: an LLM-powered planner that dynamically determines which tool to use next, an LLM-powered reasoner that analyzes and extracts key information from the tool outputs, and a working memory component that retains the acquired information throughout the process. The collected user behavior serves as a guide for our system in two key ways. First, we create a transition graph by analyzing the sequence of decisions made by users. This graph delineates distinct states and confines the set of actions available at each state. Second, we use examples of user decision-making to provide our LLM-powered planner and reasoner with relevant contextual instances, enhancing their capacity to make informed decisions. We show that AVIS achieves state-of-the-art results on knowledge-intensive visual question answering benchmarks such as Infoseek and OK-VQA.
+    </details>
+
 ### Video Deep Research Agents
+
+🔹 [VideoResearchAgent: Grounded Task Synthesis and Sim-to-Real RL for Open-Web Video Research](https://arxiv.org/abs/2610.04911)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2610.04911)
+- 💻 **Official Code:** [VideoResearchAgent](https://github.com/Ralph-Zhou/VideoResearchAgent) [![Stars](https://img.shields.io/github/stars/Ralph-Zhou/VideoResearchAgent?style=social)](https://github.com/Ralph-Zhou/VideoResearchAgent)
+- 👤 **Authors:** Yuhang Zhou, Fei Li, Yuxi Wu, Bin Zhu, Jingjing Chen
+- 🗓️ **Date:** 2026-10-04
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** VideoResearchAgent: trains open-web video research agents with grounded task synthesis and sim-to-real RL, so they discover videos, navigate them and ground answers in visual evidence.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Existing deep research agents are designed primarily for text- and image-based web sources, while video reasoning systems typically assume that relevant videos are provided in advance. We study open-web video research, where an agent must autonomously discover relevant videos, navigate their temporal content, and ground answers in visual evidence. Training such agents at scale is challenging as live video interaction is slow and unreliable, whereas fixed local simulation can induce retrieval-specific shortcuts that fail to transfer to the open web. We introduce VideoResearchAgent, a scalable training framework to address these challenges. First, we introduce controllable task synthesis pipeline to synthesize multi-hop research tasks from timestamped visual evidence while filtering text-only shortcuts. Second, we build a field-aligned local video simulator that preserves deployment-facing search and watch interactions while accelerating video search by a factor of 34.5-64.6. Third, we introduce Retrieval-Domain-Randomized GRPO (RDR-GRPO), which diversifies candidate rankings, distractors, metadata, and result structure during training to reduce overfitting to simulated retrieval. On Video-BrowseComp, the VideoResearchAgent trained using Qwen3.5-4B achieves 40.48% accuracy, comparable to Gemini-3-Flash-Preview, while reducing cumulative API-token consumption by 74.9% relative to the untrained model. Together, these results establish an accurate and efficient training recipe for open-web video research.
+    </details>
+
+🔹 [AdaVDR: Adaptive Tool Use and Reflection for Video Deep Research](https://arxiv.org/abs/2608.25559)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2608.25559)
+- 💻 **Official Code:** [AdaVDR](https://github.com/Accio-Lab/AdaVDR) [![Stars](https://img.shields.io/github/stars/Accio-Lab/AdaVDR?style=social)](https://github.com/Accio-Lab/AdaVDR)
+- 👤 **Authors:** Xintong Zhang, Xiaomeng Fan, Shilin Yan, Ekko He, Zicheng Liu, Zijian Zou, Guannan Zhang, Yuwei Wu, Zhi Gao, Hongwei Xue
+- 🗓️ **Date:** 2026-08-26
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** AdaVDR: a video deep-research agent that picks tools adaptively by task and model ability and backtracks when needed, trained on adaptive tool-use trajectories.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Video deep research aims to answer questions by jointly understanding video content and retrieving external knowledge from the open Web. However, these tasks often require diverse and multi-step tool-use trajectories, which may lead to unnecessary video tool calls, incurring additional costs and failure risk. In this paper, we propose AdaVDR, an adaptive video deep research agent with adaptive tool use and reflection, which selects tools based on task and model capabilities while backtracking when needed. To this end, we develop a data construction pipeline that builds adaptive tool-use trajectories according to task types and model capabilities. Specifically, we construct QA pairs that require both video and external information, and organize the information acquisition processes into task-specific tool-use trajectories. We then apply model-conditioned tool necessity filtering to remove tools that can be bypassed using video understanding and internal knowledge of the model. Based on this pipeline, we construct a training dataset with adaptive trajectories and perform SFT on them to initialize these capabilities of AdaVDR. To further improve adaptive capabilities, we propose NASA-GRPO, a necessity-aware segment-guided credit assignment method, which evaluates segment-guided evidence contribution and tool necessity to construct normalized tool-level rewards. We also construct VDR-EE, a benchmark built using the proposed pipeline. Experiments show that AdaVDR outperforms the base model by 15.20 and 29.00 percentage points on VDR-EE and the existing VideoDR, respectively, demonstrating its superiority.
+    </details>
+
+🔹 [Thinking Beyond Videos: Unifying Video Reasoning and Deep Research for Open-World Video Agents](https://arxiv.org/abs/2608.23329)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2608.23329)
+- 👤 **Authors:** Wenqi Liu, Shijie Ma, Yunxiao Wang, Meng Liu, Qile Su, Han Liu, Bohan Hou, Zeyu Wang, Xuanyu Zheng, Changyi Liu, Tianke Zhang, Haonan Fan, Kaiyu Jiang, Yingxin Li, Jiankang Chen, Xu Wang, Hongyi Fu, Jianxiong Wang, Bin Wen, Tingting Gao, Han Li, Jianhua Yin, Yinwei Wei, Xuemeng Song
+- 🗓️ **Date:** 2026-08-24
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** VideoRover: a video deep-research framework that iteratively coordinates video cropping, multimodal search and webpage browsing, letting video clips guide external retrieval.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Open-world video understanding often requires a model to locate sparse visual evidence and acquire external knowledge that is absent from the video and its parametric memory. While Thinking-with-Videos enables active temporal perception and Deep Research supports multi-step information seeking, the two capabilities are typically developed in isolation. We introduce VideoRover, a unified Video Deep Research framework that iteratively coordinates video cropping, multimodal search, and webpage browsing. Given a video-question pair, VideoRover uses each tool result to select the next action, so localized video clips guide external retrieval and retrieved evidence triggers further video inspection and verification. To develop this capability, we construct an automated data curation pipeline, producing 26K verified SFT trajectories and 3K challenging RL instances. We also introduce VideoRover-Bench, a benchmark stratified by video duration and research difficulty. Experiments on VideoDR and VideoRover-Bench show that our VideoRover-8B-RL achieves performance comparable to proprietary models in the direct-answer setting without tool use while outperforming larger open-source models equipped with the same tool suite. Ablation studies and training dynamics further validate the complementary roles of active video grounding, external retrieval, and long-horizon reinforcement learning.
+    </details>
 
 🔹 [Video-DeepResearch: Towards the Next-Generation Multimodal Deepresearch Agent](https://arxiv.org/abs/2608.03979)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2608.03979)
@@ -1499,6 +2786,45 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     We introduce Video-DeepResearch (Video-DR), extending multimodal agents from static images to continuous video streams, a setting that demands dense spatiotemporal grounding coupled with open-web exploration. Preliminary evaluations reveal two critical bottlenecks in current models: (1) modality bias, where agents bypass visual tools in favor of textual search, and (2) parametric knowledge leakage, where models rely on internal memory rather than genuine tool-augmented execution. To address these challenges, we propose Video-DR, featuring a decoupled perception-exploration pipeline with stage-wise tool unlocking that compels exhaustive cross-frame visual grounding prior to web retrieval. Our framework adopts a two-stage training recipe: supervised fine-tuning followed by Group Relative Policy Optimization (GRPO), enabling autonomous exploration that breaks the imitation-learning ceiling. Furthermore, we curate Video-DR-Bench, a human-AI collaborative benchmark comprising 200 complex, multi-hop VQA instances. Empirical results demonstrate that our Video-DeepResearch-35B-A3B establishes a new state-of-the-art of 64.0% average accuracy, surpassing proprietary Claude-4.5-Sonnet (59.0%) by 5.0 points and significantly outperforming GPT-5 (52.5%) and Gemini 2.5 Pro (57.5%). The 30B-A3B variant achieves 59.3%, competitive with Claude-4.5-Sonnet and demonstrating the effectiveness of our training paradigm even at compact scale. Code: this https URL.
     </details>
 
+🔹 [Incentivizing Vision Language Models to Search for Long Video Question Answering](https://arxiv.org/abs/2607.02959)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2607.02959)
+- 🌐 **Project Page:** [Link](https://utaustin-swarmlab.github.io/VSeek)
+- 👤 **Authors:** Harsh Goel, S P Sharan, Sahil Shah, Minkyu Choi, Joungbin An, Kristen Grauman, Sandeep P. Chinchali
+- 🗓️ **Date:** 2026-07-03
+- 📑 **Publisher:** ECCV 2026
+- 💡 **TL;DR:** VSeek: turns long-video QA into multi-turn natural-language search over clips, post-trained with RL using rewards that check the retrieved context is relevant.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    We introduce VSeek, an agentic framework that transforms long-video question answering (LVQA) from a passive, single-pass perception task into a multi-turn retrieval process. VSeek utilizes a natural language-driven search to identify relevant context within long videos and is post-trained with reinforcement learning (RL) to jointly formulate targeted search queries and reason over retrieved clips for LVQA. While RL post-training has revolutionized reasoning in symbolic domains such as mathematics and code, its application to long-video understanding remains hindered by a lack of verified rewards. To ensure that the retrieved context is relevant, we propose a novel neuro-symbolic approach that bridges open-ended natural language with discrete visual verification. Specifically, complex user queries are compiled into formal temporal logic specifications for systematically decomposing natural language questions into a definitive checklist of required atomic visual primitives, such as key objects and activities, along with their temporal ordering. These systematically derived grounding events provide the critical feedback signal for RL post-training, enabling dense, verifiable rewards based on the successful retrieval of these specific visual elements rather than relying entirely on outcome-only answer accuracy. By explicitly optimizing for this verifiable evidence-seeking behavior, VSeek improves Pass@1 scores by up to 8% and Pass@4 scores by 15% on long-video understanding benchmarks compared to base models. We open-source our code at https://utaustin-swarmlab.github.io/VSeek.
+    </details>
+
+🔹 [VideoSearcher: Empowering Video Deep Research with Multi-Tool Agentic Reasoning via Reinforcement Learning](https://arxiv.org/abs/2607.02927)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2607.02927)
+- 💻 **Official Code:** [VideoSearcher](https://github.com/Stephen-gzk/VideoSearcher) [![Stars](https://img.shields.io/github/stars/Stephen-gzk/VideoSearcher?style=social)](https://github.com/Stephen-gzk/VideoSearcher)
+- 👤 **Authors:** Zhenkun Gao, Yicheng Bao, Jinlong Peng, Xueheng Li, Theo Huang, Bangwei Liu, Kunquan Li, Zhenye Gan, Tao Hu, Chengjun Xie, Mingqian Yang, Xuanhua He, Zhizhong Zhang, Xin Tan, Chengjie Wang, Yuan Xie
+- 🗓️ **Date:** 2026-07-03
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** VideoSearcher: unifies temporal localization, spatial zoom and multimodal web search in one reasoning trajectory for video deep research, trained with multi-tool RL.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Video understanding is moving beyond closed-context perception toward open-world evidence exploration, a paradigm formalized as Video Deep Research (VDR). However, existing multimodal search agents primarily target static images, and the current VDR benchmark relies on text-centric retrieval that discards crucial visual information. To address these limitations, we propose VideoSearcher, a closed-loop agentic framework that empowers Vision-Language Models with multi-tool reasoning for VDR. VideoSearcher unifies temporal localization, spatial focusing, and multimodal search within a single reasoning trajectory, enabling agents to progressively ground visual clues, retrieve relevant evidence, and synthesize answers. To optimize knowledge-intensive reasoning trajectories, we propose Bi-branch Sequence Policy Optimization (BiSPO), a reinforcement learning algorithm that decouples tool-invocation optimization from answer-accuracy optimization. This design provides stable learning signals for both evidence-grounded reasoning and purposeful tool use. Furthermore, we construct VideoSearch-QA, the first benchmark designed to evaluate open-world video information grounding and multimodal search-based reasoning. Extensive experiments demonstrate that VideoSearcher significantly outperforms prior open-source agentic baselines across various search-oriented and multimodal understanding benchmarks.
+    </details>
+
+🔹 [MemDreamer: Decoupling Perception and Reasoning for Long Video Understanding via Hierarchical Graph Memory and Agentic Retrieval Mechanism](https://arxiv.org/abs/2606.07512)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2606.07512)
+- 🌐 **Project Page:** [Link](https://aim-uofa.github.io/MemDreamer/)
+- 👤 **Authors:** Cong Chen, Guo Gan, Kaixiang Ji, ZhaoYang Zhang, Zhen Yang, Guangming Yao, Hao Chen, Jingdong Chen, Yi Yuan, Chunhua Shen
+- 🗓️ **Date:** 2026-06-05
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** MemDreamer: streams long videos into a hierarchical graph memory and answers with agentic tool-augmented retrieval over it, decoupling perception from reasoning.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Current Vision-Language Models struggle with hours-long videos because processing full-length visual sequences induces prohibitive token explosion and attention dilution. To overcome this, we introduce MemDreamer to decouple perception and reasoning, shifting long-video understanding into an agentic exploration process. As a plug-and-play framework, it incrementally streams videos to construct a Hierarchical Graph Memory, a top-down three-tier architecture for semantic abstraction, anchored by a foundational graph capturing spatiotemporal and causal relations. During inference, the reasoning model employs agentic tool-augmented retrieval, navigating hierarchies, searching nodes, and traversing logical edges via an Observation-Reason-Action loop. Experiments show MemDreamer achieves SOTA results across four mainstream benchmarks, narrowing the gap with human experts to only 3.7 points. It constrains the reasoning context window to merely 2% of full-context ingestion while delivering a 12.5 point absolute accuracy gain. Furthermore, statistical analysis uncovers a strong positive linear correlation between an VLM's performance on logic reasoning and long-video understanding benchmarks, establishing agentic capability scaling as a new paradigm for multimodal comprehension.
+    </details>
+
 🔹 [VideoSeeker: Incentivizing Instance-level Video Understanding via Native Agentic Tool Invocation](https://arxiv.org/abs/2605.16079)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2605.16079)
 - 👤 **Authors:** Yiming Zhao, Yu Zeng, Wenxuan Huang, Zhen Fang, Qing Miao, Qisheng Su, Jiawei Zhao, Jiayin Cai, Lin Chen, Zehui Chen, Yukun Qi, Yao Hu, Xiaolong Jiang, Feng Zhao
@@ -1509,6 +2835,19 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     <details>
     <summary>Expand</summary>
     Large Vision-Language Models (LVLMs) have shown significant progress in video understanding, yet they face substantial challenges in tasks requiring precise spatiotemporal localization at the instance level. Existing methods primarily rely on text prompts for human-model interaction, but these prompts struggle to provide precise spatial and temporal references, resulting in poor user experience. Furthermore, current approaches typically decouple visual perception from language reasoning, centering reasoning around language rather than visual content, which limits the model's ability to proactively perceive fine-grained visual evidence. To address these challenges, we propose VideoSeeker, a novel paradigm for instance-level video understanding through visual prompts. VideoSeeker seamlessly integrates agentic reasoning with instance-level video understanding tasks, enabling the model to proactively perceive and retrieve relevant video segments on demand. We construct a four-stage fully automated data synthesis pipeline to efficiently generate large-scale, high-quality instance-level video data. We internalize tool-calling and proactive perception capabilities into the model via cold-start supervision and RL training, building a powerful video understanding model. Experiments demonstrate that our model achieves an average improvement of +13.7% over baselines on instance-level video understanding tasks, surpassing powerful closed-source models such as GPT-4o and Gemini-2.5-Pro, while also showing effective transferability on general video understanding benchmarks. The relevant datasets and code will be released publicly.
+    </details>
+
+🔹 [Agentic Very Long Video Understanding](https://arxiv.org/abs/2601.18157)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2601.18157)
+- 💻 **Official Code:** [egagent](https://github.com/facebookresearch/egagent) [![Stars](https://img.shields.io/github/stars/facebookresearch/egagent?style=social)](https://github.com/facebookresearch/egagent)
+- 👤 **Authors:** Aniket Rege, Arka Sadhu, Yuliang Li, Kejie Li, Ramya Korlakai Vinayak, Yuning Chai, Yong Jae Lee, Hyo Jin Kim
+- 🗓️ **Date:** 2026-01-26
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** EGAgent: an agent for very long egocentric video (days to weeks) that uses entity scene graphs and tool-based search for multi-hop reasoning over the stream.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    The advent of always-on personal AI assistants, enabled by all-day wearable devices such as smart glasses, demands a new level of contextual understanding, one that goes beyond short, isolated events to encompass the continuous, longitudinal stream of egocentric video. Achieving this vision requires advances in long-horizon video understanding, where systems must interpret and recall visual and audio information spanning days or even weeks. Existing methods, including large language models and retrieval-augmented generation, are constrained by limited context windows and lack the ability to perform compositional, multi-hop reasoning over very long video streams. In this work, we address these challenges through EGAgent, an enhanced agentic framework centered on entity scene graphs, which represent people, places, objects, and their relationships over time. Our system equips a planning agent with tools for structured search and reasoning over these graphs, as well as hybrid visual and audio search capabilities, enabling detailed, cross-modal, and temporally coherent reasoning. Experiments on the EgoLifeQA and Video-MME (Long) datasets show that our method achieves state-of-the-art performance on EgoLifeQA (57.5%) and competitive performance on Video-MME (Long) (74.1%) for complex longitudinal video understanding tasks. Code is available at https://github.com/facebookresearch/egagent.
     </details>
 
 🔹 [VideoExplorer: Think With Videos For Agentic Long-Video Understanding](https://arxiv.org/abs/2506.10821)
@@ -1522,6 +2861,32 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     <details>
     <summary>Expand</summary>
     Long-video understanding~(LVU) is a challenging problem in computer vision. Existing methods either downsample frames for single-pass reasoning, sacrificing fine-grained details, or depend on textual reasoning over task-agnostic representations, hindering task-specific perception and exploration. In this paper, we propose VideoExplorer, a framework grounded in the principle of ``thinking with video'', which naturally intertwines planning, temporal grounding, and scalable perception into a coherent reasoning process. Rather than reasoning over a static context, VideoExplorer iteratively formulates sub-questions, locates relevant moments, and performs task-oriented, temporally scalable video understanding until reaching the final answer, enabling faithful, efficient, and interpretable reasoning. To address the lack of LVU training resources, we construct a long-video reasoning dataset using difficulty-adaptive sampling to ensure high-quality trajectories on complex tasks. Building on this dataset, we design a two-stage training pipeline: supervised trajectory initialization followed by trajectory-level preference optimization, encouraging adaptive temporal grounding and iterative information integration guided by downstream rewards. Extensive evaluations on popular long-video understanding and reasoning benchmarks demonstrate VideoExplorer's significant advantage over existing baselines, highlighting its robustness, adaptability, and efficiency. Our code is made publicly available in this repository(this https URL).
+    </details>
+
+🔹 [Deep Video Discovery: Agentic Search with Tool Use for Long-form Video Understanding](https://arxiv.org/abs/2505.18079)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2505.18079)
+- 💻 **Official Code:** [DeepVideoDiscovery](https://github.com/microsoft/DeepVideoDiscovery) [![Stars](https://img.shields.io/github/stars/microsoft/DeepVideoDiscovery?style=social)](https://github.com/microsoft/DeepVideoDiscovery)
+- 👤 **Authors:** Xiaoyi Zhang, Zhaoyang Jia, Zongyu Guo, Jiahao Li, Bin Li, Houqiang Li, Yan Lu
+- 🗓️ **Date:** 2025-05-23
+- 📑 **Publisher:** NeurIPS 2025
+- 💡 **TL;DR:** Deep Video Discovery: an agent that searches over segmented clips of hour-long videos with tools, choosing its own search strategy per question.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Long-form video understanding presents significant challenges due to extensive temporal-spatial complexity and the difficulty of question answering under such extended contexts. While Large Language Models (LLMs) have demonstrated considerable advancements in video analysis capabilities and long context handling, they continue to exhibit limitations when processing information-dense hour-long videos. To overcome such limitations, we propose the Deep Video Discovery (DVD) agent to leverage an agentic search strategy over segmented video clips. Unlike previous video agents that rely on predefined workflows applied uniformly across different queries, our approach emphasizes the autonomous and adaptive nature of agents. By providing a set of search-centric tools on multi-granular video database, our DVD agent leverages the advanced reasoning capability of LLM to plan on its current observation state, strategically selects tools to orchestrate adaptive workflow for different queries in light of the gathered information. We perform comprehensive evaluation on multiple long video understanding benchmarks that demonstrates our advantage. Our DVD agent achieves state-of-the-art performance on the challenging LVBench dataset, reaching an accuracy of 74.2%, which substantially surpasses all prior works, and further improves to 76.0% with transcripts. The code has been released at https://github.com/microsoft/DeepVideoDiscovery.
+    </details>
+
+🔹 [FALCONEye: Finding Answers and Localizing Content in ONE-hour-long videos with multi-modal LLMs](https://arxiv.org/abs/2503.19850)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2503.19850)
+- 🌐 **Project Page:** [Link](https://cplou99.github.io/FALCONEye/)
+- 👤 **Authors:** Carlos Plou, Cesar Borja, Ruben Martinez-Cantin, Ana C. Murillo
+- 🗓️ **Date:** 2025-03-25
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** FALCONEye: a training-free VLM+LLM video agent that searches hour-long videos guided by calibrated answer confidence, plus the FALCON-Bench answer-search benchmark.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Finding information in hour-long videos is a challenging task even for top-performing Vision Language Models (VLMs), as encoding visual content quickly exceeds available context windows. To tackle this challenge, we present FALCONEye, a novel video agent based on a training-free, model-agnostic meta-architecture composed of a VLM and a Large Language Model (LLM). FALCONEye answers open-ended questions using an exploration-based search algorithm guided by calibrated confidence from the VLM's answers. We also introduce the FALCON-Bench benchmark, extending Question Answering problem to Video Answer Search-requiring models to return both the answer and its supporting temporal window for open-ended questions in hour-long videos. With just a 7B VLM and a lightweight LLM, FALCONEye outscores all open-source 7B VLMs and comparable agents in FALCON-Bench. It further demonstrates its generalization capability in MLVU benchmark with shorter videos and different tasks, surpassing GPT-4o on single-detail tasks while slashing inference cost by roughly an order of magnitude.
     </details>
 
 ### Search-Augmented Generation Agents
@@ -1729,7 +3094,59 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     We introduce GenAgent, unifying visual understanding and generation through an agentic multimodal model. Unlike unified models that face expensive training costs and understanding-generation trade-offs, GenAgent decouples these capabilities through an agentic framework: understanding is handled by the multimodal model itself, while generation is achieved by treating image generation models as invokable tools. Crucially, unlike existing modular systems constrained by static pipelines, this design enables autonomous multi-turn interactions where the agent generates multimodal chains-of-thought encompassing reasoning, tool invocation, judgment, and reflection to iteratively refine outputs. We employ a two-stage training strategy: first, cold-start with supervised fine-tuning on high-quality tool invocation and reflection data to bootstrap agent behaviors; second, end-to-end agentic reinforcement learning combining pointwise rewards (final image quality) and pairwise rewards (reflection accuracy), with trajectory resampling for enhanced multi-turn exploration. GenAgent significantly boosts base generator(FLUX.1-dev) performance on GenEval++ (+23.6%) and WISE (+14%). Beyond performance gains, our framework demonstrates three key properties: 1) cross-tool generalization to generators with varying capabilities, 2) test-time scaling with consistent improvements across interaction rounds, and 3) task-adaptive reasoning that automatically adjusts to different tasks. Our code will be available at \href{this https URL}{this url}.
     </details>
 
+🔹 [Open Multimodal Retrieval-Augmented Factual Image Generation](https://arxiv.org/abs/2510.22521)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2510.22521)
+- 🌐 **Project Page:** [Link](https://tyangjn.github.io/orig.github.io/)
+- 👤 **Authors:** Yang Tian, Fan Liu, Jingyuan Zhang, Wei Bi, Yupeng Hu, Liqiang Nie
+- 🗓️ **Date:** 2025-10-26
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** ORIG: an agentic open multimodal retrieval-augmented framework for factual image generation that iteratively gathers and filters web evidence before generating.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Large Multimodal Models (LMMs) have achieved remarkable progress in generating photorealistic and prompt-aligned images, but they often produce outputs that contradict verifiable knowledge, especially when prompts involve fine-grained attributes or time-sensitive events. Conventional retrieval-augmented approaches attempt to address this issue by introducing external information, yet they are fundamentally incapable of grounding generation in accurate and evolving knowledge due to their reliance on static sources and shallow evidence integration. To bridge this gap, we introduce ORIG, an agentic open multimodal retrieval-augmented framework for Factual Image Generation (FIG), a new task that requires both visual realism and factual grounding. ORIG iteratively retrieves and filters multimodal evidence from the web and incrementally integrates the refined knowledge into enriched prompts to guide generation. To support systematic evaluation, we build FIG-Eval, a benchmark spanning ten categories across perceptual, compositional, and temporal dimensions. Experiments demonstrate that ORIG substantially improves factual consistency and overall image quality over strong baselines, highlighting the potential of open multimodal retrieval for factual image generation.
+    </details>
+
+🔹 [World-To-Image: Grounding Text-to-Image Generation with Agent-Driven World Knowledge](https://arxiv.org/abs/2510.04201)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2510.04201)
+- 💻 **Official Code:** [World-To-Image](https://github.com/mhson-kyle/World-To-Image) [![Stars](https://img.shields.io/github/stars/mhson-kyle/World-To-Image?style=social)](https://github.com/mhson-kyle/World-To-Image)
+- 👤 **Authors:** Moo Hyun Son, Jintaek Oh, Sun Bin Mun, Jaechul Roh, Sehyun Choi
+- 🗓️ **Date:** 2025-10-05
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** World-To-Image: an agent that searches the web for images of concepts unknown to the T2I model and optimizes a multimodal prompt for accurate generation.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    While text-to-image (T2I) models can synthesize high-quality images, their performance degrades significantly when prompted with novel or out-of-distribution (OOD) entities due to inherent knowledge cutoffs. We introduce World-To-Image, a novel framework that bridges this gap by empowering T2I generation with agent-driven world knowledge. We design an agent that dynamically searches the web to retrieve images for concepts unknown to the base model. This information is then used to perform multimodal prompt optimization, steering powerful generative backbones toward an accurate synthesis. Critically, our evaluation goes beyond traditional metrics, utilizing modern assessments like LLMGrader and ImageReward to measure true semantic fidelity. Our experiments show that World-To-Image substantially outperforms state-of-the-art methods in both semantic alignment and visual aesthetics, achieving +8.1% improvement in accuracy-to-prompt on our curated NICE benchmark. Our framework achieves these results with high efficiency in less than three iterations, paving the way for T2I systems that can better reflect the ever-changing real world. Our demo code is available here\footnote{https://github.com/mhson-kyle/World-To-Image}.
+    </details>
+
 ### Search-Augmented Perception
+
+🔹 [EviRover: Reinforcing Agentic Perception Beyond a Glance](https://arxiv.org/abs/2609.40230)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2609.40230)
+- 💻 **Official Code:** [evirover](https://github.com/kxfan2002/evirover) [![Stars](https://img.shields.io/github/stars/kxfan2002/evirover?style=social)](https://github.com/kxfan2002/evirover)
+- 👤 **Authors:** Kaixuan Fan, Kaituo Feng, Tianshuo Peng, Yilei Jiang, Manyuan Zhang, Junke Wang, Xiangyu Yue
+- 🗓️ **Date:** 2026-09-30
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** EviRover: treats perception under insufficient evidence as an agentic process (zooming, searching), with two data pipelines and RL to look beyond a single glance.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Visual perception is conventionally formulated as a one-shot prediction from a single glance at the image, under the assumption that the image content and the model's parametric knowledge suffice to resolve the query. This assumption often fails in real-world scenarios that hinge on fine-grained visual details or require knowledge-intensive and up-to-date information. We term such cases perception under insufficient evidence and formulate perception as an agentic process that can obtain information beyond a single glance. To address the absence of data for this setting, we design two dedicated data generation pipelines, yielding EviRover-SFT-5K and EviRover-RL-12K for training. We further construct EviLens, a human-verified benchmark comprising 688 instances across five perception categories. Building on these data, we present EviRover, to our knowledge the first perception agent explicitly trained to resolve perceptual queries through interaction, using supervised fine-tuning followed by agentic reinforcement learning. Experiments show that the 4B EviRover outperforms its backbone by 30 points on average on EviLens, reaching performance comparable to advanced proprietary models. The gains transfer beyond EviLens to WebEyes, conventional perception benchmarks, and general multimodal benchmarks, including a 15-point improvement on BrowseComp-VL. All code, models, and data are released.
+    </details>
+
+🔹 [REVERSE: Reinforcing Evidence Verification and Search for Agentic Image geo-localization](https://arxiv.org/abs/2605.26861)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2605.26861)
+- 💻 **Official Code:** [REVERSE](https://github.com/yonglleee/REVERSE) [![Stars](https://img.shields.io/github/stars/yonglleee/REVERSE?style=social)](https://github.com/yonglleee/REVERSE)
+- 👤 **Authors:** Yong Li, Furong Jia, Dacheng Yin, Kang Rong, Fengyun Rao, Jing Lyu, Fan Zhang
+- 🗓️ **Date:** 2026-05-26
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** REVERSE: RL for agentic image geo-localization that supervises where to look, how to query and how to filter noisy search results, not only the final location.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Image geo-localization aims to determine where a photograph was taken, a task that often requires more than recognizing visible landmarks. Human experts typically solve it through an iterative workflow: they inspect informative regions, form location hypotheses, seek external evidence, and revise their judgments as new clues appear. Existing methods only partially capture this process: direct prediction methods bypass evidence acquisition altogether, while retrieval-augmented methods introduce external evidence but usually provide limited supervision on the intermediate decisions of where to search, how to query, and how to filter noisy results. We present REVERSE, a framework that reinforces the interplay between evidence search and verification to enable multi-turn agentic reasoning. REVERSE teaches three intermediate decisions: where to look, what to query, and what evidence to trust. To support this, we construct tool-grounded trajectories with annotated region selections, search observations, and geo-informative evidence labels, and introduce process rewards for visual grounding, query utility, and evidence discrimination. An offline search cache makes retrieval observations stable and reusable during reinforcement learning, enabling dense supervision over noisy search results. With a 4B model, REVERSE outperforms strong retrieval-augmented baselines and rivals substantially larger models on Im2GPS3k and YFCC4k. Code is available at https://github.com/yonglleee/REVERSE.
+    </details>
 
 🔹 [From Web to Pixels: Bringing Agentic Search into Visual Perception](https://arxiv.org/abs/2605.12497)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2605.12497)
@@ -1744,6 +3161,31 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     Visual perception connects high-level semantic understanding to pixel-level perception, but most existing settings assume that the decisive evidence for identifying a target is already in the image or frozen model knowledge. We study a more practical yet harder open-world case where a visible object must first be resolved from external facts, recent events, long-tail entities, or multi-hop relations before it can be localized. We formalize this challenge as Perception Deep Research and introduce WebEye, an object-anchored benchmark with verifiable evidence, knowledge-intensive queries, precise box/mask annotations, and three task views: Search-based Grounding, Search-based Segmentation, and Search-based VQA. WebEyes contains 120 images, 473 annotated object instances, 645 unique QA pairs, and 1,927 task samples. We further propose Pixel-Searcher, an agentic search-to-pixel workflow that resolves hidden target identities and binds them to boxes, masks, or grounded answers. Experiments show that Pixel-Searcher achieves the strongest open-source performance across all three task views, while failures mainly arise from evidence acquisition, identity resolution, and visual instance binding.
     </details>
 
+🔹 [GeoSearch: Augmenting Worldwide Geolocalization with Web-Scale Reverse Image Search and Image Matching](https://arxiv.org/abs/2604.25390)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2604.25390)
+- 💻 **Official Code:** [GeoSearch](https://github.com/tungduong0708/GeoSearch) [![Stars](https://img.shields.io/github/stars/tungduong0708/GeoSearch?style=social)](https://github.com/tungduong0708/GeoSearch)
+- 👤 **Authors:** Tung-Duong Le-Duc, Hoang-Quoc Nguyen-Son, Minh-Son Dao
+- 🗓️ **Date:** 2026-04-28
+- 📑 **Publisher:** SIGIR 2026
+- 💡 **TL;DR:** GeoSearch: adds web-scale reverse image search and image matching to RAG-based geolocalization, so the LMM can reason about places absent from the reference database.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Worldwide image geolocalization, which aims to predict the GPS coordinates of any image on Earth, remains challenging due to global visual diversity. Recent generative approaches based on Retrieval-Augmented Generation (RAG) and Large Multimodal Models (LMMs) leverage candidates retrieved from fixed databases for reasoning, but often struggle with scenes that are absent from the reference set. In this work, we propose GeoSearch, an open-world geolocation framework that integrates web-scale reverse image search into the RAG pipeline. GeoSearch augments LMM prompts with database-retrieved coordinates and textual evidence extracted from web pages. To mitigate noise from irrelevant content, we introduce a two-layer filtering mechanism consisting of image matching, followed by confidence-based gating. Experiments on standard benchmarks Im2GPS3k and YFCC4k demonstrate the superiority of GeoSearch under leakage-aware evaluation. Our code and data are publicly available to support reproducibility.
+    </details>
+
+🔹 [SpotAgent: Grounding Visual Geo-localization in Large Vision-Language Models through Agentic Reasoning](https://arxiv.org/abs/2602.09463)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2602.09463)
+- 👤 **Authors:** Furong Jia, Ling Dai, Wenjin Deng, Fan Zhang, Chen Hu, Daxin Jiang, Yu Liu
+- 🗓️ **Date:** 2026-02-10
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** SpotAgent: formalizes geo-localization as agentic reasoning that pairs visual interpretation with tool-assisted verification for sparse, ambiguous visual cues.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Large Vision-Language Models (LVLMs) have demonstrated strong reasoning capabilities in geo-localization, yet they often struggle in real-world scenarios where visual cues are sparse, long-tailed, and highly ambiguous. Previous approaches, bound by internal knowledge, often fail to provide verifiable results, yielding confident but ungrounded predictions when faced with confounded evidence. To address these challenges, we propose SpotAgent, a framework that formalizes geo-localization into an agentic reasoning process that leverages expert-level reasoning to synergize visual interpretation with tool-assisted verification. SpotAgent actively explores and verifies visual cues by leveraging external tools (e.g., web search, maps) through a ReAct diagram. We introduce a 3-stage post-training pipeline starting with a Supervised Fine-Tuning (SFT) stage for basic alignment, followed by an Agentic Cold Start phase utilizing high-quality trajectories synthesized via a Multi-Agent framework, aiming to instill tool-calling expertise. Subsequently, the model's reasoning capabilities are refined through Reinforcement Learning. We propose a Spatially-Aware Dynamic Filtering strategy to enhance the efficiency of the RL stage by prioritizing learnable samples based on spatial difficulty. Extensive experiments on standard benchmarks demonstrate that SpotAgent achieves state-of-the-art performance, effectively mitigating hallucinations while delivering precise and verifiable geo-localization.
+    </details>
+
 🔹 [Seg-ReSearch: Segmentation with Interleaved Reasoning and External Search](https://arxiv.org/abs/2602.04454)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2602.04454)
 - 💻 **Official Code:** [Seg-ReSearch](https://github.com/iSEE-Laboratory/Seg-ReSearch) [![Stars](https://img.shields.io/github/stars/iSEE-Laboratory/Seg-ReSearch?style=social)](https://github.com/iSEE-Laboratory/Seg-ReSearch)
@@ -1755,6 +3197,31 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     <details>
     <summary>Expand</summary>
     Segmentation based on language has been a popular topic in computer vision. While recent advances in multimodal large language models (MLLMs) have endowed segmentation systems with reasoning capabilities, these efforts remain confined by the frozen internal knowledge of MLLMs, which limits their potential for real-world scenarios that involve up-to-date information or domain-specific concepts. In this work, we propose Seg-ReSearch, a novel segmentation paradigm that overcomes the knowledge bottleneck of existing approaches. By enabling interleaved reasoning and external search, Seg-ReSearch empowers segmentation systems to handle dynamic, open-world queries that extend beyond the frozen knowledge of MLLMs. To effectively train this capability, we introduce a hierarchical reward design that harmonizes initial guidance with progressive incentives, mitigating the dilemma between sparse outcome signals and rigid step-wise supervision. For evaluation, we construct OK-VOS, a challenging benchmark that explicitly requires outside knowledge for video object segmentation. Experiments on OK-VOS and two existing reasoning segmentation benchmarks demonstrate that our Seg-ReSearch improves state-of-the-art approaches by a substantial margin. Code and data will be released at this https URL.
+    </details>
+
+🔹 [Thinking with Map: Reinforced Parallel Map-Augmented Agent for Geolocalization](https://arxiv.org/abs/2601.05432)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2601.05432)
+- 🌐 **Project Page:** [Link](https://amap-ml.github.io/Thinking-with-Map)
+- 👤 **Authors:** Yuxiang Ji, Yong Wang, Ziyu Ma, Yiming Hu, Hailang Huang, Xuecai Hu, Guanhua Chen, Liaoni Wu, Xiangxiang Chu
+- 🗓️ **Date:** 2026-01-08
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Thinking with Map: an agent-in-the-map loop for geolocalization that queries map tools, trained with agentic RL and boosted by parallel test-time scaling.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    The image geolocalization task aims to predict the location where an image was taken anywhere on Earth using visual clues. Existing large vision-language model (LVLM) approaches leverage world knowledge, chain-of-thought reasoning, and agentic capabilities, but overlook a common strategy used by humans -- using maps. In this work, we first equip the model Thinking with Map ability and formulate it as an agent-in-the-map loop. We develop a two-stage optimization scheme for it, including agentic reinforcement learning (RL) followed by parallel test-time scaling (TTS). The RL strengthens the agentic capability of model to improve sampling efficiency, and the parallel TTS enables the model to explore multiple candidate paths before making the final prediction, which is crucial for geolocalization. To evaluate our method on up-to-date and in-the-wild images, we further present MAPBench, a comprehensive geolocalization training and evaluation benchmark composed entirely of real-world images. Experimental results show that our method outperforms existing open- and closed-source models on most metrics, specifically improving Acc@500m from 8.0% to 22.1% compared to Gemini-3-Pro with Google Search/Map grounded mode.
+    </details>
+
+🔹 [GEO-Detective: Unveiling Location Privacy Risks in Images with LLM Agents](https://arxiv.org/abs/2511.22441)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2511.22441)
+- 👤 **Authors:** Xinyu Zhang, Yixin Wu, Boyang Zhang, Chenhao Lin, Chao Shen, Michael Backes, Yang Zhang
+- 🗓️ **Date:** 2025-11-27
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Geo-Detective: a geolocation agent with reverse image search and other tools that adapts its strategy to image difficulty, exposing location-privacy risks in shared photos.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Images shared on social media often expose geographic cues. While early geolocation methods required expert effort and lacked generalization, the rise of Large Vision Language Models (LVLMs) now enables accurate geolocation even for ordinary users. However, existing approaches are not optimized for this task. To explore the full potential and associated privacy risks, we present Geo-Detective, an agent that mimics human reasoning and tool use for image geolocation inference. It follows a procedure with four steps that adaptively selects strategies based on image difficulty and is equipped with specialized tools such as visual reverse search, which emulates how humans gather external geographic clues. Experimental results show that GEO-Detective outperforms baseline large vision language models (LVLMs) overall, particularly on images lacking visible geographic features. In country level geolocation tasks, it achieves an improvement of over 11.1% compared to baseline LLMs, and even at finer grained levels, it still provides around a 5.2% performance gain. Meanwhile, when equipped with external clues, GEO-Detective becomes more likely to produce accurate predictions, reducing the "unknown" prediction rate by more than 50.6%. We further explore multiple defense strategies and find that Geo-Detective exhibits stronger robustness, highlighting the need for more effective privacy safeguards.
     </details>
 
 🔹 [GeoVista: Web-Augmented Agentic Visual Reasoning for Geolocalization](https://arxiv.org/abs/2511.15705)
@@ -1785,6 +3252,108 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     Deep research agents are increasingly capable of searching the open web and synthesizing evidence, yet they remain poorly suited to controllable report generation in multimodal deep research. This task requires agents to handle interleaved textual and visual inputs, gather multimodal evidence through multi-step web search, and deliver comprehensive illustrated reports under user-specified requirements. Existing systems face two limitations. During reasoning, they often underuse images discovered along the search trajectory; during generation, they tend to produce fixed-form answers with limited control over report granularity, multimodal composition, and evidence grounding. We introduce MIRA, a Multimodal Illustrated Deep Research Agent for controllable reports. MIRA integrates textual and visual evidence throughout research and writing. At its core, MIRA-Harness translates user requirements into generation contracts and connects four stages: evidence collection, report submission, feedback-driven revision, and final delivery. Building on this harness, MIRA-Data constructs high-quality multi-hop multimodal research trajectories, and we post-train foundation models to operate within the workflow. Using Qwen3.6-35B-A3B, MIRA achieves state-of-the-art performance among open agents on 7 representative, established multimodal-search and deep-research-agent benchmarks, while producing user-aligned illustrated reports with traceable textual and visual evidence.
     </details>
 
+🔹 [Faithful Chart Generation for Multimodal Deep Research: Frame-Evidence Co-Adaptation](https://arxiv.org/abs/2610.00374)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2610.00374)
+- 👤 **Authors:** Yuxin Yue, Yingchen Zhang, Ruqing Zhang, Jiafeng Guo, Maarten de Rijke, Xueqi Cheng
+- 🗓️ **Date:** 2026-09-30
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** FECA: co-adapts chart frames and retrieved quantitative evidence so that charts in multimodal deep research reports stay numerically faithful to their sources.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Analytical charts in multimodal deep research encode quantitative claims, requiring every visualized value to be faithfully grounded in supporting evidence. Unlike retrieved images that mainly provide contextual information, charts require numerical fidelity: visualized values should not only match retrieved evidence quantitatively but also preserve its original meaning and scope. However, achieving such fidelity remains challenging because current systems usually construct visualization plans before knowing what quantitative evidence can actually be retrieved from the web. As a result, predefined plans may require entities, temporal ranges, or comparison dimensions that the retrieved evidence only partially supports. Existing approaches mainly address this issue through post-hoc verification after chart plans are fixed, enabling unsupported values to be identified but leaving the underlying visual frames unchanged. To address this challenge, we propose Frame-Evidence Co-Adaptation (FECA), an evidence-adaptive visual planning framework for multimodal deep research. Inspired by the bidirectional sensemaking process in Data-Frame Theory, FECA models chart generation as an iterative interaction between visual frames and retrieved evidence. Each visual frame is adaptive: the frame guides evidence acquisition, while retrieved evidence determines whether the frame should be accepted, revised, or dropped before rendering. By coupling visualization planning with evidence availability, FECA shifts chart generation from fixed-plan verification to adaptive evidence-grounded visual reasoning. Experiments on 100 real-world research topics show that FECA substantially improves numerical fidelity while preserving report quality and chart utility.
+    </details>
+
+🔹 [Wyvern: An Agentic Framework for Generating Grounded Multimodal Reports](https://arxiv.org/abs/2608.14446)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2608.14446)
+- 💻 **Official Code:** [wyvern](https://github.com/huawei-csl/wyvern) [![Stars](https://img.shields.io/github/stars/huawei-csl/wyvern?style=social)](https://github.com/huawei-csl/wyvern)
+- 👤 **Authors:** Beatrice Alessandra Motetti, Emilien Guandalino, Daniele Jahier Pagliari, Alessio Burrello, Lorenz K. Müller, Konstantin Berestizshevsky, Lukas Cavigelli
+- 🗓️ **Date:** 2026-08-14
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Wyvern: a multi-agent framework that generates grounded multimodal technical reports interleaving text, images and tables with supporting references.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    In the current artificial intelligence-driven innovation era, the pace of knowledge growth is accelerating, and is hard to keep up with. While generative models are increasingly used to synthesize content, they often lack in information grounding. To address these peculiarities of our time, we propose Wyvern, a multi-agent framework for the automated generation of grounded, multimodal technical reports. Wyvern allows for the generation of multimodal outputs, integrating images, tables, and text with supporting references in a unified report. Additionally, a particular focus is placed on the grounding of the content, with the implementation of a claims auto-revision stage. We conduct a human evaluation study to assess the quality of our proposed framework. The results show that the figures' informativeness is perceived as superior to that of a recent baseline in 87% of cases. Furthermore, Wyvern's reports are rated as more useful than those produced by three alternative methods in 63% to 100% of instances. We also carry out automatic evaluations showing that Wyvern gains up to 2.3$\times$ in citation recall and 1.6$\times$ in citation precision with respect to the baselines.
+    </details>
+
+🔹 [VIG-RL: Learning to Search and Insert for Verified Image Grounding](https://arxiv.org/abs/2607.28055)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2607.28055)
+- 👤 **Authors:** Qinhan Yu, Jun Guang, Chong Chen, Wentao Zhang
+- 🗓️ **Date:** 2026-07-30
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** VIG-RL: an RL-trained ReAct agent that decides when to search for real images and where to insert them, producing verified interleaved text-image responses.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    In knowledge-intensive scenarios, providing reliable interleaved text-image responses requires Verified Image Grounding (VIG): the precise integration of retrieved authentic visual evidence. Existing retrieval-augmented frameworks predominantly rely on decoupled, static pipelines, inherently failing to dynamically reason about when external knowledge is required and where visual assets should be contextually inserted. To bridge this gap, we propose VIG-RL, an autonomous agentic framework that formulates the search-selection-insertion workflow as an active decision-making process. Operating within a dynamic ReAct-style loop, VIG-RL is optimized via reinforcement learning, guided by a composite reward system that holistically evaluates the agent's step-by-step tool execution and final multimodal alignment. Extensive evaluations demonstrate that VIG-RL establishes a new state-of-the-art, significantly outperforming existing static baselines.
+    </details>
+
+🔹 [Towards Verifiable Multimodal Deep Research: A Multi-Agent Harness for Interleaved Report Generation](https://arxiv.org/abs/2605.29861)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2605.29861)
+- 💻 **Official Code:** [Ptah](https://github.com/SnowNation101/Ptah) [![Stars](https://img.shields.io/github/stars/SnowNation101/Ptah?style=social)](https://github.com/SnowNation101/Ptah)
+- 👤 **Authors:** Chenghao Zhang, Guanting Dong, Yufan Liu, Tong Zhao, Xiaoxi Li, Zhicheng Dou
+- 🗓️ **Date:** 2026-05-28
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Ptah: a multi-agent harness for verifiable interleaved report generation, from visual-aware planning and evidence collection to a rendered web report.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Large Language Models (LLMs) have advanced autonomous agents from deep search, which retrieves concise factual answers, to deep research, which synthesizes scattered evidence into long-form reports. However, verifiable multimodal deep research remains challenging due to open-ended synthesis without deterministic ground truth and the need to interleave textual arguments with visual evidence. We propose Ptah, a multi-agent harness for interleaved report generation. Ptah orchestrates the lifecycle from user query to rendered web report through planning, research, and writing stages, where specialized agents construct visual-aware plans, collect claim-grounded evidence, maintain source-aligned images in a Visual Working Memory, and compose reports through declarative multimodal tool use. A verifier agent serves as the harness's acceptance function, enforcing factual grounding, citation fidelity, and cross-modal consistency throughout the workflow. We further introduce PtahEval, an evaluation protocol that augments existing benchmarks with image-level and presentation-level assessments. Experiments on deep research benchmarks show that Ptah produces more reliable, visually informative, and usable human-facing multimodal reports than strong baselines. Our code is released at https://github.com/SnowNation101/Ptah
+    </details>
+
+🔹 [ViDR: Grounding Multimodal Deep Research Reports in Source Visual Evidence](https://arxiv.org/abs/2605.13034)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2605.13034)
+- 💻 **Official Code:** [PKU_MMDR](https://github.com/PKU-JX-LAB/PKU_MMDR) [![Stars](https://img.shields.io/github/stars/PKU-JX-LAB/PKU_MMDR?style=social)](https://github.com/PKU-JX-LAB/PKU_MMDR)
+- 👤 **Authors:** Zhuofan Shi, Peilun Jia, Baoqin Sun, Haiyang Shen, Sixiong Xie, Yun Ma, Xiang Jing
+- 🗓️ **Date:** 2026-05-13
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** ViDR: a multimodal deep research framework that grounds long reports in source figures, treating them as retrievable, routable and verifiable evidence objects.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Recent deep research systems have improved the ability of large language models to produce long, grounded reports through iterative retrieval and reasoning. However, most text-centered systems rely mainly on textual evidence, while multimodal systems often retrieve images only weakly or generate charts themselves, leaving source figures underused as evidence. We present ViDR, a multimodal deep research framework that grounds long-form reports in source figures. ViDR treats source figures as retrievable, interpretable, routable, and verifiable evidence objects, while still generating analytical charts when needed. It builds an evidence-indexed outline linking claims to textual and visual evidence, refines noisy web images into source-figure evidence atoms through context-aware filtering, outline-aware reranking, and VLM-based visual analysis, and generates each section with section-specific evidence. ViDR further validates visual references to reduce hallucinated or misplaced figures. We also introduce MMR Bench+, a benchmark for evaluating visual evidence use in deep research reports, covering source-figure retrieval, placement, interpretation, verifiability, and analytical chart generation. Experiments show that ViDR improves overall report quality, source-figure integration, and verifiability over strong commercial and open-source baselines. These results suggest that source visual evidence is important for multimodal deep research, as it strengthens evidential grounding, visual support, and report verifiability.
+    </details>
+
+🔹 [PresentAgent-2: Towards Generalist Multimodal Presentation Agents](https://arxiv.org/abs/2605.11363)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2605.11363)
+- 💻 **Official Code:** [PresentAgent-2](https://github.com/AIGeeksGroup/PresentAgent-2) [![Stars](https://img.shields.io/github/stars/AIGeeksGroup/PresentAgent-2?style=social)](https://github.com/AIGeeksGroup/PresentAgent-2)
+- 👤 **Authors:** Wei Wu, Ziyang Xu, Zeyu Zhang, Yang Zhao, Hao Tang
+- 🗓️ **Date:** 2026-05-12
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** PresentAgent-2: researches an open-ended query, gathers text, images, GIFs and videos, and generates slides, scripts and a presentation video.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Presentation generation is moving beyond static slide creation toward end-to-end presentation video generation with research grounding, multimodal media, and interactive delivery. We introduce PresentAgent-2, an agentic framework for generating presentation videos from user queries. Given an open-ended user query and a selected presentation mode, PresentAgent-2 first summarizes the query into a focused topic and performs deep research over presentation-friendly sources to collect multimodal resources, including relevant text, images, GIFs, and videos. It then constructs presentation slides, generates mode-specific scripts, and composes slides, audio, and dynamic media into a complete presentation video. PresentAgent-2 supports three independent presentation modes within a unified framework: Single Presentation, which generates a single-speaker narrated presentation video; Discussion, which creates a multi-speaker presentation with structured speaker roles, such as for asking guiding questions, explaining concepts, clarifying details, and summarizing key points; and Interaction, which independently supports answering audience questions grounded in the generated slides, scripts, retrieved evidence, and presentation context. To evaluate these capabilities, we build a multimodal presentation benchmark covering single presentation, discussion, and interaction scenarios, with task-specific evaluation criteria for content quality, media relevance, dynamic media use, dialogue naturalness, and interaction grounding. Overall, PresentAgent-2 extends presentation generation from document-dependent slide creation to query-driven, research-grounded presentation video generation with multimodal media, dialogue, and interaction. Code: https://github.com/AIGeeksGroup/PresentAgent-2. Website: https://aigeeksgroup.github.io/PresentAgent-2.
+    </details>
+
+🔹 [CogGen: A Cognitively Inspired Recursive Framework for Deep Research Report Generation](https://arxiv.org/abs/2604.17072)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2604.17072)
+- 💻 **Official Code:** [CogGen](https://github.com/NJUNLP/CogGen) [![Stars](https://img.shields.io/github/stars/NJUNLP/CogGen?style=social)](https://github.com/NJUNLP/CogGen)
+- 👤 **Authors:** Kuo Tian, Pengfei Sun, Zhen Wu, Junran Ding, Xinyu Dai
+- 🗓️ **Date:** 2026-04-18
+- 📑 **Publisher:** Findings of ACL 2026
+- 💡 **TL;DR:** CogGen: a cognitively inspired hierarchical recursive framework for deep research report generation that allows global restructuring and multimodal fusion.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    The autonomous synthesis of deep research reports represents a critical frontier for Large Language Models (LLMs), demanding sophisticated information orchestration and non-linear narrative logic. Current approaches rely on rigid predefined linear workflows, which cause error accumulation, preclude global restructuring from subsequent insights, and ultimately limit in-depth multimodal fusion and report quality. We propose CogGen, a Cognitively inspired recursive framework for deep research report Generation. Leveraging a Hierarchical Recursive Architecture to simulate cognitive writing, CogGen enables flexible planning and global restructuring. To extend this recursivity to multimodal content, we introduce Abstract Visual Representation (AVR): a concise intent-driven language that iteratively refines visual-text layouts without pixel-level regeneration overhead. We further present CLEF, a Cognitive Load Evaluation Framework, and curate a new benchmark from Our World in Data (OWID). Extensive experiments show CogGen achieves state-of-the-art results among open-source systems, generating reports comparable to professional analysts' outputs and surpassing Gemini Deep Research. Our code and dataset are available at https://github.com/NJUNLP/CogGen.
+    </details>
+
+🔹 [Deep-Reporter: Deep Research for Grounded Multimodal Long-Form Generation](https://arxiv.org/abs/2604.10741)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2604.10741)
+- 💻 **Official Code:** [Deep-Report](https://github.com/fangda-ye/Deep-Report) [![Stars](https://img.shields.io/github/stars/fangda-ye/Deep-Report?style=social)](https://github.com/fangda-ye/Deep-Report)
+- 👤 **Authors:** Fangda Ye, Zhifei Xie, Yuxin Hu, Yihang Yin, Shurui Huang, Shikai Dong, Jianzhu Bao, Shuicheng Yan
+- 🗓️ **Date:** 2026-04-12
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Deep-Reporter: a unified agentic framework for grounded multimodal long-form generation, with multimodal search and filtering plus checklist-guided incremental synthesis.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Recent agentic search frameworks enable deep research via iterative planning and retrieval, reducing hallucinations and enhancing factual grounding. However, they remain text-centric, overlooking the multimodal evidence that characterizes real-world expert reports. We introduce a pressing task: multimodal long-form generation. Accordingly, we propose Deep-Reporter, a unified agentic framework for grounded multimodal long-form generation. It orchestrates: (i) Agentic Multimodal Search and Filtering to retrieve and filter textual passages and information-dense visuals; (ii) Checklist-Guided Incremental Synthesis to ensure coherent image-text integration and optimal citation placement; and (iii) Recurrent Context Management to balance long-range coherence with local fluency. We develop a rigorous curation pipeline producing 8K high-quality agentic traces for model optimization. We further introduce M2LongBench, a comprehensive testbed comprising 247 research tasks across 9 domains and a stable multimodal sandbox. Extensive experiments demonstrate that long-form multimodal generation is a challenging task, especially in multimodal selection and integration, and effective post-training can bridge the gap.
+    </details>
+
 🔹 [Chart Deep Research in LVLMs via Parallel Relative Policy Optimization](https://arxiv.org/abs/2603.06677)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2603.06677)
 - 👤 **Authors:** Jiajin Tang, Gaoyang, Wenjie Wang, Sibei Yang, Xing Chen
@@ -1812,6 +3381,43 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
 
 ### Memory and Context Management
 
+🔹 [MM-ContextFold: Context Folding for Multimodal Agentic Retrieval](https://arxiv.org/abs/2609.23121)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2609.23121)
+- 💻 **Official Code:** [MM26-MMContextFold](https://github.com/iLearn-Lab/MM26-MMContextFold) [![Stars](https://img.shields.io/github/stars/iLearn-Lab/MM26-MMContextFold?style=social)](https://github.com/iLearn-Lab/MM26-MMContextFold)
+- 👤 **Authors:** Yang Tian, Fan Liu, Jingyuan Zhang, Zhenyang Li, Yupeng Hu, Liqiang Nie
+- 🗓️ **Date:** 2026-09-19
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** MM-ContextFold: context folding for multimodal agentic retrieval that compresses token-heavy visual content in the interaction history, based on a study of about 10k trajectories.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Multimodal Agentic Retrieval (MAR) requires agents to solve complex information-seeking tasks by iteratively invoking external tools. Typical frameworks such as ReAct maintain raw multimodal inputs and the accumulating interaction history in a single, ever-growing context, leading to the context explosion problem. While existing methods alleviate this issue by compressing redundant text, effective strategies for managing token-intensive visual content remain largely underexplored. To address this gap, we first conduct a systematic empirical study of approximately 10,000 trajectories. The results show that as visual cues are progressively extracted through external tools and textualized into the context, raw images become increasingly redundant. Continued image retention is associated with higher output entropy and can even degrade task accuracy. Motivated by these findings, we propose MM-ContextFold, a training-free framework that loads raw images only when needed. It maintains a persistent, text-only main context for high-level planning and spawns ephemeral branch contexts for image-dependent subtasks. Within each branch, the agent loads the relevant images, completes the subtask, and folds the result back into the main context as a concise textual summary; the images and branch trace are then discarded. Experiments on seven MAR benchmarks across five backbone models show that MM-ContextFold improves average accuracy by 6.3 percentage points over ReAct while reducing the working context length by 27.5%.
+    </details>
+
+🔹 [GraMRAG: Orchestrating Multi-Agent Multi-Step Reasoning via Graph Memory with Reinforcement Learning](https://arxiv.org/abs/2609.14066)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2609.14066)
+- 👤 **Authors:** Zhongyu Wang
+- 🗓️ **Date:** 2026-09-12
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** GraMRAG: a multi-agent multimodal RAG framework with a dynamic multimodal memory graph and multi-scale entity cropping, trained with RL for multi-step reasoning.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Although existing multi-agent Retrieval-Augmented Generation (RAG) systems have demonstrated promise on complex multimodal reasoning tasks, they remain fundamentally limited in reasoning depth and memory structure, suffering from inadequate retrieval and state blindness when answering knowledge-intensive questions. To address these limitations, we propose GraMRAG, a graph memory-guided multi-agent RAG framework that integrates a dynamic multimodal memory graph to enable stable, multi-step multimodal reasoning. We introduce a vision-text bridged reasoning paradigm that unifies multi-scale entity cropping with a ReAct-style visual toolchain, enhancing the long-horizon cross-modal reasoning capability. We further construct a multimodal memory graph that formalizes agent reasoning as a dynamic directed acyclic graph (DAG), explicitly modeling action-observation dependencies to mitigate state blindness and suppress redundant retrieval. Moreover, we propose Topology-Aware Policy Optimization (TAPO) that leverages graph topology for critical path identification and targeted node pruning, enabling fine-grained credit assignment across multi-step reasoning trajectories. Extensive experiments on challenging multimodal benchmarks demonstrate that our approach consistently outperforms existing baselines and achieves state-of-the-art performance on complex long-horizon reasoning tasks.
+    </details>
+
+🔹 [PhotoCraft: Agentic Reasoning with Hierarchical Self-Evolving Memory for Deep Image Search](https://arxiv.org/abs/2606.03099)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2606.03099)
+- 👤 **Authors:** Kailin Lyu, Zhiqiang Yuan, Jianwei He, Qiwei Yan, Xuanbo Su, Nanxing Hu, Yang Liu, Ce Hao, Shengqian Qin, Lianyu Hu, Jinchao Zhang, Jie Zhou
+- 🗓️ **Date:** 2026-06-02
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** PhotoCraft: a training-free photo-search agent with working, episodic and semantic memory to keep long-horizon context and transfer experience across deep image search tasks.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Deep Image Search requires multi-step reasoning over rich contextual cues, such as time, location, and event relations. However, most existing LLM-based agents are stateless and reactive, lacking persistent memory to maintain long-horizon context or transfer experience across tasks, which often leads to execution drift and experience isolation. To address these limitations, we propose PhotoCraft, a training-free, hierarchical memory system for photo-search agents. Inspired by human cognition, PhotoCraft equips MLLMs with working, episodic, and semantic memory, which are dynamically invoked during reasoning to preserve logical consistency and knowledge transferability throughout multi-step reasoning and answer generation. Extensive experiments on DISBench demonstrate that PhotoCraft consistently improves context-aware retrieval across diverse MLLM backbones, achieving gains of up to 18.5% and effectively mitigating key bottlenecks in memoryless deep image search, offering a practical path toward reliable and generalizable multimodal search agents.
+    </details>
+
 🔹 [LongSeeker: Elastic Context Orchestration for Long-Horizon Search Agents](https://arxiv.org/abs/2605.05191)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2605.05191)
 - 👤 **Authors:** Yijun Lu, Rui Ye, Yuwen Du, Jiajun Wang, Songhua Liu, Siheng Chen
@@ -1834,6 +3440,32 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     <details>
     <summary>Expand</summary>
     Reasoning models think in long, unstructured streams with no mechanism for compressing or organizing their own intermediate state. We introduce MEMENTO: a method that teaches models to segment reasoning into blocks, compress each block into a memento, i.e., a dense state summary, and reason forward by attending only to mementos, reducing context, KV cache, and compute. To train MEMENTO models, we release OpenMementos, a public dataset of 228K reasoning traces derived from OpenThoughts-v3, segmented and annotated with intermediate summaries. We show that a two-stage SFT recipe on OpenMementos is effective across different model families (Qwen3, Phi-4, Olmo 3) and scales (8B--32B parameters). Trained models maintain strong accuracy on math, science, and coding benchmarks while achieving ${\sim}2.5\times$ peak KV cache reduction. We extend vLLM to support our inference method, achieving ${\sim}1.75\times$ throughput improvement while also enabling us to perform RL and further improve accuracy. Finally, we identify a dual information stream: information from each reasoning block is carried both by the memento text and by the corresponding KV states, which retain implicit information from the original block. Removing this channel drops accuracy by 15 pp on AIME24.
+    </details>
+
+🔹 [MuSEAgent: A Multimodal Reasoning Agent with Stateful Experiences](https://arxiv.org/abs/2603.27813)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2603.27813)
+- 💻 **Official Code:** [MuSEAgent](https://github.com/DeepExperience/MuSEAgent) [![Stars](https://img.shields.io/github/stars/DeepExperience/MuSEAgent?style=social)](https://github.com/DeepExperience/MuSEAgent)
+- 👤 **Authors:** Shijian Wang, Jiarui Jin, Runhao Fu, Zexuan Yan, Xingjian Wang, Mengkang Hu, Eric Wang, Xiaoxi Li, Kangning Zhang, Li Yao, Wenxiang Jiao, Xuelian Cheng, Yuan Lu, Zongyuan Ge
+- 🗓️ **Date:** 2026-03-29
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** MuSEAgent: a multimodal research agent that abstracts past interactions into atomic stateful experiences via hindsight reasoning and retrieves them to guide decisions.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Research agents have recently achieved significant progress in information seeking and synthesis across heterogeneous textual and visual sources. In this paper, we introduce MuSEAgent, a multimodal reasoning agent that enhances decision-making by extending the capabilities of research agents to discover and leverage stateful experiences. Rather than relying on trajectory-level retrieval, we propose a stateful experience learning paradigm that abstracts interaction data into atomic decision experiences through hindsight reasoning. These experiences are organized into a quality-filtered experience bank that supports policy-driven experience retrieval at inference time. Specifically, MuSEAgent enables adaptive experience exploitation through complementary wide- and deep-search strategies, allowing the agent to dynamically retrieve multimodal guidance across diverse compositional semantic viewpoints. Extensive experiments demonstrate that MuSEAgent consistently outperforms strong trajectory-level experience retrieval baselines on both fine-grained visual perception and complex multimodal reasoning tasks. These results validate the effectiveness of stateful experience modeling in improving multimodal agent reasoning.
+    </details>
+
+🔹 [VimRAG: Navigating Massive Visual Context in Retrieval-Augmented Generation via Multimodal Memory Graph](https://arxiv.org/abs/2602.12735)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2602.12735)
+- 💻 **Official Code:** [VRAG](https://github.com/Alibaba-NLP/VRAG) [![Stars](https://img.shields.io/github/stars/Alibaba-NLP/VRAG?style=social)](https://github.com/Alibaba-NLP/VRAG)
+- 👤 **Authors:** Qiuchen Wang, Shihang Wang, Yu Zeng, Qiang Zhang, Fanrui Zhang, Zhuoning Guo, Bosi Zhang, Wenxuan Huang, Lin Chen, Zehui Chen, Pengjun Xie, Ruixue Ding
+- 🗓️ **Date:** 2026-02-13
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** VimRAG: models multimodal RAG reasoning (text, images, video) as a dynamic graph memory instead of a linear history, to handle token-heavy, information-sparse visual context.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Effectively retrieving, reasoning, and understanding multimodal information remains a critical challenge for agentic systems. Traditional Retrieval-augmented Generation (RAG) methods rely on linear interaction histories, which struggle to handle long-context tasks, especially those involving information-sparse yet token-heavy visual data in iterative reasoning scenarios. To bridge this gap, we introduce VimRAG, a framework tailored for multimodal Retrieval-augmented Reasoning across text, images, and videos. Inspired by our systematic study, we model the reasoning process as a dynamic directed acyclic graph that structures the agent states and retrieved multimodal evidence. Building upon this structured memory, we introduce a Graph-Modulated Visual Memory Encoding mechanism, with which the significance of memory nodes is evaluated via their topological position, allowing the model to dynamically allocate high-resolution tokens to pivotal evidence while compressing or discarding trivial clues. To implement this paradigm, we propose a Graph-Guided Policy Optimization strategy. This strategy disentangles step-wise validity from trajectory-level rewards by pruning memory nodes associated with redundant actions, thereby facilitating fine-grained credit assignment. Extensive experiments demonstrate that VimRAG consistently achieves state-of-the-art performance on diverse multimodal RAG benchmarks. The code is available at https://github.com/Alibaba-NLP/VRAG.
     </details>
 
 🔹 [MemEvolve: Meta-Evolution of Agent Memory Systems](https://arxiv.org/abs/2512.18746)
@@ -1947,6 +3579,19 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
 
 ### Industry Systems and Model Cards
 
+🔹 [Pistis Technical Report](https://arxiv.org/abs/2609.28554)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2609.28554)
+- 🌐 **Project Page:** [Link](https://pististeam.github.io/)
+- 👤 **Authors:** Heyun Chen, Xiaohan Lan, Jiaxi Li, Zhilin Lu, Qi She, Weiwen Xu, Fei Yu, Yujie Zhong, Jinghuan Chen, Zijian Feng, Siyu Jiao, Yiheng Lin, Xinhao Wang, Sihan Yang, Jieyu You, Changbin Zhang, Hengyu Zhang, Xudong Zhang, Yunqing Zhao, Shuai Zheng
+- 🗓️ **Date:** 2026-09-23
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Pistis: 27B and 9B MLLMs post-trained with large-scale SFT and IDRL, which alternates on-policy distillation and RL within one training loop.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    We introduce the Pistis model family, comprising 27B- and 9B-parameter multimodal large language models built on Qwen3.6 and Qwen3.5, respectively, and developed through a general and scalable post-training framework. The framework first establishes a strong foundation through large-scale multimodal supervised fine-tuning (SFT). Building on this SFT foundation, we propose Interleaved Distillation and Reinforcement Learning (IDRL), a novel post-training paradigm that tightly integrates on-policy distillation and reinforcement learning within a single training loop. By alternating between the two objectives, rather than optimizing either in isolation or combining them in a static joint loss, IDRL enables more effective knowledge transfer, greater optimization stability, and more precise credit assignment for long-horizon agentic trajectories, leading to stronger performance while mitigating common capability trade-offs. At both model scales, the framework produces two specialized variants: Pistis-Thinking, designed to strengthen deep multimodal reasoning, and Pistis-Agentic, which additionally incorporates agentic trajectory data to support long-horizon planning, iterative reasoning, and tool use. Pistis-Agentic is particularly strong in multimodal search. Both scales outperform their corresponding base models. Beyond model-parameter optimization, we further introduce Pistis-Auto-Harnessing (PAH), a system-level method that automatically improves the agent's inference harness through iterative optimization. Experiments demonstrate that PAH enhances the model performance without updating the model parameters or increasing the interaction budget.
+    </details>
+
 🔹 [Seed1.8 Model Card: Towards Generalized Real-World Agency](https://arxiv.org/abs/2603.20633)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2603.20633)
 - 👤 **Authors:** Bytedance Seed
@@ -1973,6 +3618,68 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
 
 ### Other Related Work
 
+🔹 [RSIPO: Recursive Self-Improving Policy Optimization for Agentic Reinforcement Learning via Skill-Policy Co-Evolution](https://arxiv.org/abs/2610.15772)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2610.15772)
+- 👤 **Authors:** Fan Zhang, Hao Wu, Jinyang Wu, Hongyu Qu, Zheng Lian, Xiao Luo, Yefeng Zheng, Bo Zhang, Haoxuan Li, Pheng-Ann Heng
+- 🗓️ **Date:** 2026-10-11
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** RSIPO: agentic RL that co-evolves agent skills with the policy and uses them as privileged context for on-policy self-distillation, checking the reliability of teacher supervision.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Recent focus in agentic reinforcement learning (RL) seeks to improve credit assignment in long-horizon tasks. One promising direction combines reinforcement learning with verifiable rewards (RLVR) and on-policy self-distillation (OPSD), integrating trajectory-level advantages with dense token-level supervision. This line of work often conditions a teacher model on privileged context, such as agentic skills, to score tokens generated by the student policy. Despite their progress, they largely overlook the on-policy evolution of agentic skills and the reliability of teacher supervision. Towards this end, we introduce Recursive Self-Improving Policy Optimization (RSIPO), a self-evolving agentic RL framework that enables agentic skills and the policy model to co-evolve throughout the training process. Specifically, RSIPO enables the policy itself to extract skills from completed trajectories and explicitly optimizes its skill-generation capability through trajectory replay. It further employs empirical Bayes shrinkage to dynamically calibrate the student's trust in teacher scores, accounting for the fact that skill-enhanced teacher guidance can sometimes be less reliable. Experiments with Qwen-family models on embodied interaction and search-based agentic tasks demonstrate that RSIPO outperforms all the compared baseline approaches. With Qwen2.5-7B as the base model, RSIPO achieves an average success rate of 98.6% on ALFWorld, yielding absolute improvements of 2.5% and 17.4% over the second-best baseline and standard GRPO, respectively.
+    </details>
+
+🔹 [Self-Evolving Visual Agent via Margin Reward](https://arxiv.org/abs/2610.15084)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2610.15084)
+- 👤 **Authors:** Wenxi Yang, Yuzhong Zhao, Baochang Zhang, Yunfan Liu, Qixiang Ye
+- 🗓️ **Date:** 2026-10-10
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Marvo: a challenger generates QA pairs from unlabeled images and a solver learns tool invocation through RL with a margin reward, removing the need for curated visual tool-use data.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Visual agents that interleave reasoning with tool invocation have posed a promising direction for multimodal tasks. However, learning effective tool invocation usually relies on curated question-answer pairs or expert demonstrations at scale, which are expensive to acquire. In this study, we propose Marvo, a simple-yet-effective self-evolution approach that enables learning tool invocation from unlabeled images. Marvo consists of two agents: (1) a challenger that generates question-answer pairs from unlabeled images, and (2) a solver that learns tool invocation by solving questions through reinforcement learning. To encourage effective tool invocation, a good training question should be difficult enough to warrant tool use, yet remain within the solver's capabilities. To this end, we introduce a margin reward to the challenger, defined as solver's performance difference with and without access to tools. With the margin reward, we create an adaptive curriculum that encourages the solver to learn effective tool invocation. Across benchmarks covering agentic reasoning, visual search, mathematical, and general real-world reasoning, Marvo improves average accuracy by up to 7.1% --- demonstrating margin reward as a preferred way to scale question complexity without human supervision.
+    </details>
+
+🔹 [Environment Evolution for Terminal Agents](https://arxiv.org/abs/2609.04128)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2609.04128)
+- 👤 **Authors:** Zhiyuan Fan, Tinghao Yu, Yuanjun Cai, Jiang Zhou, Jiangtao Guan, Jincheng Liu, Yun Yang, Dingxin Hu, Zhuo Han, Xing Wu, Feng Zhang, Lilin Wang
+- 🗓️ **Date:** 2026-09-03
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Environment evolution for terminal agents: incrementally raises environment difficulty off-policy so synthesized environments keep providing learning signal as models improve.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Scaling interactive and verifiable environments is critical for training terminal agents. As frontier models become more capable, environments synthesized from scratch become less challenging and thus provide limited learning signals. Recent co-evolution methods iteratively synthesize environments near the model's learnable frontier based on weaknesses exposed during rollouts. However, their dependence on on-policy rollouts limits generalization and the continuous provision of learning signals as the model becomes stronger. In this paper, we propose environment evolution, which incrementally increases environment difficulty off-policy and schedules the evolved environments generation by generation during training to provide continuous learning signals. We derive three evolution directions that influence environment difficulty from the multi-turn learning objective and then implement evolution along these directions through a loop-engineered multi-agent harness. Quantitative rollout experiments with Hy4 preview, Claude Opus 5, and GPT-5.6 Sol show that environment evolution consistently produces more difficult environments. We validate its effectiveness on Qwen3.6-27B and Qwen3.6-35B-A3B through simple long-horizon RL training, improving their performance by 14.4 and 18.0 percentage points on Terminal-Bench 2.1, respectively.
+    </details>
+
+🔹 [Silent Failures in Multimodal Agentic Search:A Diagnostic Taxonomy and Cross-Judge Evaluation](https://arxiv.org/abs/2607.19793)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2607.19793)
+- 💻 **Official Code:** [silent-failures-multimodal-agentic-search](https://github.com/DingWu1021/silent-failures-multimodal-agentic-search) [![Stars](https://img.shields.io/github/stars/DingWu1021/silent-failures-multimodal-agentic-search?style=social)](https://github.com/DingWu1021/silent-failures-multimodal-agentic-search)
+- 👤 **Authors:** Zhengxian Wu, Junjie Gao, Kai Yang
+- 🗓️ **Date:** 2026-07-22
+- 📑 **Publisher:** SIGIR 2026 SynthIR Workshop
+- 💡 **TL;DR:** A six-category taxonomy of silent failures in multimodal agentic search (e.g., phantom grounding, right answer from wrong evidence) and a trajectory-level diagnostic with cross-judge checks.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Multimodal agentic search systems increasingly rely on external tools to answer knowledge-intensive visual questions. However, existing evaluations mainly focus on final-answer accuracy and may miss failures in the search trajectory. In this work, we study such hidden reliability issues as silent failures. We introduce a six-category taxonomy covering modality shortcuts, phantom grounding, wrong-evidence-right-answer cases, over-retrieval laundering, cross-modal contradiction, and provenance hallucination. Based on this taxonomy, we build a trajectory-level diagnostic pipeline that evaluates both answer correctness and evidence-grounding quality under a unified ReAct-style scaffold. Experiments on MMSearch-Plus trajectories across four frontier multimodal models show that surface accuracy consistently overestimates true trajectory-level correctness. We further use cross-judge validation, blank-image stress tests, and tool ablations to show that silent failures are capability-dependent and often shift rather than disappear. Home-page: https://github.com/DingWu1021/silent-failures-multimodal-agentic-search
+    </details>
+
+🔹 [MIRROR: Novelty-Constrained Memory-Guided MCTS Red-Teaming for Agentic RAG](https://arxiv.org/abs/2606.26793)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2606.26793)
+- 💻 **Official Code:** [mirror](https://github.com/FujitsuResearch/mirror) [![Stars](https://img.shields.io/github/stars/FujitsuResearch/mirror?style=social)](https://github.com/FujitsuResearch/mirror)
+- 👤 **Authors:** Inderjeet Singh, Andrés Murillo, Motoyoshi Sekiya, Yuki Unno, Junichi Suga
+- 🗓️ **Date:** 2026-06-25
+- 📑 **Publisher:** IJCNN 2026
+- 💡 **TL;DR:** MIRROR: memory-guided MCTS red-teaming with a novelty constraint across attack surfaces (text poisoning, image injection, tool manipulation) of multimodal agentic RAG.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Multimodal agentic retrieval-augmented generation (RAG) systems expand the attack surface beyond prompt injection to include text poisoning, image injection, direct-query attacks, and orchestrator-level tool manipulation. Existing red-teaming approaches are typically surface-specific and often recycle known attack templates; on text-poisoning benchmarks we measure 73-84% exact duplication. We present MIRROR, a unified cross-surface framework that performs memory-guided Monte Carlo tree search while conditioning candidate generation on retrieved context under an explicit novelty constraint. A deterministic Novelty Gate rejects any candidate matching the retrieval set under normalized comparison, allowing retrieval to inform search priors without enabling prompt copying. Across four attack surfaces on a multimodal agentic RAG target, MIRROR attains 76% ASR on image poisoning compared with 52% for baselines, 97% ASR on orchestrator attacks at half the query cost, and the lowest cross-surface variance (coefficient of variation 0.47). In contrast, specialized baselines collapse across surfaces: suffix optimization reaches 79% ASR on text poisoning but 1% on direct queries. We release ART-SafeBench with 41,815 in-package records and runtime adapters yielding 41,991+ total records across four surfaces.
+    </details>
+
 🔹 [Beyond Retrieval: A Multitask Benchmark and Model for Code Search](https://arxiv.org/abs/2605.04615)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2605.04615)
 - 👤 **Authors:** Siqiao Xue, Zihan Liao, Jin Qin, Ziyin Zhang, Yixiang Mu, Fan Zhou, Hang Yu
@@ -1995,6 +3702,42 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     <details>
     <summary>Expand</summary>
     We address the problem of generating a 3D-consistent, navigable environment that is spatially grounded: a simulation of a real location. Existing video generative models can produce a plausible sequence that is consistent with a text (T2V) or image (I2V) prompt. However, the capability to reconstruct the real world under arbitrary weather conditions and dynamic object configurations is essential for downstream applications including autonomous driving and robotics simulation. To this end, we present CityRAG, a video generative model that leverages large corpora of geo-registered data as context to ground generation to the physical scene, while maintaining learned priors for complex motion and appearance changes. CityRAG relies on temporally unaligned training data, which teaches the model to semantically disentangle the underlying scene from its transient attributes. Our experiments demonstrate that CityRAG can generate coherent minutes-long, physically grounded video sequences, maintain weather and lighting conditions over thousands of frames, achieve loop closure, and navigate complex trajectories to reconstruct real-world geography.
+    </details>
+
+🔹 [Agent-World: Scaling Real-World Environment Synthesis for Evolving General Agent Intelligence](https://arxiv.org/abs/2604.18292)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2604.18292)
+- 👤 **Authors:** Guanting Dong, Junting Lu, Junjie Huang, Wanjun Zhong, Longxiang Liu, Shijue Huang, Zhenyu Li, Yang Zhao, Xiaoshuai Song, Xiaoxi Li, Jiajie Jin, Yutao Zhu, Hanbin Wang, Fangyu Lei, Qinyu Luo, Mingyang Chen, Zehui Chen, Jiazhan Feng, Ji-Rong Wen, Zhicheng Dou
+- 🗓️ **Date:** 2026-04-20
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** Agent-World: a self-evolving training arena that discovers real-world MCP environments and tasks at scale for continual training of general agents.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Large language models are increasingly expected to serve as general-purpose agents that interact with external, stateful tool environments. The Model Context Protocol (MCP) and broader agent skills offer a unified interface for connecting agents with scalable real-world services, but training robust agents remains limited by the lack of realistic environments and principled mechanisms for life-long learning. In this paper, we present Agent-World, a self-evolving training arena for advancing general agent intelligence through scalable environments. Agent-World has two main components: (1) Agentic Environment-Task Discovery, which autonomously explores topic-aligned databases and executable tool ecosystems from thousands of real-world environment themes and synthesizes verifiable tasks with controllable difficulty; and (2) Continuous Self-Evolving Agent Training, which combines multi-environment reinforcement learning with a self-evolving agent arena that automatically identifies capability gaps through dynamic task synthesis and drives targeted learning, enabling the co-evolution of agent policies and environments. Across 23 challenging agent benchmarks, Agent-World-8B and 14B consistently outperforms strong proprietary models and environment scaling baselines. Further analyses reveal scaling trends in relation to environment diversity and self-evolution rounds, offering insights for building general agent intelligence.
+    </details>
+
+🔹 [Auditing the Reliability of Multimodal Generative Search](https://arxiv.org/abs/2604.00944)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2604.00944)
+- 👤 **Authors:** Erfan Samieyan Sahneh, Luca Maria Aiello
+- 🗓️ **Date:** 2026-04-01
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** An audit of 11,943 claim-video pairs from Gemini 2.5 Pro's multimodal search, measuring how often cited YouTube videos actually support the generated claims.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Multimodal Large Language Models (MLLMs) increasingly function as generative search systems that retrieve and synthesize answers from multimedia content, including YouTube videos. Although these systems project authority by citing specific videos as evidence, the extent to which these citations genuinely substantiate the generated claims remains underexplored. We present a large-scale audit of the Gemini 2.5 Pro multimodal search system, analyzing 11,943 claim-video pairs generated across Medical, Economic, and General domains. Through automated verification using three independent LLM judges (87.7% inter-rater agreement), validated against human annotations, we find that depending on the judge's strictness, between 3.7% and 18.7% of video-grounded claims are not supported by their cited sources. The dominant failure modes are not outright contradictions but rather unverifiable specificities and overstated claims, suggesting the system injects precise but ungrounded details from parametric knowledge while citing videos as evidence. Exploratory post-hoc analysis via logistic regression reveals properties associated with these failures: claims departing from source vocabulary ($\beta = -1.6$ to $-3.1$, $p < 0.01$) and claims with low semantic similarity to the video transcript ($\beta = -2.1$ to $-11.6$, $p < 0.01$) are significantly more likely to be unsupported. These findings characterize the current trustworthiness of video-based generative search and highlight the gap between the confidence these systems project and the fidelity of their outputs. The dataset is available at https://anonymous.4open.science/r/icwsm-gemini-audit-04DF .
+    </details>
+
+🔹 [Adversarial Intent is a Latent Variable: Stateful Trust Inference for Securing Multimodal Agentic RAG](https://arxiv.org/abs/2602.21447)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2602.21447)
+- 👤 **Authors:** Inderjeet Singh, Vikas Pahuja, Aishvariya Priya Rathina Sabapathy, Chiara Picardi, Amit Giloni, Roman Vainshtein, Andrés Murillo, Hisashi Kojima, Motoyoshi Sekiya, Yuki Unno, Junichi Suga
+- 🗓️ **Date:** 2026-02-24
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** MMA-RAG^T: an inference-time trust agent that treats adversarial intent as a latent variable and tracks a belief state to secure multimodal agentic RAG pipelines.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Current stateless defences for multimodal agentic RAG fail to detect adversarial strategies that distribute malicious semantics across retrieval, planning, and generation components. We formulate this security challenge as a Partially Observable Markov Decision Process (POMDP), where adversarial intent is a latent variable inferred from noisy multi-stage observations. We introduce MMA-RAG^T, an inference-time control framework governed by a Modular Trust Agent (MTA) that maintains an approximate belief state via structured LLM reasoning. Operating as a model-agnostic overlay, MMA-RAGT mediates a configurable set of internal checkpoints to enforce stateful defence-in-depth. Extensive evaluation on 43,774 instances demonstrates a 6.50x average reduction factor in Attack Success Rate relative to undefended baselines, with negligible utility cost. Crucially, a factorial ablation validates our theoretical bounds: while statefulness and spatial coverage are individually necessary (26.4 pp and 13.6 pp gains respectively), stateless multi-point intervention can yield zero marginal benefit under homogeneous stateless filtering when checkpoint detections are perfectly correlated.
     </details>
 
 🔹 [AdaReasoner: Adaptive Reasoning Enables More Flexible Thinking in Large Language Models](https://arxiv.org/abs/2505.17312)
