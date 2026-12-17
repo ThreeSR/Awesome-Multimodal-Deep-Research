@@ -68,7 +68,7 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
 - 🎯 [Search-Augmented Perception](#search-augmented-perception) (9)
 - 📊 [Multimodal Report Generation](#multimodal-report-generation) (11)
 - 🧠 [Memory and Context Management](#memory-and-context-management) (9)
-- 🔬 [Automated Research Agents](#automated-research-agents) (8)
+- 🔬 [Automated Research Agents](#automated-research-agents) (11)
 - 🏢 [Industry Systems and Model Cards](#industry-systems-and-model-cards) (6)
 - 🧩 [Other Related Work](#other-related-work) (11)
 
@@ -3494,6 +3494,20 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
 
 ### Automated Research Agents
 
+🔹 [SciΠvot: Benchmarking Principal-Investigator Judgment at Pivotal Moments of Scientific AutoResearch Agents](https://arxiv.org/abs/2610.21082)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2610.21082)
+- 💻 **Official Code:** [SciPIvot](https://github.com/AutoResearch-Factory/SciPIvot) [![Stars](https://img.shields.io/github/stars/AutoResearch-Factory/SciPIvot?style=social)](https://github.com/AutoResearch-Factory/SciPIvot)
+- 🌐 **Project Page:** [Link](https://autoresearch-factory.github.io/SciPIvot/)
+- 👤 **Authors:** Youran Sun, Xingyu Ren, Chugang Yi, Kejia Zhang, Di Wu, Yingkang Cao, Allen Zhou, Jianping Ye, Suying Liu, Jiaxuan Guo, Jianda Du, Weicheng Ye, Kecheng Liu, Hefan Zhang, Haixin Wang, Jie Xiao, Eric Yang, Haizhao Yang
+- 🗓️ **Date:** 2026-10-15
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** SciΠvot: a benchmark of 248 research-judgment questions drawn from senior researchers' corrections of LLM agents across 26 real frontier projects in 6 disciplines; four of five frontier models score below chance, and the best model (63.5%) trails fresh researchers (73.4%).
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Large language model (LLM) agents can keep scientific experiments running for months with little human supervision, but reliable autonomous research also requires scientific judgment. Evaluating scientific judgment is difficult because research decisions are open-ended and depend on project context. We construct SciΠvot, a 248-case benchmark of scientific judgment based on human corrections. The benchmark draws on records from six months of research in which senior researchers ran LLM agents on 26 projects across six scientific fields and repeatedly intervened to correct the agents' research judgments. In each case, an agent chooses between the original LLM plan and the human-corrected alternative, using only the project record available before the correction as context. We compare LLM and human performance and examine the effects of reasoning effort, access to the project record, and reconsideration. At medium reasoning effort with the project record, models systematically prefer the original LLM plan over the human-corrected alternative. Four of five frontier models perform below chance on the selected cases. The highest accuracy in the project condition across the tested models and reasoning effort settings is 63.5%, compared with 73.4% for fresh researchers. At medium effort, every model achieves lower accuracy with the project record than without it, and reconsideration does not consistently improve overall accuracy. Even with a human-corrected alternative available, frontier models struggle with the selected research decisions, while SciΠvot supports systematic evaluation of scientific judgment for LLM agents.
+    </details>
+
 🔹 [Dr. Claw: An AI Scientist Workspace for Vibe Research](https://arxiv.org/abs/2609.00365)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2609.00365)
 - 💻 **Official Code:** [dr-claw](https://github.com/OpenLAIR/dr-claw) [![Stars](https://img.shields.io/github/stars/OpenLAIR/dr-claw?style=social)](https://github.com/OpenLAIR/dr-claw)
@@ -3505,6 +3519,33 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     <details>
     <summary>Expand</summary>
     Command-line coding agents (e.g., Claude Code, Gemini CLI) can already read and write files and sustain long sessions, yet end-to-end research still fragments across chat tools, IDEs, terminals, and writing environments, and the decisions that make it auditable are rarely preserved. We present Dr. Claw, an open-source workspace that wraps existing coding-agent executors in a controllable and auditable human-in-the-loop workflow rather than introducing another autonomous agent. Persistent state objects, a reusable skill library, and multi-executor coordination link human decisions to AI execution, turning planning, execution, and writing into one traceable, recoverable loop. We demonstrate Dr. Claw through an interactive three-view scenario and a failure-recovery walkthrough, and evaluate it against a bare command-line agent sharing the same backend executor, so the comparison contrasts the whole orchestration layer (task graph, state objects, and skill library) with the agent it wraps. Holding the executor fixed, Dr. Claw scores higher on research completeness while persisting an auditable, recoverable process trail. Demo access: repository this https URL, released under AGPL-3.0 with GPL-3.0 upstream components.
+    </details>
+
+🔹 [AutoSR: Automatic Symbolic Regression by Searching Research States](https://arxiv.org/abs/2608.16876)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2608.16876)
+- 💻 **Official Code:** [AutoSR](https://github.com/AutoResearch-Factory/AutoSR) [![Stars](https://img.shields.io/github/stars/AutoResearch-Factory/AutoSR?style=social)](https://github.com/AutoResearch-Factory/AutoSR)
+- 🌐 **Project Page:** [Link](https://autosr.app)
+- 👤 **Authors:** Kejia Zhang, Youran Sun, Xingyu Ren, Chugang Yi, Haizhao Yang
+- 🗓️ **Date:** 2026-08-17
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** AutoSR: a symbolic regression agent that searches over research states (candidate equation, motivation, probes, failed attempts, and independent review); it exactly recovers three cp3-bench equations that 12 published SR systems did not solve.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    We introduce Automatic Symbolic Regression (AutoSR), a fully automated system that instantiates Research-Space Symbolic Regression by searching persistent scientific investigations rather than isolated equations. Finite, noisy data often yield numerically competitive expressions that imply very different behavior outside the observed regime, making numerical fit and syntactic complexity insufficient measures of scientific credibility. Existing approaches largely focus on improving expressions, yet the search typically retains little beyond the resulting formula and score, losing the scientific record, such as motivations and probes, that inform what to try next. AutoSR preserves this record in a Research State, coupling each candidate equation with the reasoning, computational evidence, and independent review developed along its branch. Proposer--reviewer agents develop these states under progressive-widening Monte Carlo tree search (PW-MCTS), which allocates computation across competing investigations, while the accumulated research record is ultimately synthesized into a final report that explains the leading relation and the basis for its selection. Across nine selected challenges from two benchmark suites, AutoSR recovers algebraically equivalent relations in every case, including three cp3-bench problems that no published system recovers and six structurally diverse LSR-Transform problems. Overall, AutoSR extends symbolic regression from equation-level search toward automated scientific investigation, allowing scientific knowledge and accumulated evidence to shape both what is explored and how the resulting equation is justified.
+    </details>
+
+🔹 [AgonAlpha: Autonomous Alpha Discovery via Prompt Economy and Scalable Agentic Search](https://arxiv.org/abs/2608.11250)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2608.11250)
+- 💻 **Official Code:** [AgonAlpha](https://github.com/AutoResearch-Factory/AgonAlpha) [![Stars](https://img.shields.io/github/stars/AutoResearch-Factory/AgonAlpha?style=social)](https://github.com/AutoResearch-Factory/AgonAlpha)
+- 👤 **Authors:** Weicheng Ye, Youran Sun, Xingyu Ren, Shunyao Yu, Chugang Yi, Haizhao Yang
+- 🗓️ **Date:** 2026-08-04
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** AgonAlpha: the first alpha-mining system to combine verified artifact search, a fresh-context adversarial reviewer that reruns and can veto each result, and pending-aware parallel budget allocation; 17 of 60 WorldQuant BRAIN submissions reached SPECTACULAR.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Language models can propose many plausible trading factors, but an autonomous research system must also allocate its evaluation budget, verify its own evidence, and preserve how each candidate was produced. We present AgonAlpha, an architecture that searches over frozen research artifacts---hypotheses, executable expressions, platform evidence, rationales, and review status---rather than formulas alone. To our knowledge, AgonAlpha is the first alpha-mining system to combine verified artifact search, a fresh-context adversarial reviewer with re-execution and veto authority, and pending-aware parallel budget allocation, together with a complete public evidence trail. Independent deployments on WorldQuant BRAIN produced SPECTACULAR-grade alphas across five users and six model backends, with Fitness reaching 9.50 and Sharpe reaching 3.48, while retaining prompt-to-expression provenance for every submission.
     </details>
 
 🔹 [Agon: An Autonomous Large-Scale Omnidisciplinary Research System Built on Prompt Economy](https://arxiv.org/abs/2606.24177)
