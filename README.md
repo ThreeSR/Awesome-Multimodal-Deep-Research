@@ -68,7 +68,7 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
 - 🎯 [Search-Augmented Perception](#search-augmented-perception) (9)
 - 📊 [Multimodal Report Generation](#multimodal-report-generation) (11)
 - 🧠 [Memory and Context Management](#memory-and-context-management) (9)
-- 🔬 [Automated Research Agents](#automated-research-agents) (11)
+- 🔬 [Automated Research Agents](#automated-research-agents) (13)
 - 🏢 [Industry Systems and Model Cards](#industry-systems-and-model-cards) (6)
 - 🧩 [Other Related Work](#other-related-work) (11)
 
@@ -3598,6 +3598,19 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     This report describes ARIS (Auto-Research-in-sleep), an open-source research harness for autonomous research, including its architecture, assurance mechanisms, and early deployment experience. The performance of agent systems built on LLMs depends on both the model weights and the harness around them, which governs what information to store, retrieve, and present to the model. For long-horizon research workflows, the central failure mode is not a visible breakdown but a plausible unsupported success: a long-running agent can produce claims whose evidential support is incomplete, misreported, or silently inherited from the executor's framing. Therefore, we present ARIS as a research harness that coordinates machine-learning research workflows through cross-model adversarial collaboration as a default configuration: an executor model drives forward progress while a reviewer from a different model family is recommended to critique intermediate artifacts and request revisions. ARIS has three architectural layers. The execution layer provides more than 65 reusable Markdown-defined skills, model integrations via MCP, a persistent research wiki for iterative reuse of prior findings, and deterministic figure generation. The orchestration layer coordinates five end-to-end workflows with adjustable effort settings and configurable routing to reviewer models. The assurance layer includes a three-stage process for checking whether experimental claims are supported by evidence: integrity verification, result-to-claim mapping, and claim auditing that cross-checks manuscript statements against the claim ledger and raw evidence, as well as a five-pass scientific-editing pipeline, mathematical-proof checks, and visual inspection of the rendered PDF. A prototype self-improvement loop records research traces and proposes harness improvements that are adopted only after reviewer approval.
     </details>
 
+🔹 [AutoNumerics: An Autonomous, PDE-Agnostic Multi-Agent Pipeline for Scientific Computing](https://arxiv.org/abs/2602.17607)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2602.17607)
+- 💻 **Official Code:** [Autonumerics](https://github.com/Daviddjddu/Autonumerics) [![Stars](https://img.shields.io/github/stars/Daviddjddu/Autonumerics?style=social)](https://github.com/Daviddjddu/Autonumerics)
+- 👤 **Authors:** Jianda Du, Youran Sun, Haizhao Yang
+- 🗓️ **Date:** 2026-02-19
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** AutoNumerics: agents build and verify classical PDE solvers from plain-language descriptions, with the lowest error on all five CodePDE tasks.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    PDEs are central to scientific and engineering modeling, yet designing accurate numerical solvers typically requires substantial mathematical expertise and manual tuning. Recent neural network-based approaches improve flexibility but often demand high computational cost and suffer from limited interpretability. We introduce AutoNumerics, a multi-agent framework that autonomously designs, implements, debugs, and verifies numerical solvers for general PDEs directly from natural language descriptions. Unlike black-box neural solvers, our framework generates transparent solvers grounded in classical numerical analysis. We introduce a coarse-to-fine execution strategy and a residual-based self-verification mechanism. Experiments on 24 canonical and real-world PDE problems demonstrate that AutoNumerics achieves competitive or superior accuracy compared to existing neural and LLM-based baselines, and correctly selects numerical schemes based on PDE structural properties, suggesting its viability as an accessible paradigm for automated PDE solving.
+    </details>
+
 🔹 [What Does It Take to Be a Good AI Research Agent? Studying the Role of Ideation Diversity](https://arxiv.org/abs/2511.15593)
 - 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2511.15593)
 - 👤 **Authors:** Alexis Audran-Reiss, Jordi Armengol-Estapé, Karen Hambardzumyan, Amar Budhiraja, Martin Josifoski, Edan Toledo, Rishi Hazra, Despoina Magka, Michael Shvartsman, Parth Pathak, Justine T Kao, Lucia Cipolina-Kun, Bhavul Gauri, Jean-Christophe Gagnon-Audet, Emanuel Tewolde, Jenny Zhang, Taco Cohen, Yossi Adi, Tatiana Shavrina, Yoram Bachrach
@@ -3608,6 +3621,18 @@ Entries are grouped by topic; within each topic they are listed newest-first by 
     <details>
     <summary>Expand</summary>
     AI research agents offer the promise to accelerate scientific progress by automating the design, implementation, and training of machine learning models. However, the field is still in its infancy, and the key factors driving the success or failure of agent trajectories are not fully understood. We examine the role that ideation diversity plays in agent performance. First, we analyse agent trajectories on MLE-bench, a well-known benchmark to evaluate AI research agents, across different models and agent scaffolds. Our analysis reveals that different models and agent scaffolds yield varying degrees of ideation diversity, and that higher-performing agents tend to have increased ideation diversity. Further, we run a controlled experiment where we modify the degree of ideation diversity, demonstrating that higher ideation diversity results in stronger performance. Finally, we strengthen our results by examining additional evaluation metrics beyond the standard medal-based scoring of MLE-bench, showing that our findings still hold across other agent performance metrics.
+    </details>
+
+🔹 [OptimAI: Optimization from Natural Language Using LLM-Powered AI Agents](https://arxiv.org/abs/2504.16918)
+- 🔗 **arXiv PDF Link:** [Paper Link](https://arxiv.org/pdf/2504.16918)
+- 👤 **Authors:** Raghav Thind, Youran Sun, Ling Liang, Haizhao Yang
+- 🗓️ **Date:** 2025-04-23
+- 📑 **Publisher:** arXiv.org
+- 💡 **TL;DR:** OptimAI: agents turn plain-language problems into optimization models and verified code, reaching 88.1% on NLP4LP.
+- 📝 **Abstract:**
+    <details>
+    <summary>Expand</summary>
+    Optimization plays a vital role in scientific research and practical applications. However, formulating a concrete optimization problem described in natural language into a mathematical form and selecting a suitable solver to solve the problem requires substantial domain expertise. We introduce OptimAI, a framework for solving Optimization problems described in natural language by leveraging LLM-powered AI agents, and achieve superior performance over current state-of-the-art methods. Our framework is built upon the following key roles: (1) a formulator that translates natural language problem descriptions into precise mathematical formulations; (2) a planner that constructs a high-level solution strategy prior to execution; and (3) a coder and a code critic capable of interacting with the environment and reflecting on outcomes to refine future actions. Ablation studies confirm that all roles are essential; removing the planner or code critic results in $5.8\times$ and $3.1\times$ drops in productivity, respectively. Furthermore, we introduce UCB-based debug scheduling to dynamically switch between alternative plans, yielding an additional $3.3\times$ productivity gain. Our design emphasizes multi-agent collaboration, and our experiments confirm that combining diverse models leads to performance gains. Our approach attains 88.1% accuracy on the NLP4LP dataset and 82.3% on the Optibench dataset, reducing error rates by 58% and 52%, respectively, over prior best results.
     </details>
 
 🔹 [NanoResearch](https://github.com/OpenRaiser/NanoResearch)
